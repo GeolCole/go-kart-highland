@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v9-low 53 s 14445863
+exit 0 seconds 53 cores 4
