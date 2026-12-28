@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v7-levels 180 s 15788858
+exit 0 seconds 180 cores 4
