@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v3-ghost_smoke 235 s 21591223
+exit 0 seconds 235 cores 4
