@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g8-high_e366 195 s 29067750
+exit 0 seconds 195 cores 4
