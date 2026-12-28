@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g8-phoneLow_e466 44 s 17783501
+exit 0 seconds 44 cores 4
