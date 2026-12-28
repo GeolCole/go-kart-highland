@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g8-phone_e118 93 s 19691049
+exit 0 seconds 93 cores 4
