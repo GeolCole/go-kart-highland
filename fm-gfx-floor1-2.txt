@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-floor1-2 253 s 2982609
-exit 0 seconds 253 cores 4

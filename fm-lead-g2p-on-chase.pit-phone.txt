@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g2p-on-chase.pit-phone 79 s 2196981
-exit 0 seconds 79 cores 4

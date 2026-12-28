@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v2-split_high 99 s 15189749
-exit 0 seconds 99 cores 4
