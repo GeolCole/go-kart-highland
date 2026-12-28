@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-ph1-3 225 s 14024167
-exit 0 seconds 225 cores 4

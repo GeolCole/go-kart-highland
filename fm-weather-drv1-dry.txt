@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-drv1-dry 43 s 661
-exit 0 seconds 43 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-try2-2 74 s 6342
-exit 0 seconds 74 cores 4

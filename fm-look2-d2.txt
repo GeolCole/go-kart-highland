@@ -1,2 +1,0 @@
-frame 0 farm fm-look2-d2 114 s 2155781
-exit 0 seconds 114 cores 4

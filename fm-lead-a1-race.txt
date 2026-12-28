@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-a1-race 58 s 1419
-exit 0 seconds 58 cores 4

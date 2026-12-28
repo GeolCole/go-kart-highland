@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-b1-overlap 22 s 750
-exit 0 seconds 22 cores 4

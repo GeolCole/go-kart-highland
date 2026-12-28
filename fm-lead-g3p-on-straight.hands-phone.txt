@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g3p-on-straight.hands-phone 86 s 1799636
-exit 0 seconds 86 cores 4

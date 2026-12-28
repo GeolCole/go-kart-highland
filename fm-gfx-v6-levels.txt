@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v6-levels 198 s 15786851
-exit 0 seconds 198 cores 4
