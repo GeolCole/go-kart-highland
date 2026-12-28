@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g4p-on-straight.hands-phone 79 s 1787031
+exit 0 seconds 79 cores 4
