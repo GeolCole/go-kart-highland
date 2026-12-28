@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g7-high_e466 184 s 28319036
+exit 0 seconds 184 cores 4
