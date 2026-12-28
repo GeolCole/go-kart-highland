@@ -38,11 +38,11 @@
 },
 {
 "path": "film/comp.py",
-"sha": "69d61bc84addd600e843",
-"size": 4861,
+"sha": "2c47a06dc6868d497ca1",
+"size": 4877,
 "raw": false,
 "parts": [
-"69d61bc84addd600e843.00"
+"2c47a06dc6868d497ca1.00"
 ]
 },
 {
@@ -173,11 +173,11 @@
 },
 {
 "path": "film/pack.py",
-"sha": "25a6a7c961511db47a3c",
-"size": 2056,
+"sha": "d80590af85dde867e1dc",
+"size": 2072,
 "raw": false,
 "parts": [
-"25a6a7c961511db47a3c.00"
+"d80590af85dde867e1dc.00"
 ]
 },
 {
@@ -232,6 +232,114 @@
 "raw": false,
 "parts": [
 "45539747711964137ffa.00"
+]
+},
+{
+"path": "film/tv.py",
+"sha": "e2209698ce3fa42294ae",
+"size": 4337,
+"raw": false,
+"parts": [
+"e2209698ce3fa42294ae.00"
+]
+},
+{
+"path": "film/tv/arch.npz",
+"sha": "6205ec1bd5e7564cbc99",
+"size": 532646,
+"raw": false,
+"parts": [
+"6205ec1bd5e7564cbc99.00"
+]
+},
+{
+"path": "film/tv/finish.npz",
+"sha": "20a4bd7920f2412ed7fe",
+"size": 532646,
+"raw": false,
+"parts": [
+"20a4bd7920f2412ed7fe.00"
+]
+},
+{
+"path": "film/tv/headon.npz",
+"sha": "e96549f7b0db6e24de58",
+"size": 532646,
+"raw": false,
+"parts": [
+"e96549f7b0db6e24de58.00"
+]
+},
+{
+"path": "film/tv/heli.npz",
+"sha": "a509672901095705df78",
+"size": 532646,
+"raw": false,
+"parts": [
+"a509672901095705df78.00"
+]
+},
+{
+"path": "film/tv/nose.npz",
+"sha": "05a739e9fde93e4a4ea1",
+"size": 532646,
+"raw": false,
+"parts": [
+"05a739e9fde93e4a4ea1.00"
+]
+},
+{
+"path": "film/tv/side1.npz",
+"sha": "fce85fde1ff0bb75938c",
+"size": 532646,
+"raw": false,
+"parts": [
+"fce85fde1ff0bb75938c.00"
+]
+},
+{
+"path": "film/tv/side2.npz",
+"sha": "946c145a621cc2bdfdcc",
+"size": 532646,
+"raw": false,
+"parts": [
+"946c145a621cc2bdfdcc.00"
+]
+},
+{
+"path": "film/tv/t17.npz",
+"sha": "f24d4b0b37fcde438d23",
+"size": 532646,
+"raw": false,
+"parts": [
+"f24d4b0b37fcde438d23.00"
+]
+},
+{
+"path": "film/tv/t6.npz",
+"sha": "27d873544192e6394b18",
+"size": 532646,
+"raw": false,
+"parts": [
+"27d873544192e6394b18.00"
+]
+},
+{
+"path": "film/tv/t8.npz",
+"sha": "78168da49389f85ac478",
+"size": 532646,
+"raw": false,
+"parts": [
+"78168da49389f85ac478.00"
+]
+},
+{
+"path": "film/tv/wheel.npz",
+"sha": "bf07cdb9d5af957e51bd",
+"size": 532646,
+"raw": false,
+"parts": [
+"bf07cdb9d5af957e51bd.00"
 ]
 },
 {
