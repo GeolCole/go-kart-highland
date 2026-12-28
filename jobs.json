@@ -650,6 +650,46 @@
 "prefix": 1
 },
 {
+"id": "td_finish_1674",
+"args": {
+"frames": "1674",
+"spp": "14",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/finish.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
+},
+"crf": "9",
+"w": 4,
+"prefix": 1
+},
+{
+"id": "td_finish_1690",
+"args": {
+"frames": "1690",
+"spp": "14",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/finish.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
+},
+"crf": "9",
+"w": 11,
+"prefix": 1
+},
+{
 "id": "cf_0000_0007",
 "args": {
 "frames": "0-7",
