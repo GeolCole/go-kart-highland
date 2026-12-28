@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g10-phone_e118 103 s 19675351
+exit 0 seconds 103 cores 4
