@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g1-phone_e200 100 s 20217979
+exit 0 seconds 100 cores 4
