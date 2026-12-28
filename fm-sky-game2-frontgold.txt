@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-game2-frontgold 149 s 785291
-exit 0 seconds 149 cores 4

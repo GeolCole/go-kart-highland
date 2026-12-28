@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-game2-evening 80 s 980950
-exit 0 seconds 80 cores 4

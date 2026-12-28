@@ -1,2 +1,0 @@
-frame 0 farm fm-net-m2-twelvebad 247 s 32541
-exit 0 seconds 247 cores 4
