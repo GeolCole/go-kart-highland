@@ -1,7 +1,7 @@
 {
   // One small Cloudflare Worker: serves the game (public/) and the leaderboard (/api/*). The D1 database is created automatically on the first deploy.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "highlands-kart",
+  "name": "kartaway",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },

@@ -1,8 +1,8 @@
 {
-  // Cloudflare settings for the game. The Worker name equals the repository name, so the defaults on Cloudflare's page fit and nothing has to be typed.
+  // Cloudflare settings for the game. The name must be the same as the Worker's name on Cloudflare's page (kartaway).
   // web/public = the game, web/src/worker.js = leaderboard (/api/*). The D1 database is created automatically on the first deploy.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "go-kart-highland",
+  "name": "kartaway",
   "main": "web/src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./web/public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },

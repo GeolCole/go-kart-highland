@@ -1,4 +1,4 @@
-# Highlands Kart, web version
+# Kart Away, web version
 
 One small Cloudflare Worker: it serves the game (`public/`) and the shared top 10 (`/api/board`, `/api/lap`, `/api/ghost`). Times, names and ghosts live in a D1 database.
 
