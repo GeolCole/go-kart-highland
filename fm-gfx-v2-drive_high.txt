@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v2-drive_high 386 s 27379318
+exit 0 seconds 386 cores 4
