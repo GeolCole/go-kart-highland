@@ -46,22 +46,21 @@ for c in COR:
     ox,oy=TN[c['n']]; X_,Y_=mx((c['apex'][0]+ox,c['apex'][1]+oy)); w(f'<circle cx="{X_:.2f}" cy="{Y_:.2f}" r="3.1" fill="{INK}" stroke="#fff" stroke-width=".4"/>'); text(X_,Y_+1.05,str(c['n']),2.9,700,'#fff','middle')
 # callouts
 CARD={ # centre (local m), anchor event
- 'T1':((-47.5,-32.5),'lift',['Lift as the tyre wall on your','right ends and angles in']),
- 'T2':((-21.6,37.6),'lift',['Lift where the inside tyres','start to curve right']),
- 'T5-6':((-30.2,-55.5),'on',['Lift out of T4, quick dab at','the tyre nose on your right']),
- 'T7':((25.4,13.6),'lift',['Lift 4 kart lengths before','the inside tyres curve']),
- 'T8':((17.4,-74.2),'on',['Lift, then dab as the inside','tyres start to curve left']),
- 'T10':((72.9,-55.6),'lift',['Quick breathe between','the two pale patches']),
- 'T16-17':((14.5,66.5),'lift',['Lift at the tyre nose on your','right. No brake needed'])}
-HEAD={'lift':'LIFT','brake':'DAB','breathe':'BREATHE'}
+ 'T1':((-46.5,-32.5),'lift',['Green and white RD board','right in front of you']),
+ 'T2':((-21.6,37.6),'lift',['Red and white Castrol board','right in front of you']),
+ 'T5-6':((-29.2,-55.5),'on',['Lift at the tyre nose by the flax','on your right, brake 9 m later']),
+ 'T7':((25.4,13.6),'lift',['Exactly where the inside tyres','start to curve right']),
+ 'T8':((18.0,-74.2),'on',['Lift with the yellow Pirelli board','ahead of you, brake 9 m later']),
+ 'T16-17':((14.5,66.5),'lift',['Just after you clip turn 16,','as you start to turn left'])}
+HEAD={'lift':'LIFT','brake':'BRAKE','breathe':'BREATHE'}
 for a in ACT:
-    (cx,cy),ev,cue=CARD[a['c']]; col=RED if a['kind']=='brake' else AMB; X_,Y_=mx((cx,cy)); bw,bh=50,24.6
+    (cx,cy),ev,cue=CARD[a['c']]; col=RED if a['kind']=='brake' else AMB; X_,Y_=mx((cx,cy)); bw,bh=54,24.6
     q=mx(P[at(a[ev])]); w(f'<line x1="{X_:.2f}" y1="{Y_:.2f}" x2="{q[0]:.2f}" y2="{q[1]:.2f}" stroke="#fff" stroke-width="1.0"/><line x1="{X_:.2f}" y1="{Y_:.2f}" x2="{q[0]:.2f}" y2="{q[1]:.2f}" stroke="{INK}" stroke-width=".4"/>')
     w(f'<g filter="url(#sh)"><rect x="{X_-bw/2:.2f}" y="{Y_-bh/2:.2f}" width="{bw}" height="{bh}" rx="1.6" fill="#fff"/></g><rect x="{X_-bw/2:.2f}" y="{Y_-bh/2:.2f}" width="9.4" height="{bh}" rx="1.6" fill="{col}"/><rect x="{X_-bw/2+6:.2f}" y="{Y_-bh/2:.2f}" width="3.4" height="{bh}" fill="{col}"/>')
     text(X_-bw/2+4.7,Y_+2.6,str(a['n']),7.4,800,'#fff' if col==RED else INK,'middle')
     x=X_-bw/2+11.6; pk=f" {round(a['bpk']*100/5)*5:.0f}%" if 'bpk' in a else ''
     text(x,Y_-6.6,HEAD[a['kind']]+pk,4.4,800); text(X_+bw/2-2,Y_-6.6,'T'+a['c'][1:].replace('-','–'),3.0,700,SUB,'end')
-    d=f"{a['dur']:.1f} s off, brake for {a['bdur']:.1f} s" if 'bdur' in a else f"{a['dur']:.1f} s off throttle"
+    d=f"{a['bdur']:.1f} s tap, {a['dur']:.1f} s foot off" if 'bdur' in a else f"{a['dur']:.1f} s foot off"
     text(x,Y_-1.5,f"{a['v_in']:.0f} → {a['v_min']:.0f} km/h",4.0,700); text(x,Y_+2.7,d,3.0,600,SUB)
     for k,l in enumerate(cue): text(x,Y_+7.0+3.55*k,l,2.72,500)
 # start line
@@ -70,12 +69,12 @@ X_,Y_=mx((-52.2,44.3)); w(f'<rect x="{X_-14:.2f}" y="{Y_-3.6:.2f}" width="28" he
 # title block
 w('<g filter="url(#sh)"><rect x="196" y="7" width="94" height="63.5" rx="2.4" fill="#fff"/></g>')
 text(202,16.6,'Racing line plan',7.6,800); text(202,22.3,'Outdoor kart track, Highlands, Cromwell',3.5,600,SUB)
-text(202,37.8,f'{lap:.1f} s',13.4,800); text(245.5,33.0,'target lap',3.4,700); text(245.5,37.6,'4 lifts, 2 dabs, 1 breathe',3.0,500,SUB)
-for k,(c,l1,l2) in enumerate(((BLUE,'Full throttle',f'{100*dt[thr>.95].sum()/lap:.0f}% of the lap'),(AMB,'Foot off','coasting, no pedals'),(RED,'Brake','two quick dabs at 20%'))):
+text(202,37.8,f'{lap:.1f} s',13.4,800); text(245.5,33.0,'target lap',3.4,700); text(245.5,37.6,'6 lifts, 2 brake taps',3.0,500,SUB)
+for k,(c,l1,l2) in enumerate(((BLUE,'Full throttle',f'{100*dt[thr>.95].sum()/lap:.0f}% of the lap'),(AMB,'Foot off','coasting, no pedals'),(RED,'Brake','two quick taps at 20%'))):
     y=46.8+k*6.3; w(f'<rect x="202" y="{y-1.6:.2f}" width="12" height="2.6" rx="1.3" fill="{c}"/>'); text(217,y+.9,l1,3.3,700); text(244,y+.9,l2,3.1,500,SUB)
 text(202,66.4,'Drive anticlockwise. Bars across the track mark each pedal change.',2.45,500,SUB)
 # legend, scale, north
-w(f'<g transform="translate(70,284.5)"><rect x="7" y="7" width="55" height="21.5" rx="2.2" fill="#fff" opacity=".96"/>')
+w(f'<g transform="translate(67.4,284.5)"><rect x="7" y="7" width="52" height="21.5" rx="2.2" fill="#fff" opacity=".96"/>')
 w(f'<path d="M12.6,11.1l1.45,1.45l-1.45,1.45l-1.45,-1.45Z" fill="#fff" stroke="{INK}" stroke-width=".45"/>'); text(17,13.6,'Apex, 25 cm off the tyres',2.8,600)
 w(f'<circle cx="12.6" cy="18" r="2.2" fill="{INK}"/>'); text(12.6,18.95,'8',2.4,700,'#fff','middle'); text(17,19,'Turn number',2.8,600)
 w(f'<line x1="10.2" x2="15" y1="23.6" y2="23.6" stroke="{BLUE}" stroke-width="1.4"/><line x1="12.6" x2="12.6" y1="22" y2="25.2" stroke="{INK}" stroke-width=".4"/>'); text(17,24.6,'One tick per second',2.8,600); w('</g>')
@@ -100,7 +99,7 @@ while i<N:
 for a in ACT:
     x,y=xs(a['s_vmin']),ys(a['v_min']); w(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.1" fill="{INK}" stroke="#fff" stroke-width=".4"/>'); dx=0
     text(x,y+4.4,f"{a['v_min']:.0f}",3.2,800,INK,'middle')
-    if a['c']!='T10': text(xs(a['lift'])+.2,ys(a['v_in'])-1.8,f"{a['v_in']:.0f}",2.7,700,SUB,'middle')
+    text(xs(a['lift'])+.2,ys(a['v_in'])-1.8,f"{a['v_in']:.0f}",2.7,700,SUB,'middle')
 # pedal strip
 yb=409.5; w(f'<rect x="{px0}" y="{yb-5}" width="{px1-px0}" height="5" fill="#eef0f2"/>')
 i=0
@@ -110,7 +109,7 @@ while i<N:
     w(f'<rect x="{xs(s[i]):.2f}" y="{yb-5}" width="{xs(s[j] if j<N else L)-xs(s[i]):.2f}" height="5" fill="{COLS[st[i]]}"/>'); i=j
 text(px0-2,yb-1.5,'Pedal',2.7,700,SUB,'end')
 for q in range(0,601,50): text(xs(min(q,L)),py0+3.6,str(q)+(' m' if q in(0,600) else ''),2.5,600,SUB,'middle' if 0<q<600 else ('start' if q==0 else 'end'))
-text(px0,416,'For an 89 kg driver in the dry. 50 km/h top speed taken as given, tyre grip solved to match the low-48 record. Start 0.5 m off the tyres, then close up.',2.6,500,SUB); text(px1,416,'Scale 1:500 at A3',2.6,700,SUB,'end')
+text(px0,416,'For an 89 kg driver in the dry. Speed, power and grip checked against on-board video of this track. Lift one kart length early for the first laps, then close up.',2.6,500,SUB); text(px1,416,'Scale 1:500 at A3',2.6,700,SUB,'end')
 w('</svg>')
 open('/tmp/claude-0/s/193920598711/scratchpad/plan/plan.html','w').write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Highlands kart track: racing line plan</title><style>@font-face{font-family:InterT;font-weight:100 550;src:url(fonts/Inter-Medium.ttf)}@font-face{font-family:InterT;font-weight:600;src:url(fonts/Inter-SemiBold.ttf)}@font-face{font-family:InterT;font-weight:700;src:url(fonts/Inter-Bold.ttf)}@font-face{font-family:InterT;font-weight:800 900;src:url(fonts/Inter-ExtraBold.ttf)}@page{size:297mm 420mm;margin:0}html,body{margin:0;background:#fff}svg{display:block;width:297mm;height:420mm}</style></head><body>'+'\n'.join(o_)+'</body></html>')
 print('ok')
