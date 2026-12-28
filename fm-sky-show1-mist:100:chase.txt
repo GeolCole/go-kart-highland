@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show1-mist:100:chase 97 s 661055
-exit 0 seconds 97 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-lv1-0 279 s 14141519
-exit 0 seconds 279 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-day1-0 14 s 1327299
-exit 0 seconds 14 cores 4

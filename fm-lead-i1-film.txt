@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-i1-film 185 s 1385088
-exit 0 seconds 185 cores 4
