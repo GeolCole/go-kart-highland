@@ -24,9 +24,11 @@ def sync():
 done=set(json.load(open(R+'done.json'))) if os.path.exists(R+'done.json') else set()
 if not os.path.exists(OG):
     os.makedirs(OG); url=sh(['git','remote','get-url','origin'],cwd=A.repo).stdout.strip(); git('init','-q','-b',OUTB,cwd=OG); git('config','user.name','Claude',cwd=OG); git('config','user.email','noreply@anthropic.com',cwd=OG); git('remote','add','origin',url,cwd=OG); git('config','core.compression','0',cwd=OG)
+    if git('fetch','-q','--depth','1','--filter=blob:none','origin',OUTB,cwd=OG,tries=2) is not None:      # restarted machine: go on behind what is already delivered
+        git('update-ref','refs/heads/'+OUTB,'FETCH_HEAD',cwd=OG); git('read-tree','FETCH_HEAD',cwd=OG); l=subprocess.run(['git','ls-files','-z'],cwd=OG,capture_output=True).stdout; subprocess.run(['git','update-index','-z','--skip-worktree','--stdin'],cwd=OG,input=l); print('continuing branch with',l.count(b'\0'),'files',flush=True)
 def push(files,msg):
     for f in files: shutil.move(f,OG+'/'+os.path.basename(f))
-    git('add','-A',cwd=OG); git('commit','-qm',msg+'\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RrrG2f75uHsphydr3zuZkP',cwd=OG); return git('push','-q','origin',OUTB,cwd=OG) is not None
+    git('add','--',*[os.path.basename(f) for f in files],cwd=OG); git('commit','-qm',msg+'\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RrrG2f75uHsphydr3zuZkP',cwd=OG); return git('push','-q','origin',OUTB,cwd=OG) is not None
 print('worker',A.id,'cores',os.cpu_count(),flush=True); idle=0
 while True:
     J=sync()
