@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v10-glow 58 s 18910936
+exit 0 seconds 58 cores 4
