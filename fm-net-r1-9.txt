@@ -1,0 +1,2 @@
+frame 0 farm fm-net-r1-9 840 s 1572
+exit 0 seconds 840 cores 4
