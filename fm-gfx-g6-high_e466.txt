@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g6-high_e466 200 s 28310553
+exit 0 seconds 200 cores 4
