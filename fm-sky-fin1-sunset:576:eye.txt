@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-fin1-sunset:576:eye 164 s 441751
+exit 0 seconds 164 cores 4
