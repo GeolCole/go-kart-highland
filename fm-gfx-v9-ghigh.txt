@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v9-ghigh 272 s 40576145
-exit 0 seconds 272 cores 4

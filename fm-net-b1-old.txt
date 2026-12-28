@@ -1,2 +1,0 @@
-frame 0 farm fm-net-b1-old 176 s 17531
-exit 0 seconds 176 cores 4
