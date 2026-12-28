@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-stb-eye-high 0 s 210
-exit 0 seconds 0 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g3p-off-cut.race-phone 80 s 4340552
-exit 0 seconds 80 cores 4
