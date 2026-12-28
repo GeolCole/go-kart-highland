@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-line1-1 241 s 1260
+exit 0 seconds 241 cores 4
