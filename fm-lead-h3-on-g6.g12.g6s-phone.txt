@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-h3-on-g6.g12.g6s-phone 125 s 3270730
+exit 0 seconds 125 cores 4
