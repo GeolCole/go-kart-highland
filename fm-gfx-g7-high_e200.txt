@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g7-high_e200 209 s 27621196
+exit 0 seconds 209 cores 4
