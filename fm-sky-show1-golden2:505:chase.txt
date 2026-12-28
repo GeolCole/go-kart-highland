@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show1-golden2:505:chase 88 s 633761
-exit 0 seconds 88 cores 4

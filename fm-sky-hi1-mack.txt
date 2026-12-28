@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-hi1-mack 14 s 933359
-exit 0 seconds 14 cores 4
