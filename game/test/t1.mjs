@@ -1,0 +1,5 @@
+import { Kart } from '../src/phys.js'; import { PlanDriver, run } from './driver.js'; import { plan, planAt, ACT, L, LAP } from '../src/track.js';
+const t0 = performance.now(); const k = new Kart(); k.reset(0); const r = run(k, new PlanDriver(), 3); console.log('laps', r.T.map(q => q.toFixed(3)), 'max off line', r.maxE.toFixed(3), 'hits', k.nHits, 'ms per lap', ((performance.now() - t0) / 3).toFixed(0));
+const at = (s) => { let b = r.log[0]; for (const q of r.log) if (Math.abs(q[1] - s) < Math.abs(b[1] - s)) b = q; return b; };
+for (const a of ACT) { const row = [a.c]; for (const key of ['lift', 'on', 'off', 'full']) if (a[key]) { const q = at(a[key]); row.push(`${key} ${(q[3] * 3.6).toFixed(1)} / ${(planAt(plan.v, a[key]) * 3.6).toFixed(1)}`); } console.log(row.join('   ')); }
+let md = 0, ms = 0; for (const q of r.log) { const d = Math.abs(q[3] - planAt(plan.v, q[1])) * 3.6; if (d > md) { md = d; ms = q[1]; } } console.log('largest speed difference km/h', md.toFixed(2), 'at s', ms.toFixed(0));

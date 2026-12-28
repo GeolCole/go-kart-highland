@@ -1,0 +1,17 @@
+// How a driver and the kart look: a plain object, and a 20-character text code for saving and sending. Same skeleton for everybody, only the look changes.
+import { STOCK, packKart, unpackKart, randomKart } from './kartlook.js';
+export const PALETTE = [['Black', '#15171a'], ['Graphite', '#3a3f45'], ['Grey', '#8b9096'], ['White', '#f1f2f0'], ['Navy', '#16233f'], ['Blue', '#1b64be'], ['Sky', '#6fb3e0'], ['Teal', '#0f7f83'], ['Forest', '#1f4a35'], ['Lime', '#9ec72c'], ['Yellow', '#f2c81e'], ['Amber', '#f08c00'], ['Orange', '#e4572e'], ['Red', '#cf2a2a'], ['Wine', '#6b1d2c'], ['Pink', '#e58aa6'], ['Violet', '#6a4fa3'], ['Sand', '#cbb592'], ['Olive', '#6a6b3a'], ['Brown', '#5b4030'], ['Denim', '#40618c'], ['Mint', '#9fd8c0'], ['Silver', '#c3c8cc'], ['Gold', '#b8923a']];
+export const SKIN = ['#f0cfb4', '#e0b08c', '#c68d63', '#a26a42', '#74482c', '#4a2e1f'], HEIGHTS = [1.55, 1.60, 1.65, 1.70, 1.75, 1.80, 1.85, 1.90, 1.95];
+export const HELMETS = ['Plain', 'Stripe', 'Two stripes', 'Halves', 'Flame', 'Star', 'Chequered', 'Bands'], VISORS = ['dark', 'mirror', 'clear'], OUTFITS = ['suit', 'hoodie', 'tee'], HANDS = ['gloves', 'bare'];
+// field, number of choices
+const F = [['build', 2], ['height', 9], ['skin', 6], ['helmet', 8], ['hc1', 24], ['hc2', 24], ['visor', 3], ['outfit', 3], ['oc1', 24], ['oc2', 24], ['hands', 2], ['gc', 24], ['shoe', 24]], LIST = { build: ['m', 'f'], height: HEIGHTS, visor: VISORS, outfit: OUTFITS, hands: HANDS };
+export const DEFAULT = { build: 'm', height: 1.80, skin: 1, helmet: 1, hc1: 3, hc2: 12, visor: 'dark', outfit: 'hoodie', oc1: 4, oc2: 0, hands: 'gloves', gc: 0, shoe: 1, number: 48, ...STOCK };
+const num = (n) => Math.min(99, Math.max(1, Math.round(+n) || 1));
+export function encode(a) { let s = '1'; for (const [k, n] of F) { const l = LIST[k]; let i = l ? (k === 'height' ? Math.round((a.height - 1.55) / .05) : l.indexOf(a[k])) : Math.round(+a[k]); if (!(i >= 0 && i < n)) { const d = DEFAULT[k]; i = l ? (k === 'height' ? 5 : l.indexOf(d)) : d; } s += i.toString(36); } return s + String(num(a.number)).padStart(2, '0') + packKart(a); }
+export function decode(t) { const o = { ...DEFAULT }; if (typeof t !== 'string' || t[0] !== '1' || t.length < 16) return o; F.forEach(([k, n], j) => { const i = parseInt(t[1 + j], 36); if (i >= 0 && i < n) o[k] = LIST[k] ? LIST[k][i] : i; }); o.number = num(t.slice(14, 16)); return Object.assign(o, unpackKart(t.slice(16))); }
+// a believable look: colours that go together, not one of each
+export function random(rnd = Math.random) {
+  const pick = (a) => a[Math.floor(rnd() * a.length) % a.length], dark = [0, 1, 4, 8, 14, 18, 19, 20], loud = [5, 7, 9, 10, 11, 12, 13, 15, 16, 6], calm = [2, 3, 17, 21, 22], main = pick(loud), out = pick(['suit', 'suit', 'hoodie', 'tee', 'tee']);
+  return { build: rnd() < .4 ? 'f' : 'm', height: 0, skin: Math.floor(rnd() * 6), helmet: Math.floor(rnd() * 8), hc1: rnd() < .55 ? pick(calm) : pick(dark), hc2: main, visor: pick(['dark', 'dark', 'mirror', 'clear']), outfit: out, oc1: rnd() < .3 ? main : pick(rnd() < .7 ? dark : calm), oc2: rnd() < .7 ? main : pick(calm), hands: rnd() < (out === 'suit' ? .9 : .35) ? 'gloves' : 'bare', gc: rnd() < .6 ? 0 : main, shoe: pick([0, 1, 3, 2, main]), number: 1 + Math.floor(rnd() * 99), ...randomKart(rnd) };
+}
+export function randomDriver(rnd = Math.random) { const a = random(rnd), g = (rnd() + rnd() + rnd() - 1.5) * .16; a.height = Math.min(1.95, Math.max(1.55, Math.round(((a.build === 'f' ? 1.67 : 1.79) + g) / .05) * .05)); return a; }

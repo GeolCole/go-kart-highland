@@ -1,6 +1,6 @@
 """Free-trajectory minimum-lap-time optimal control for a rental kart (transient single-track, curvilinear coords)."""
 import numpy as np, casadi as ca, sys, time
-sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+sys.path.insert(0,'/work/py')
 from refline import *
 G=9.81
 P0=dict(m=210.,mk=130.,L=1.07,fr=0.57,h=0.27,Iz=26.,mu=1.45,C=1.45,apk=0.131,rho=1.16,CdA=0.65,crr=0.022,meq=1.07,
@@ -118,7 +118,7 @@ def reref(sol,ds):
     P,th,k,s,L=resample_closed(sol['path'],ds,smooth=0.0); return (P,th,k,s,L)
 HUMAN=dict(uf=0.985,ur=0.95,urb=0.88,lam=0.35)
 def base_ref(ds=1.5):
-    M=np.load('/tmp/claude-0/s/193920598711/scratchpad/work/mincurv.npz'); return resample_closed(M['p'],ds,smooth=1.0)
+    M=np.load('/work/work/mincurv.npz'); return resample_closed(M['p'],ds,smooth=1.0)
 def calibrate(target,p,ref,mu0=1.25,mu1=1.33,w=(4e-3,1e-2,1e-2)):
     a=solve(ref,{**p,'mu':mu0},w=w); b=solve(ref,{**p,'mu':mu1},w=w); A,B=(mu0,a),(mu1,b)
     for _ in range(4):
@@ -127,7 +127,7 @@ def calibrate(target,p,ref,mu0=1.25,mu1=1.33,w=(4e-3,1e-2,1e-2)):
         A,B=B,(m,c)
     return m,c
 if __name__=='__main__':
-    M=np.load('/tmp/claude-0/s/193920598711/scratchpad/work/mincurv.npz'); ref=resample_closed(M['p'],1.5,smooth=1.0)
+    M=np.load('/work/work/mincurv.npz'); ref=resample_closed(M['p'],1.5,smooth=1.0)
     ref=(ref[0],ref[1],ref[2],ref[3],ref[4]); p=dict(P0); p['mu']=float(sys.argv[1]) if len(sys.argv)>1 else 1.45
     r=solve(ref,p,verbose=0); print('mu',p['mu'],'lap',round(r['lap'],3),r['status'],'it',r['it'],'wall',round(r['wall'],1),'path len',round(float(np.hypot(*np.diff(np.vstack([r['path'],r['path'][:1]]),axis=0).T).sum()),1),'vmin/vmax kmh',r['X'][:,2].min()*3.6,r['X'][:,2].max()*3.6)
-    import pickle; pickle.dump(r,open(f'/tmp/claude-0/s/193920598711/scratchpad/work/sol_mu{p["mu"]:.2f}.pkl','wb'))
+    import pickle; pickle.dump(r,open(f'/work/work/sol_mu{p["mu"]:.2f}.pkl','wb'))

@@ -1,7 +1,7 @@
 """Mistake costs for the locked plan, brake and lift errors separated (independent simulator)."""
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys; sys.path.insert(0,'/work/py')
 import numpy as np, json, pickle, verify as V
-W='/tmp/claude-0/s/193920598711/scratchpad/work/'; r=pickle.load(open(W+'final.pkl','rb')); p=r['p']; P=r['path']; X=r['X']; seg=np.hypot(*np.diff(np.vstack([P,P[:1]]),axis=0).T); S=np.r_[0,np.cumsum(seg)]; L=S[-1]; S=S[:-1]
+W='/work/work/'; r=pickle.load(open(W+'final.pkl','rb')); p=r['p']; P=r['path']; X=r['X']; seg=np.hypot(*np.diff(np.vstack([P,P[:1]]),axis=0).T); S=np.r_[0,np.cumsum(seg)]; L=S[-1]; S=S[:-1]
 Q=np.vstack([P[-3:],P,P[:3]]); th=np.unwrap(np.arctan2(*(np.gradient(Q,axis=0)[:,::-1]).T))[3:-3]; XY=P-P.mean(0); par=V.par.copy(); par[0]=p['m']; par[5]=p['mu']
 EV=np.array(json.load(open(W+'style_dab20.json'))['ev'],float); N=['T1','T2','T5-6','T7','T8','T10','T16-17']
 def go(e): o,l=V.run(XY,S,L,th,r['head'],X[:,5],X[:,4],X[:,2],X[:,3],e,par,2,0.,0,.03); return (round(float(o[-1]),2),round(float(np.abs(l[:,2]).max()),2)) if len(l)>1000 and o[-1]>30 else ('spin',9)

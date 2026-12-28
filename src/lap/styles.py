@@ -1,7 +1,7 @@
 """Which braking style should a real driver use? Solve each style, then drive each one 400 times with human timing errors in the independent simulator."""
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys; sys.path.insert(0,'/work/py')
 import numpy as np, pickle, json, os
-W='/tmp/claude-0/s/193920598711/scratchpad/work/'
+W='/work/work/'
 def mk(style):
     f=W+f'style_{style}.pkl'
     if os.path.exists(f): return pickle.load(open(f,'rb'))

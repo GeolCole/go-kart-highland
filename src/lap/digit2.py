@@ -1,5 +1,5 @@
 # sub-pixel barrier-face tracing on unrolled strips (dynamic programming), two surveys, iterate centreline
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys; sys.path.insert(0,'/work/py')
 from digit1 import *
 from scipy.ndimage import gaussian_filter1d, median_filter
 import json

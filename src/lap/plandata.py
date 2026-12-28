@@ -1,6 +1,6 @@
 """Everything the plan, guide and film need, in local metres (origin NZTM 1298330, 5003410), from the final solution."""
 import pickle,numpy as np,json
-W='/tmp/claude-0/s/193920598711/scratchpad/work/'
+W='/work/work/'
 r=pickle.load(open(W+'final.pkl','rb')); T=json.load(open(W+'track.json')); O=np.array([1298330.,5003410.])
 X,o,dt,P=r['X'],r['out'],r['dt'],r['path']-O; N=len(P)
 seg=np.hypot(*np.diff(np.vstack([P,P[:1]]),axis=0).T); s=np.r_[0,np.cumsum(seg)][:-1]; L=float(seg.sum()); t=np.r_[0,np.cumsum(dt)][:-1]; lap=r['lap']

@@ -1,5 +1,5 @@
 import numpy as np,json,sys
-sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+sys.path.insert(0,'/work/py')
 from scipy.ndimage import median_filter,gaussian_filter1d
 D=np.load('work/dig.npz'); p,d,ss,L=D['p'],D['d'],D['ss'],float(D['L']); N=len(p); idx=np.arange(N); nrm=np.c_[-d[:,1],d[:,0]]
 def clean(e): return median_filter(e,11,mode='wrap')

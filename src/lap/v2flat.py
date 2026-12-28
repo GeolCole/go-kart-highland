@@ -1,5 +1,5 @@
 """Cost of refusing to lift in one corner, with the engine measured from the video."""
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py'); from ocp import *; import json
+import sys; sys.path.insert(0,'/work/py'); from ocp import *; import json
 from mate6 import st,LB0,BW
 EXN={'T1':(40,92),'T2':(98,150),'T7':(262,318),'T9-10':(389,430),'T16-17':(536,586)}
 mu,c=float(sys.argv[1]),sys.argv[2]; ref=base_ref(2.0); w=(4e-3,1e-2,1.2e-2); p={**P0,'mu':mu,'m':219.,'hpw':6.4,'vtop':48.3/3.6,'uf':1.0,'ur':.95,'urb':.90,'lam':0.05,'l1':0,'bmax':.2,'bwin':BW}

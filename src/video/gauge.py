@@ -1,5 +1,5 @@
 import numpy as np, cv2, glob; from scipy.signal import savgol_filter, medfilt
-D='/tmp/claude-0/s/193920598711/scratchpad/vid/'; z=np.load(D+'dig.npz'); fs=sorted(glob.glob(D+'g30/*.jpg')); cx,cy=281-180,497-410; th=np.arange(-70,100,.25); T=np.radians(th); r=np.arange(61,76,.5); B=[]
+D='/work/vid/'; z=np.load(D+'dig.npz'); fs=sorted(glob.glob(D+'g30/*.jpg')); cx,cy=281-180,497-410; th=np.arange(-70,100,.25); T=np.radians(th); r=np.arange(61,76,.5); B=[]
 for f in fs:
     a=cv2.imread(f).astype(np.float32); X=cx+np.outer(np.sin(T),r); Y=cy-np.outer(np.cos(T),r); s=cv2.remap(a,X.astype(np.float32),Y.astype(np.float32),cv2.INTER_LINEAR); bl=s[...,0]-s[...,2]; B.append(np.sort(bl,1)[:,-8:].mean(1))
 B=np.array(B); t=np.arange(len(B))/30.; m=(t>=1.25)&(t<=60.55); B=B[m]; t=t[m]; vd=np.interp(t,z['t'],z['v'])

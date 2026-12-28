@@ -1,7 +1,7 @@
 """Drive a solved plan in the independent simulator: at other grip levels, and with human timing errors."""
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys; sys.path.insert(0,'/work/py')
 import numpy as np, pickle, json, verify as V
-W='/tmp/claude-0/s/193920598711/scratchpad/work/'
+W='/work/work/'
 f=sys.argv[1]; r=pickle.load(open(W+f+'.pkl','rb')); p=r['p']; P=r['path']; X=r['X']; seg=np.hypot(*np.diff(np.vstack([P,P[:1]]),axis=0).T); S=np.r_[0,np.cumsum(seg)]; L=S[-1]; S=S[:-1]
 Q=np.vstack([P[-3:],P,P[:3]]); th=np.unwrap(np.arctan2(*(np.gradient(Q,axis=0)[:,::-1]).T))[3:-3]; XY=P-P.mean(0); par=V.par.copy(); par[0]=p['m']; par[5]=p['mu']; par[13]=p['vtop']; par[14]=p['hpw']
 def events(dab=None):

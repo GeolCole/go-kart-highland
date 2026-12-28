@@ -1,7 +1,7 @@
 """Lap at the user's weight with the engine and top speed measured from the on-board video. Styles as in styles.py; simulator check with the same human-timing noise."""
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys; sys.path.insert(0,'/work/py')
 import numpy as np, pickle, json, os
-W='/tmp/claude-0/s/193920598711/scratchpad/work/'
+W='/work/work/'
 def solve_style(style,mu,hp=6.4,vt=48.3,m=219.,ds=.5):
     from ocp import resample_closed,solve; from final1 import w; from final4 import BWT; from mate6 import st,LB0
     F=pickle.load(open(W+'final.pkl','rb')); ref=resample_closed(F['path'],ds,smooth=0.0015*len(F['path'])*0.02); a,b=st(386),st(404.5)

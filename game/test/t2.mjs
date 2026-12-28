@@ -1,0 +1,4 @@
+import { Kart } from '../src/phys.js'; import { VerifyDriver, run, EV, pedals } from './driver.js'; import { readFileSync } from 'node:fs';
+const R = JSON.parse(readFileSync(new URL('./ref_events.json', import.meta.url))), N = ['T1', 'T2', 'T5-6', 'T7', 'T8', 'T16-17'];
+const go = (e) => { const k = new Kart({ walls: false }); k.reset(0); const r = run(k, new VerifyDriver(pedals(e)), 2); return [r.T[1], r.maxE]; }, b = go(EV); console.log('base', b, R.base);
+N.forEach((n, i) => { const o = []; for (const [k, c, dx] of [['early4', 0, -4], ['late2', 0, 2], ['late4', 0, 4], ['thr5', 1, -5]]) { const e = EV.map(q => q.slice()); e[i][c] += dx; const g = go(e); o.push(`${k} ${(g[0] - b[0]).toFixed(3)} / ${R.m[n][k][0]} , ${g[1].toFixed(2)} / ${R.m[n][k][1]}`); } console.log(n, o.join('  |  ')); });

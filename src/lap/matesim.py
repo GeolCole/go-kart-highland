@@ -1,5 +1,5 @@
 """Independent simulator (no optimiser code): what happens on the plan's line if you refuse to lift at T1/T2/T7/T10?"""
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys; sys.path.insert(0,'/work/py')
 from verify import *
 names=['T1','T2','T5-6','T7','T8','T10','T16-17']
 for mu in (1.295,1.35,1.40):

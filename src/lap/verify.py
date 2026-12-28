@@ -1,7 +1,7 @@
 """Independent verification: Cartesian, time-domain RK4 @1 ms, closed-loop driver. No code shared with the optimiser."""
 import numpy as np, pickle, sys, json
 from numba import njit
-r=pickle.load(open('/tmp/claude-0/s/193920598711/scratchpad/work/final.pkl','rb')); p=r['p']; P=r['path']; X=r['X']
+r=pickle.load(open('/work/work/final.pkl','rb')); p=r['p']; P=r['path']; X=r['X']
 seg=np.hypot(*np.diff(np.vstack([P,P[:1]]),axis=0).T); S=np.r_[0,np.cumsum(seg)]; L=S[-1]; S=S[:-1]
 Q=np.vstack([P[-3:],P,P[:3]]); th=np.unwrap(np.arctan2(*(np.gradient(Q,axis=0)[:,::-1]).T))[3:-3]
 O=P.mean(0); XY=P-O; Vref=X[:,2]; Rref=X[:,4]; Dref=X[:,5]; hd=r['head']; vyr=X[:,3]
@@ -46,4 +46,4 @@ def run(XY,S,L,th,hd,Dref,Rref,Vref,vyr,ev,q,laps,steer_noise,seed,pre):
 EV=np.array([[52.6,69.4,0,0,0,0,0],[106.1,126.6,0,0,0,0,0],[203.6,227.4,0,212.0,.30,4.5,219.5],[268.5,295.8,0,0,0,0,0],[346.2,375.7,0,354.0,.30,5.5,362.5],[406.5,413.0,.05,0,0,0,0],[541.1,565.8,0,0,0,0,0]],float)
 if __name__=='__main__':
     lap,log=run(XY,S,L,th,hd,Dref,Rref,Vref,vyr,EV,par,3,0.,0,0.03); print('closed-loop laps (s):',lap.round(3),' max |offset| m',abs(log[:,2]).max().round(3),' rms',np.sqrt((log[:,2]**2).mean()).round(3),' vmin km/h',(log[:,3].min()*3.6).round(1))
-    np.save('/tmp/claude-0/s/193920598711/scratchpad/work/verify_log.npy',log)
+    np.save('/work/work/verify_log.npy',log)

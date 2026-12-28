@@ -1,0 +1,6 @@
+// The first thing anybody sees: picture, name, loading bar. On a phone held upright it asks for the phone to be turned; the same sheet comes back whenever the phone is upright (main.js, .turn).
+// Used by build/build.mjs (it is part of index.html, so it is there with the first paint) and by main.js.
+import { wordmark } from './logo.js';
+const PHONE = '<svg class="ph" viewBox="0 0 64 64" aria-hidden="true"><path class="ar" d="M9.5 24A24 24 0 0 1 25 9.6"/><path class="ar" d="M54.5 40A24 24 0 0 1 39 54.4"/><path class="ah" d="M27.8 13.6 26 8.2l-5.6 1.2M36.2 50.4 38 55.8l5.6-1.2"/><g class="tn"><rect x="21" y="11" width="22" height="42" rx="5"/><path class="is" d="M30 15.4h4"/><path class="rl" d="M27 46c0-7 10-7 10-14s-10-6-10-13"/></g></svg>';
+export const turnHint = `<div class="ro">${PHONE}<div><b>Turn your phone sideways</b><span>Nothing happens? Swipe down from the top right corner and switch off the rotation lock.</span></div></div>`;
+export const startSheet = (tip) => `<div class="art"></div><div class="li">${wordmark()}<div class="u">Highlands, Cromwell</div>${turnHint}${tip === undefined ? '' : `<div class="b"><i style="width:2%"></i></div><div class="lr"><div class="m">Loading</div><div class="ti">${tip}</div></div>`}</div>`;

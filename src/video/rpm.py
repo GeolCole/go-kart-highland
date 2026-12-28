@@ -1,6 +1,6 @@
 """Engine speed from the sound: one gear, so engine note = road speed. Track a harmonic comb with dynamic programming."""
 import numpy as np, scipy.io.wavfile as w, scipy.signal as s
-D='/tmp/claude-0/s/193920598711/scratchpad/vid/'; fs,a=w.read(D+'a.wav'); a=a.astype(float)/32768
+D='/work/vid/'; fs,a=w.read(D+'a.wav'); a=a.astype(float)/32768
 d=s.decimate(a,20,ftype='fir'); f0=fs/20; hop=64; nps=640; f,t,S=s.spectrogram(d,f0,nperseg=nps,noverlap=nps-hop,nfft=8192,window='hann'); P=10*np.log10(S+1e-12)
 P=P-s.medfilt2d(P[::4],(41,1)).repeat(4,0)[:len(P)]; P=np.clip(P,0,14)
 z=np.load(D+'dig.npz'); vg=np.interp(t,z['t'],z['v'])

@@ -1,6 +1,6 @@
-import sys,json; sys.argv=['x','v2_dab20_1.42_6.4_219','0']; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys,json; sys.argv=['x','v2_dab20_1.42_6.4_219','0']; sys.path.insert(0,'/work/py')
 import io,contextlib
-with contextlib.redirect_stdout(io.StringIO()): exec(open('/tmp/claude-0/s/193920598711/scratchpad/py/vsim.py').read().split("n=int(sys.argv[2])")[0])
+with contextlib.redirect_stdout(io.StringIO()): exec(open('/work/py/vsim.py').read().split("n=int(sys.argv[2])")[0])
 B=EV.copy(); B[:,0]+=[-2,2,0,2,2,-2]; B[:,1]+=[-4,-2,-4,-2,0,-4]; import time; t0=time.time()
 for lab,base in (('on the marks',B),('aiming 2 m early / throttle 1 m later',B+np.array([-2,1,0,-1,0,0,-1.])*np.where(np.arange(7)[None]>=3,(B[:,4:5]>0),True))):
     for sig,nz in ((.6,.004),(1.0,.008),(1.5,.010)):

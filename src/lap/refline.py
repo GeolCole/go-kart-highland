@@ -2,7 +2,7 @@ import numpy as np, json
 from scipy.interpolate import CubicSpline, splprep, splev
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
-T=json.load(open('/tmp/claude-0/s/193920598711/scratchpad/work/track.json'))
+T=json.load(open('/work/work/track.json'))
 def resample_closed(P,ds,smooth=0.0):
     P=np.vstack([P,P[:1]]); tck,_=splprep(P.T,s=smooth,per=True); u=np.linspace(0,1,40001); q=np.array(splev(u,tck)).T
     S=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))]; L=S[-1]; N=int(round(L/ds)); s=np.arange(N)*L/N; ut=np.interp(s,S,u)
@@ -34,4 +34,4 @@ if __name__=='__main__':
     C=np.array(T['centre'])
     p,th,k,s,L=resample_closed(C[::4],1.0,smooth=60); print('ref len',L,len(p),'max|k|',abs(k).max(),'Rmin',1/abs(k).max())
     lim,ap=ray_limits(p,th); print({a:(round(b.min(),2),round(b.max(),2)) for a,b in lim.items()}); print({a:np.isfinite(b[1]).sum() for a,b in ap.items()})
-    np.savez('/tmp/claude-0/s/193920598711/scratchpad/work/ref0.npz',p=p,th=th,k=k,s=s,L=L,nL=lim['L'],nR=lim['R'],nRA=lim['RA'],**{'ap_'+a:b[1] for a,b in ap.items()})
+    np.savez('/work/work/ref0.npz',p=p,th=th,k=k,s=s,L=L,nL=lim['L'],nR=lim['R'],nRA=lim['RA'],**{'ap_'+a:b[1] for a,b in ap.items()})

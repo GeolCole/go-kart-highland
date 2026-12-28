@@ -1,5 +1,5 @@
 """Plan variants: grip level x driver mass x braking style. style 'trail' = squeeze and bleed off (first plan); 'dab' = one short brake while the kart is still straight, then coast."""
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys; sys.path.insert(0,'/work/py')
 from ocp import *; import pickle, json
 from final1 import w,ln
 from final4 import BWT

@@ -1,8 +1,8 @@
 """Turn rate from the picture: track sky and hills between frames 1/30 s apart, convert to rays with the fitted camera, solve the rotation."""
 import numpy as np, cv2, sys, glob
-sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/scene/backdrop'); from camfit import unproject
-D='/tmp/claude-0/s/193920598711/scratchpad/vid/'; a,b=float(sys.argv[1]),float(sys.argv[2]); W,H=1054,592
-fit={float(f[-9:-4]):np.load(f) for f in glob.glob('/tmp/claude-0/s/193920598711/scratchpad/scene/backdrop/work/lap_t0*.npy')}; tk=np.array(sorted(fit)); PR=np.array([fit[k][1:3] for k in tk]); cv2.setNumThreads(1)
+sys.path.insert(0,'/work/scene/backdrop'); from camfit import unproject
+D='/work/vid/'; a,b=float(sys.argv[1]),float(sys.argv[2]); W,H=1054,592
+fit={float(f[-9:-4]):np.load(f) for f in glob.glob('/work/scene/backdrop/work/lap_t0*.npy')}; tk=np.array(sorted(fit)); PR=np.array([fit[k][1:3] for k in tk]); cv2.setNumThreads(1)
 def rays(p,pit,rol):
     az,el=unproject((0.,pit,rol,387.,.07,.918),p[:,0],p[:,1],W,H); az,el=np.radians(az),np.radians(el); return np.c_[np.sin(az)*np.cos(el),np.sin(el),np.cos(az)*np.cos(el)]
 out=[]; i0,i1=int(a*30)+1,int(b*30)+1; prev=cv2.imread(D+f'f30/{i0:05d}.jpg',0)

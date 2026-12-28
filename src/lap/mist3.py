@@ -1,7 +1,7 @@
 """Mistake costs for the re-tuned plan (independent simulator), one group of corners per process."""
-import sys,json; g=[int(c) for c in sys.argv[1]]; sys.argv=['x','v2_dab20_1.42_6.4_219','0']; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys,json; g=[int(c) for c in sys.argv[1]]; sys.argv=['x','v2_dab20_1.42_6.4_219','0']; sys.path.insert(0,'/work/py')
 import io,contextlib
-with contextlib.redirect_stdout(io.StringIO()): exec(open('/tmp/claude-0/s/193920598711/scratchpad/py/vsim.py').read().split("n=int(sys.argv[2])")[0])
+with contextlib.redirect_stdout(io.StringIO()): exec(open('/work/py/vsim.py').read().split("n=int(sys.argv[2])")[0])
 B=EV.copy(); B[:,0]+=[-2,2,0,2,2,-2]; B[:,1]+=[-4,-2,-4,-2,0,-4]; N_=['T1','T2','T5-6','T7','T8','T16-17']
 f=lambda e:(lambda a:(round(float(a[0]),2) if np.isfinite(a[0]) else 'spin',round(float(a[1]),1)))(go(e)); b=f(B); out={'base':b,'ev':B.round(1).tolist()}; 
 d_=lambda a:(a[0] if a[0]=='spin' else round(a[0]-b[0],2),a[1])

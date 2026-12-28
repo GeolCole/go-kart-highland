@@ -1,0 +1,3 @@
+// node simp.mjs in.f32 in.u32 targetTris maxErr out.u32 [lockBorder] : quadric mesh thinning (meshoptimizer)
+import fs from 'fs'; import {createRequire} from 'module'; const rq=createRequire('/work/game/node/'); const {MeshoptSimplifier:M}=await import(rq.resolve('meshoptimizer'));
+await M.ready; const [,,a,b,n,e,o,lb]=process.argv; const rd=f=>{const q=fs.readFileSync(f);return q.buffer.slice(q.byteOffset,q.byteOffset+q.length)}; const V=new Float32Array(rd(a)),I=new Uint32Array(rd(b)); const [r,err]=M.simplify(I,V,3,Math.floor(+n)*3,+e,lb==='1'?['LockBorder']:[]); fs.writeFileSync(o,Buffer.from(r.buffer,r.byteOffset,r.byteLength)); console.log('tris',I.length/3,'->',r.length/3,'err',err)

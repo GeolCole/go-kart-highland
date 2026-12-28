@@ -1,5 +1,5 @@
 """Joint calibration. For a tyre variant: (1) grip that makes the best possible 80 kg lap = record*(1-gap); (2) lap of a 90 kg driver who is flat everywhere except three 20 % brakes at the same grip."""
-import sys; sys.path.insert(0,'/tmp/claude-0/s/193920598711/scratchpad/py')
+import sys; sys.path.insert(0,'/work/py')
 from ocp import *; import pickle, json
 from mate6 import LB0,BW
 tag,C,apk,vt,hpw=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4])/3.6,float(sys.argv[5]); mus=[float(x) for x in sys.argv[6].split(',')]

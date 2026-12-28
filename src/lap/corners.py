@@ -1,5 +1,5 @@
 import pickle,numpy as np,json
-r=pickle.load(open('/tmp/claude-0/s/193920598711/scratchpad/work/final.pkl','rb')); X,o,dt,P=r['X'],r['out'],r['dt'],r['path']; N=len(P)
+r=pickle.load(open('/work/work/final.pkl','rb')); X,o,dt,P=r['X'],r['out'],r['dt'],r['path']; N=len(P)
 s=np.r_[0,np.cumsum(np.hypot(*np.diff(np.vstack([P,P[:1]]),axis=0).T))][:-1]; t=np.r_[0,np.cumsum(dt)][:-1]; ay=o[:,5]; v=X[:,2]*3.6
 nL,nR=r['nL']-X[:,0],r['nR']-X[:,0]
 segs=[];i=0
