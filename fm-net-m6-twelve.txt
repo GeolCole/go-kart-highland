@@ -1,0 +1,2 @@
+frame 0 farm fm-net-m6-twelve 287 s 40285
+exit 0 seconds 287 cores 4
