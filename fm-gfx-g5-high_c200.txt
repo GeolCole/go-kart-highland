@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g5-high_c200 201 s 28729918
+exit 0 seconds 202 cores 4
