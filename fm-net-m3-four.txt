@@ -1,0 +1,2 @@
+frame 0 farm fm-net-m3-four 270 s 33562
+exit 0 seconds 270 cores 4
