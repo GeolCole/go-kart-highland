@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g3p-on-pit.cut.race-high 145 s 3254119
-exit 0 seconds 145 cores 4
