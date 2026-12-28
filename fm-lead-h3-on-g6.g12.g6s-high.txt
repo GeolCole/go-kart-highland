@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-h3-on-g6.g12.g6s-high 150 s 2000619
+exit 0 seconds 150 cores 4
