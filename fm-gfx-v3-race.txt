@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v3-race 188 s 15480785
+exit 0 seconds 188 cores 4
