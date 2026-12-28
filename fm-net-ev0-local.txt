@@ -1,0 +1,2 @@
+frame 0 farm fm-net-ev0-local 35 s 872
+exit 0 seconds 35 cores 4
