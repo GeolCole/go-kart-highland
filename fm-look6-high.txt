@@ -1,2 +1,0 @@
-frame 0 farm fm-look6-high 37 s 595546
-exit 0 seconds 37 cores 4

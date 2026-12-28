@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-spot1-high 75 s 1644124
-exit 0 seconds 75 cores 4

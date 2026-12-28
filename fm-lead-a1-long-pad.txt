@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-a1-long-pad 165 s 93297
-exit 0 seconds 165 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v1-pit_high 186 s 11962279
-exit 0 seconds 187 cores 4

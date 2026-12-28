@@ -1,2 +1,0 @@
-frame 0 farm fm-look5-eye-high 287 s 6204839
-exit 0 seconds 287 cores 4

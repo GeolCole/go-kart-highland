@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v9-gphone 154 s 42423951
-exit 0 seconds 154 cores 4
