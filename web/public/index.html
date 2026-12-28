@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Highlands Kart</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#12100d;color:#f6efe4;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(560px,100%)}h1{font-size:44px;line-height:1.05;margin:0 0 12px}p{margin:0 0 20px;color:#d3c7b4}table{width:100%;border-collapse:collapse;font-size:18px}td{padding:9px 0;border-top:1px solid #3a332a}td:first-child{width:44px;color:#f58220}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+small{display:block;margin-top:24px;color:#a4977f}
+</style></head><body><main><h1>Highlands Kart</h1><p>The game moves in here as soon as the first version is ready.</p><table id="t"></table><p id="s">Checking the times database…</p><small>Unofficial fan-made simulator. Not affiliated with Highlands Motorsport Park.</small></main>
+<script>
+const f=ms=>`${Math.floor(ms/60000)?Math.floor(ms/60000)+':':''}${(ms%60000/1000).toFixed(3).padStart(ms>=60000?6:1,'0')}`;
+fetch('/api/board').then(r=>r.json()).then(b=>{const s=document.getElementById('s'),t=document.getElementById('t');if(b.error)throw Error(b.error);s.textContent=b.top.length?'Top 10':'Leaderboard connected. No laps yet.';for(const r of b.top){const tr=t.insertRow();for(const x of[r.rank,r.name,f(r.ms)])tr.insertCell().textContent=x}}).catch(e=>{document.getElementById('s').textContent='The leaderboard is not connected yet ('+e.message+').'});
+</script></body></html>
