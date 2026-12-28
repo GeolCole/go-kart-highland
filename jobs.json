@@ -2,24 +2,6 @@
 "stop": false,
 "jobs": [
 {
-"id": "ct_0639_0709",
-"w": 10,
-"script": "comp_chunk.py",
-"args": {
-"src": "p2_0639_0709",
-"srcw": "10",
-"film": "lap",
-"shift": "0",
-"first": "639",
-"last": "709",
-"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/lapfilm.npz",
-"w": "640",
-"h": "360",
-"meas": "/tmp/claude-0/s/193920598711/scratchpad/film/meas/test.npz"
-},
-"prefix": 1
-},
-{
 "id": "or4_0",
 "w": 2,
 "script": "ortho.py",
@@ -117,7 +99,7 @@
 "w": 1
 },
 {
-"id": "mcf_0000_0007",
+"id": "mcg_0000_0007",
 "w": 1,
 "script": "comp_chunk.py",
 "args": {
@@ -154,7 +136,7 @@
 "w": 2
 },
 {
-"id": "mcf_0148_0155",
+"id": "mcg_0148_0155",
 "w": 2,
 "script": "comp_chunk.py",
 "args": {
@@ -191,7 +173,7 @@
 "w": 3
 },
 {
-"id": "mcf_0296_0303",
+"id": "mcg_0296_0303",
 "w": 3,
 "script": "comp_chunk.py",
 "args": {
@@ -228,7 +210,7 @@
 "w": 4
 },
 {
-"id": "mcf_0444_0451",
+"id": "mcg_0444_0451",
 "w": 4,
 "script": "comp_chunk.py",
 "args": {
@@ -265,7 +247,7 @@
 "w": 5
 },
 {
-"id": "mcf_0592_0599",
+"id": "mcg_0592_0599",
 "w": 5,
 "script": "comp_chunk.py",
 "args": {
@@ -302,7 +284,7 @@
 "w": 6
 },
 {
-"id": "mcf_0740_0747",
+"id": "mcg_0740_0747",
 "w": 6,
 "script": "comp_chunk.py",
 "args": {
@@ -339,7 +321,7 @@
 "w": 7
 },
 {
-"id": "mcf_0888_0895",
+"id": "mcg_0888_0895",
 "w": 7,
 "script": "comp_chunk.py",
 "args": {
@@ -376,7 +358,7 @@
 "w": 8
 },
 {
-"id": "mcf_1036_1043",
+"id": "mcg_1036_1043",
 "w": 8,
 "script": "comp_chunk.py",
 "args": {
@@ -413,7 +395,7 @@
 "w": 9
 },
 {
-"id": "mcf_1184_1191",
+"id": "mcg_1184_1191",
 "w": 9,
 "script": "comp_chunk.py",
 "args": {
@@ -450,7 +432,7 @@
 "w": 10
 },
 {
-"id": "mcf_1332_1339",
+"id": "mcg_1332_1339",
 "w": 10,
 "script": "comp_chunk.py",
 "args": {
@@ -487,7 +469,7 @@
 "w": 11
 },
 {
-"id": "mcf_1480_1487",
+"id": "mcg_1480_1487",
 "w": 11,
 "script": "comp_chunk.py",
 "args": {
@@ -524,7 +506,7 @@
 "w": 12
 },
 {
-"id": "mcf_1628_1635",
+"id": "mcg_1628_1635",
 "w": 12,
 "script": "comp_chunk.py",
 "args": {
@@ -561,7 +543,7 @@
 "w": 1
 },
 {
-"id": "mcf_0008_0042",
+"id": "mcg_0008_0042",
 "w": 1,
 "script": "comp_chunk.py",
 "args": {
@@ -598,7 +580,7 @@
 "w": 2
 },
 {
-"id": "mcf_0156_0190",
+"id": "mcg_0156_0190",
 "w": 2,
 "script": "comp_chunk.py",
 "args": {
@@ -635,7 +617,7 @@
 "w": 3
 },
 {
-"id": "mcf_0304_0338",
+"id": "mcg_0304_0338",
 "w": 3,
 "script": "comp_chunk.py",
 "args": {
@@ -672,7 +654,7 @@
 "w": 4
 },
 {
-"id": "mcf_0452_0486",
+"id": "mcg_0452_0486",
 "w": 4,
 "script": "comp_chunk.py",
 "args": {
@@ -709,7 +691,7 @@
 "w": 5
 },
 {
-"id": "mcf_0600_0634",
+"id": "mcg_0600_0634",
 "w": 5,
 "script": "comp_chunk.py",
 "args": {
@@ -746,7 +728,7 @@
 "w": 6
 },
 {
-"id": "mcf_0748_0782",
+"id": "mcg_0748_0782",
 "w": 6,
 "script": "comp_chunk.py",
 "args": {
@@ -783,7 +765,7 @@
 "w": 7
 },
 {
-"id": "mcf_0896_0930",
+"id": "mcg_0896_0930",
 "w": 7,
 "script": "comp_chunk.py",
 "args": {
@@ -820,7 +802,7 @@
 "w": 8
 },
 {
-"id": "mcf_1044_1078",
+"id": "mcg_1044_1078",
 "w": 8,
 "script": "comp_chunk.py",
 "args": {
@@ -857,7 +839,7 @@
 "w": 9
 },
 {
-"id": "mcf_1192_1226",
+"id": "mcg_1192_1226",
 "w": 9,
 "script": "comp_chunk.py",
 "args": {
@@ -894,7 +876,7 @@
 "w": 10
 },
 {
-"id": "mcf_1340_1374",
+"id": "mcg_1340_1374",
 "w": 10,
 "script": "comp_chunk.py",
 "args": {
@@ -931,7 +913,7 @@
 "w": 11
 },
 {
-"id": "mcf_1488_1522",
+"id": "mcg_1488_1522",
 "w": 11,
 "script": "comp_chunk.py",
 "args": {
@@ -968,7 +950,7 @@
 "w": 12
 },
 {
-"id": "mcf_1636_1670",
+"id": "mcg_1636_1670",
 "w": 12,
 "script": "comp_chunk.py",
 "args": {
@@ -1005,7 +987,7 @@
 "w": 1
 },
 {
-"id": "mcf_0043_0077",
+"id": "mcg_0043_0077",
 "w": 1,
 "script": "comp_chunk.py",
 "args": {
@@ -1042,7 +1024,7 @@
 "w": 2
 },
 {
-"id": "mcf_0191_0225",
+"id": "mcg_0191_0225",
 "w": 2,
 "script": "comp_chunk.py",
 "args": {
@@ -1079,7 +1061,7 @@
 "w": 3
 },
 {
-"id": "mcf_0339_0373",
+"id": "mcg_0339_0373",
 "w": 3,
 "script": "comp_chunk.py",
 "args": {
@@ -1116,7 +1098,7 @@
 "w": 4
 },
 {
-"id": "mcf_0487_0521",
+"id": "mcg_0487_0521",
 "w": 4,
 "script": "comp_chunk.py",
 "args": {
@@ -1153,7 +1135,7 @@
 "w": 5
 },
 {
-"id": "mcf_0635_0669",
+"id": "mcg_0635_0669",
 "w": 5,
 "script": "comp_chunk.py",
 "args": {
@@ -1190,7 +1172,7 @@
 "w": 6
 },
 {
-"id": "mcf_0783_0817",
+"id": "mcg_0783_0817",
 "w": 6,
 "script": "comp_chunk.py",
 "args": {
@@ -1227,7 +1209,7 @@
 "w": 7
 },
 {
-"id": "mcf_0931_0965",
+"id": "mcg_0931_0965",
 "w": 7,
 "script": "comp_chunk.py",
 "args": {
@@ -1264,7 +1246,7 @@
 "w": 8
 },
 {
-"id": "mcf_1079_1113",
+"id": "mcg_1079_1113",
 "w": 8,
 "script": "comp_chunk.py",
 "args": {
@@ -1301,7 +1283,7 @@
 "w": 9
 },
 {
-"id": "mcf_1227_1261",
+"id": "mcg_1227_1261",
 "w": 9,
 "script": "comp_chunk.py",
 "args": {
@@ -1338,7 +1320,7 @@
 "w": 10
 },
 {
-"id": "mcf_1375_1409",
+"id": "mcg_1375_1409",
 "w": 10,
 "script": "comp_chunk.py",
 "args": {
@@ -1375,7 +1357,7 @@
 "w": 11
 },
 {
-"id": "mcf_1523_1557",
+"id": "mcg_1523_1557",
 "w": 11,
 "script": "comp_chunk.py",
 "args": {
@@ -1412,7 +1394,7 @@
 "w": 12
 },
 {
-"id": "mcf_1671_1705",
+"id": "mcg_1671_1705",
 "w": 12,
 "script": "comp_chunk.py",
 "args": {
@@ -1449,7 +1431,7 @@
 "w": 1
 },
 {
-"id": "mcf_0078_0112",
+"id": "mcg_0078_0112",
 "w": 1,
 "script": "comp_chunk.py",
 "args": {
@@ -1486,7 +1468,7 @@
 "w": 2
 },
 {
-"id": "mcf_0226_0260",
+"id": "mcg_0226_0260",
 "w": 2,
 "script": "comp_chunk.py",
 "args": {
@@ -1523,7 +1505,7 @@
 "w": 3
 },
 {
-"id": "mcf_0374_0408",
+"id": "mcg_0374_0408",
 "w": 3,
 "script": "comp_chunk.py",
 "args": {
@@ -1560,7 +1542,7 @@
 "w": 4
 },
 {
-"id": "mcf_0522_0556",
+"id": "mcg_0522_0556",
 "w": 4,
 "script": "comp_chunk.py",
 "args": {
@@ -1597,7 +1579,7 @@
 "w": 5
 },
 {
-"id": "mcf_0670_0704",
+"id": "mcg_0670_0704",
 "w": 5,
 "script": "comp_chunk.py",
 "args": {
@@ -1634,7 +1616,7 @@
 "w": 6
 },
 {
-"id": "mcf_0818_0852",
+"id": "mcg_0818_0852",
 "w": 6,
 "script": "comp_chunk.py",
 "args": {
@@ -1671,7 +1653,7 @@
 "w": 7
 },
 {
-"id": "mcf_0966_1000",
+"id": "mcg_0966_1000",
 "w": 7,
 "script": "comp_chunk.py",
 "args": {
@@ -1708,7 +1690,7 @@
 "w": 8
 },
 {
-"id": "mcf_1114_1148",
+"id": "mcg_1114_1148",
 "w": 8,
 "script": "comp_chunk.py",
 "args": {
@@ -1745,7 +1727,7 @@
 "w": 9
 },
 {
-"id": "mcf_1262_1296",
+"id": "mcg_1262_1296",
 "w": 9,
 "script": "comp_chunk.py",
 "args": {
@@ -1782,7 +1764,7 @@
 "w": 10
 },
 {
-"id": "mcf_1410_1444",
+"id": "mcg_1410_1444",
 "w": 10,
 "script": "comp_chunk.py",
 "args": {
@@ -1819,7 +1801,7 @@
 "w": 11
 },
 {
-"id": "mcf_1558_1592",
+"id": "mcg_1558_1592",
 "w": 11,
 "script": "comp_chunk.py",
 "args": {
@@ -1856,7 +1838,7 @@
 "w": 12
 },
 {
-"id": "mcf_1706_1740",
+"id": "mcg_1706_1740",
 "w": 12,
 "script": "comp_chunk.py",
 "args": {
@@ -1893,7 +1875,7 @@
 "w": 1
 },
 {
-"id": "mcf_0113_0147",
+"id": "mcg_0113_0147",
 "w": 1,
 "script": "comp_chunk.py",
 "args": {
@@ -1930,7 +1912,7 @@
 "w": 2
 },
 {
-"id": "mcf_0261_0295",
+"id": "mcg_0261_0295",
 "w": 2,
 "script": "comp_chunk.py",
 "args": {
@@ -1967,7 +1949,7 @@
 "w": 3
 },
 {
-"id": "mcf_0409_0443",
+"id": "mcg_0409_0443",
 "w": 3,
 "script": "comp_chunk.py",
 "args": {
@@ -2004,7 +1986,7 @@
 "w": 4
 },
 {
-"id": "mcf_0557_0591",
+"id": "mcg_0557_0591",
 "w": 4,
 "script": "comp_chunk.py",
 "args": {
@@ -2041,7 +2023,7 @@
 "w": 5
 },
 {
-"id": "mcf_0705_0739",
+"id": "mcg_0705_0739",
 "w": 5,
 "script": "comp_chunk.py",
 "args": {
@@ -2078,7 +2060,7 @@
 "w": 6
 },
 {
-"id": "mcf_0853_0887",
+"id": "mcg_0853_0887",
 "w": 6,
 "script": "comp_chunk.py",
 "args": {
@@ -2115,7 +2097,7 @@
 "w": 7
 },
 {
-"id": "mcf_1001_1035",
+"id": "mcg_1001_1035",
 "w": 7,
 "script": "comp_chunk.py",
 "args": {
@@ -2152,7 +2134,7 @@
 "w": 8
 },
 {
-"id": "mcf_1149_1183",
+"id": "mcg_1149_1183",
 "w": 8,
 "script": "comp_chunk.py",
 "args": {
@@ -2189,7 +2171,7 @@
 "w": 9
 },
 {
-"id": "mcf_1297_1331",
+"id": "mcg_1297_1331",
 "w": 9,
 "script": "comp_chunk.py",
 "args": {
@@ -2226,7 +2208,7 @@
 "w": 10
 },
 {
-"id": "mcf_1445_1479",
+"id": "mcg_1445_1479",
 "w": 10,
 "script": "comp_chunk.py",
 "args": {
@@ -2263,7 +2245,7 @@
 "w": 11
 },
 {
-"id": "mcf_1593_1627",
+"id": "mcg_1593_1627",
 "w": 11,
 "script": "comp_chunk.py",
 "args": {
@@ -2300,7 +2282,7 @@
 "w": 12
 },
 {
-"id": "mcf_1741_1775",
+"id": "mcg_1741_1775",
 "w": 12,
 "script": "comp_chunk.py",
 "args": {
