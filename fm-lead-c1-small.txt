@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c1-small 66 s 598827
-exit 0 seconds 66 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-p4-0 0 s 213
-exit 0 seconds 0 cores 4

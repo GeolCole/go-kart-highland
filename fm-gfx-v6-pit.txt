@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v6-pit 61 s 4594572
-exit 0 seconds 61 cores 4
