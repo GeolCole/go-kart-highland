@@ -2,6 +2,156 @@
 "stop": false,
 "jobs": [
 {
+"id": "vsheli_1130",
+"w": 1,
+"args": {
+"frames": "1130",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/heli.npz"
+},
+"prefix": 1
+},
+{
+"id": "vsheli_1165",
+"w": 2,
+"args": {
+"frames": "1165",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/heli.npz"
+},
+"prefix": 1
+},
+{
+"id": "vsheli_1200",
+"w": 3,
+"args": {
+"frames": "1200",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/heli.npz"
+},
+"prefix": 1
+},
+{
+"id": "vsheli_1230",
+"w": 4,
+"args": {
+"frames": "1230",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/heli.npz"
+},
+"prefix": 1
+},
+{
+"id": "vst17_1520",
+"w": 5,
+"args": {
+"frames": "1520",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/t17.npz"
+},
+"prefix": 1
+},
+{
+"id": "vst17_1545",
+"w": 6,
+"args": {
+"frames": "1545",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/t17.npz"
+},
+"prefix": 1
+},
+{
+"id": "vst17_1570",
+"w": 7,
+"args": {
+"frames": "1570",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/t17.npz"
+},
+"prefix": 1
+},
+{
+"id": "vst17_1592",
+"w": 8,
+"args": {
+"frames": "1592",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/t17.npz"
+},
+"prefix": 1
+},
+{
+"id": "vst6_0680",
+"w": 9,
+"args": {
+"frames": "680",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/t6.npz"
+},
+"prefix": 1
+},
+{
+"id": "vst8_1040",
+"w": 10,
+"args": {
+"frames": "1040",
+"spp": "12",
+"w": "960",
+"h": "540",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/t8.npz"
+},
+"prefix": 1
+},
+{
 "id": "p2_0000_0070",
 "args": {
 "frames": "0-70",
