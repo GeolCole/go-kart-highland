@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v8-pit 85 s 10959774
+exit 0 seconds 85 cores 4
