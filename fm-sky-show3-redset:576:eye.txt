@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-show3-redset:576:eye 108 s 452792
+exit 0 seconds 108 cores 4
