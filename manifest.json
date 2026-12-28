@@ -235,6 +235,15 @@
 ]
 },
 {
+"path": "film/lapcheck.py",
+"sha": "6df302af54afeba154eb",
+"size": 1011,
+"raw": false,
+"parts": [
+"6df302af54afeba154eb.00"
+]
+},
+{
 "path": "film/lapfilm.npz",
 "sha": "fa7116ddefd2c23443c3",
 "size": 691146,
@@ -259,6 +268,15 @@
 "raw": false,
 "parts": [
 "a465332a739b026f154a.00"
+]
+},
+{
+"path": "film/mkfinal.py",
+"sha": "647e310a79095e70d95d",
+"size": 1297,
+"raw": false,
+"parts": [
+"647e310a79095e70d95d.00"
 ]
 },
 {
@@ -812,11 +830,11 @@
 },
 {
 "path": "scene/near/plants_v2.npy",
-"sha": "62c65e25de7b739beffe",
+"sha": "20a254da77b2e045edcf",
 "size": 2110448,
 "raw": false,
 "parts": [
-"62c65e25de7b739beffe.00"
+"20a254da77b2e045edcf.00"
 ]
 },
 {
@@ -839,11 +857,11 @@
 },
 {
 "path": "scene/near/sight.py",
-"sha": "636b78732983f881fbaa",
-"size": 3480,
+"sha": "50fa9289684a8d6c6718",
+"size": 4550,
 "raw": false,
 "parts": [
-"636b78732983f881fbaa.00"
+"50fa9289684a8d6c6718.00"
 ]
 },
 {
