@@ -1,6 +1,9 @@
 {"stop":false,"jobs":[
- {"id":"prof_2","w":1,"script":"bench2.py","args":{"f":"475"},"prefix":1},
  {"id":"st1a","w":2,"args":{"frames":"0,90,222,370,592,740","spp":"12","w":"1280","h":"720","fmt":"exr"},"prefix":1},
  {"id":"st1b","w":3,"args":{"frames":"1036,1258,1406,1702","spp":"12","w":"1280","h":"720","fmt":"exr"},"prefix":1},
- {"id":"st1e","w":3,"args":{"motion":"/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz","view":"eye","frames":"60,345,640,1000,1350","spp":"12","w":"1280","h":"720","fmt":"exr"},"prefix":1}
+ {"id":"st1e","w":3,"args":{"motion":"/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz","view":"eye","frames":"60,345,640,1000,1350","spp":"12","w":"1280","h":"720","fmt":"exr"},"prefix":1},
+ {"id":"b3a","w":1,"args":{"frames":"475,476,477","spp":"16","w":"1920","h":"1080","fmt":"exr"},"prefix":1},
+ {"id":"b3b","w":1,"args":{"frames":"475,476,477","spp":"16","w":"1920","h":"1080","fmt":"exr","dq":"BALANCED"},"prefix":1},
+ {"id":"b3c","w":1,"args":{"frames":"475,476,477","spp":"28","w":"1920","h":"1080","fmt":"exr","dq":"BALANCED","ad":"0.04","amin":"6"},"prefix":1},
+ {"id":"b3d","w":1,"args":{"frames":"475,476,477","spp":"10","w":"1920","h":"1080","fmt":"exr"},"prefix":1}
 ]}
