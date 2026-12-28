@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-tb2-2 67 s 1800
+exit 0 seconds 67 cores 4
