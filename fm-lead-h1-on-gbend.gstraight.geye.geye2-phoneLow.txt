@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-h1-on-gbend.gstraight.geye.geye2-phoneLow 70 s 3417411
+exit 0 seconds 70 cores 4
