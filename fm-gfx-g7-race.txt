@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g7-race 97 s 57777563
+exit 0 seconds 97 cores 4
