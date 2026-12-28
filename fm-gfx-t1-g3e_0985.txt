@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-t1-g3e_0985 75 s 3659416
+exit 0 seconds 76 cores 4
