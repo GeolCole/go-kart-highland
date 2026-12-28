@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip1-sunset 115 s 286714
+exit 0 seconds 115 cores 4
