@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-drv1-snow1 70 s 1511
+exit 0 seconds 70 cores 4
