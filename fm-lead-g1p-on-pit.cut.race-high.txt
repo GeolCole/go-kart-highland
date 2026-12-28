@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g1p-on-pit.cut.race-high 1 s 763
+exit 0 seconds 1 cores 4
