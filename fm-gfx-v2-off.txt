@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v2-off 113 s 7421468
+exit 0 seconds 113 cores 4
