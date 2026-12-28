@@ -38,11 +38,20 @@
 },
 {
 "path": "film/comp.py",
-"sha": "77144cbff07410001905",
-"size": 6189,
+"sha": "c7cb3c27a7604957bf19",
+"size": 6665,
 "raw": false,
 "parts": [
-"77144cbff07410001905.00"
+"c7cb3c27a7604957bf19.00"
+]
+},
+{
+"path": "film/comp_chunk.py",
+"sha": "6ca684da67cb22296756",
+"size": 4523,
+"raw": false,
+"parts": [
+"6ca684da67cb22296756.00"
 ]
 },
 {
@@ -52,6 +61,15 @@
 "raw": false,
 "parts": [
 "40a98fea406d1c48347d.00"
+]
+},
+{
+"path": "film/csheet.py",
+"sha": "f65a00c282a0c4eabe42",
+"size": 2034,
+"raw": false,
+"parts": [
+"f65a00c282a0c4eabe42.00"
 ]
 },
 {
@@ -109,6 +127,15 @@
 ]
 },
 {
+"path": "film/finals.py",
+"sha": "7f8a14f899555f474724",
+"size": 4748,
+"raw": false,
+"parts": [
+"7f8a14f899555f474724.00"
+]
+},
+{
 "path": "film/grade.py",
 "sha": "3968681996afacc1d895",
 "size": 4418,
@@ -128,11 +155,38 @@
 },
 {
 "path": "film/hud.py",
-"sha": "773aa7de180fa0e232e2",
-"size": 25199,
+"sha": "38a385d829d2c44f748c",
+"size": 31318,
 "raw": false,
 "parts": [
-"773aa7de180fa0e232e2.00"
+"38a385d829d2c44f748c.00"
+]
+},
+{
+"path": "film/hud/lib/egl_stub.c",
+"sha": "e9bbb6c1a009b8360c31",
+"size": 254,
+"raw": false,
+"parts": [
+"e9bbb6c1a009b8360c31.00"
+]
+},
+{
+"path": "film/hud/lib/libEGL.so.1",
+"sha": "c4ed81785d8ff5261b34",
+"size": 15240,
+"raw": false,
+"parts": [
+"c4ed81785d8ff5261b34.00"
+]
+},
+{
+"path": "film/hud/lib/syms.txt",
+"sha": "31fc8cfe2ba0b9d5642a",
+"size": 54,
+"raw": false,
+"parts": [
+"31fc8cfe2ba0b9d5642a.00"
 ]
 },
 {
@@ -245,20 +299,20 @@
 },
 {
 "path": "film/pack.py",
-"sha": "d80590af85dde867e1dc",
-"size": 2072,
+"sha": "662bacddde5d6c3f5149",
+"size": 2152,
 "raw": false,
 "parts": [
-"d80590af85dde867e1dc.00"
+"662bacddde5d6c3f5149.00"
 ]
 },
 {
 "path": "film/refcam.npz",
-"sha": "1cf3b3f594e66fda4844",
-"size": 15830,
+"sha": "09822a07f6b13b481541",
+"size": 17606,
 "raw": false,
 "parts": [
-"1cf3b3f594e66fda4844.00"
+"09822a07f6b13b481541.00"
 ]
 },
 {
@@ -331,6 +385,15 @@
 "raw": false,
 "parts": [
 "89b741be884317337337.00"
+]
+},
+{
+"path": "film/tv/edit.json",
+"sha": "f8d2755d96a4d4961d7d",
+"size": 1059,
+"raw": false,
+"parts": [
+"f8d2755d96a4d4961d7d.00"
 ]
 },
 {
@@ -448,6 +511,42 @@
 "raw": false,
 "parts": [
 "31b1eecd11e3fcfa5f75.00"
+]
+},
+{
+"path": "plan/fonts/Inter-Bold.ttf",
+"sha": "55a4f12480fbc40e2035",
+"size": 523492,
+"raw": false,
+"parts": [
+"55a4f12480fbc40e2035.00"
+]
+},
+{
+"path": "plan/fonts/Inter-ExtraBold.ttf",
+"sha": "0822f256ba3108470f6b",
+"size": 523152,
+"raw": false,
+"parts": [
+"0822f256ba3108470f6b.00"
+]
+},
+{
+"path": "plan/fonts/Inter-Medium.ttf",
+"sha": "eb4a9da287b83d3e432d",
+"size": 521548,
+"raw": false,
+"parts": [
+"eb4a9da287b83d3e432d.00"
+]
+},
+{
+"path": "plan/fonts/Inter-SemiBold.ttf",
+"sha": "4b3469b4d32645b74d2a",
+"size": 522260,
+"raw": false,
+"parts": [
+"4b3469b4d32645b74d2a.00"
 ]
 },
 {
@@ -578,20 +677,20 @@
 },
 {
 "path": "scene/near/near.blend",
-"sha": "5f05b4232d7e3c380b65",
-"size": 97083044,
+"sha": "e9775bce7f20dd0b0eff",
+"size": 98217492,
 "raw": false,
 "parts": [
-"5f05b4232d7e3c380b65.00"
+"e9775bce7f20dd0b0eff.00"
 ]
 },
 {
 "path": "scene/near/near_build.py",
-"sha": "e6182916298142bc1d6e",
-"size": 24671,
+"sha": "8e2ddf58cc119eda969b",
+"size": 26488,
 "raw": false,
 "parts": [
-"e6182916298142bc1d6e.00"
+"8e2ddf58cc119eda969b.00"
 ]
 },
 {
@@ -619,6 +718,15 @@
 "raw": false,
 "parts": [
 "2ccf167682845cf0faab.00"
+]
+},
+{
+"path": "scene/near/near_build_v5.bak.py",
+"sha": "e6182916298142bc1d6e",
+"size": 24671,
+"raw": false,
+"parts": [
+"e6182916298142bc1d6e.00"
 ]
 },
 {
@@ -911,17 +1019,17 @@
 },
 {
 "path": "scene/assets/flora.blend",
-"sha": "cb135d418beffa6fb4a6",
-"size": 299196699,
+"sha": "98fdb16a280ca5cd4581",
+"size": 302947453,
 "raw": true,
 "parts": [
-"cb135d418beffa6fb4a6.00",
-"cb135d418beffa6fb4a6.01",
-"cb135d418beffa6fb4a6.02",
-"cb135d418beffa6fb4a6.03",
-"cb135d418beffa6fb4a6.04",
-"cb135d418beffa6fb4a6.05",
-"cb135d418beffa6fb4a6.06"
+"98fdb16a280ca5cd4581.00",
+"98fdb16a280ca5cd4581.01",
+"98fdb16a280ca5cd4581.02",
+"98fdb16a280ca5cd4581.03",
+"98fdb16a280ca5cd4581.04",
+"98fdb16a280ca5cd4581.05",
+"98fdb16a280ca5cd4581.06"
 ]
 },
 {
