@@ -461,6 +461,15 @@
 },
 {
 "path": "scene/near/edges.py",
+"sha": "8d56cf38d33d0972b080",
+"size": 11119,
+"raw": false,
+"parts": [
+"8d56cf38d33d0972b080.00"
+]
+},
+{
+"path": "scene/near/edges_v4.bak.py",
 "sha": "7483e2d94a91d54907d4",
 "size": 11050,
 "raw": false,
@@ -470,11 +479,11 @@
 },
 {
 "path": "scene/near/gheight.npy",
-"sha": "e20f3af0615060a8c66c",
+"sha": "8b652eca84efec4451e4",
 "size": 3247372,
 "raw": false,
 "parts": [
-"e20f3af0615060a8c66c.00"
+"8b652eca84efec4451e4.00"
 ]
 },
 {
@@ -506,11 +515,11 @@
 },
 {
 "path": "scene/near/lawn.npy",
-"sha": "94824c2d2d370d7b6261",
+"sha": "6f3a6519e688c127b6e2",
 "size": 510592,
 "raw": false,
 "parts": [
-"94824c2d2d370d7b6261.00"
+"6f3a6519e688c127b6e2.00"
 ]
 },
 {
@@ -524,20 +533,20 @@
 },
 {
 "path": "scene/near/near.blend",
-"sha": "17f245690234f23aee0d",
-"size": 96832942,
+"sha": "df6b9049ca4811bb0346",
+"size": 96946028,
 "raw": false,
 "parts": [
-"17f245690234f23aee0d.00"
+"df6b9049ca4811bb0346.00"
 ]
 },
 {
 "path": "scene/near/near_build.py",
-"sha": "2ccf167682845cf0faab",
-"size": 24389,
+"sha": "1a9c82696ee1e7823cab",
+"size": 24484,
 "raw": false,
 "parts": [
-"2ccf167682845cf0faab.00"
+"1a9c82696ee1e7823cab.00"
 ]
 },
 {
@@ -559,12 +568,21 @@
 ]
 },
 {
-"path": "scene/near/near_prep.py",
-"sha": "07c6b1020ea3fdc28ca9",
-"size": 6271,
+"path": "scene/near/near_build_v4.bak.py",
+"sha": "2ccf167682845cf0faab",
+"size": 24389,
 "raw": false,
 "parts": [
-"07c6b1020ea3fdc28ca9.00"
+"2ccf167682845cf0faab.00"
+]
+},
+{
+"path": "scene/near/near_prep.py",
+"sha": "a8b560fe1d6d3b35b5d4",
+"size": 6272,
+"raw": false,
+"parts": [
+"a8b560fe1d6d3b35b5d4.00"
 ]
 },
 {
@@ -596,11 +614,11 @@
 },
 {
 "path": "scene/near/pitshape.py",
-"sha": "44dec527e6d4fe3644f3",
-"size": 2818,
+"sha": "0d39a135aaa6dba0b453",
+"size": 3067,
 "raw": false,
 "parts": [
-"44dec527e6d4fe3644f3.00"
+"0d39a135aaa6dba0b453.00"
 ]
 },
 {
@@ -740,20 +758,20 @@
 },
 {
 "path": "scene/near/tex/gclass.png",
-"sha": "dc9d5ef698e51b702d68",
-"size": 1700278,
+"sha": "58a3d05cd4f3b17562cb",
+"size": 1698904,
 "raw": false,
 "parts": [
-"dc9d5ef698e51b702d68.00"
+"58a3d05cd4f3b17562cb.00"
 ]
 },
 {
 "path": "scene/near/tex/ground.png",
-"sha": "91a43340a258173e0fe5",
-"size": 5673222,
+"sha": "71a4ad500613071f7e06",
+"size": 5666554,
 "raw": false,
 "parts": [
-"91a43340a258173e0fe5.00"
+"71a4ad500613071f7e06.00"
 ]
 },
 {
@@ -848,17 +866,17 @@
 },
 {
 "path": "scene/assets/flora.blend",
-"sha": "f99c08e168a78addfa45",
-"size": 300236649,
+"sha": "79f85911200e7c1e4b6a",
+"size": 300308206,
 "raw": true,
 "parts": [
-"f99c08e168a78addfa45.00",
-"f99c08e168a78addfa45.01",
-"f99c08e168a78addfa45.02",
-"f99c08e168a78addfa45.03",
-"f99c08e168a78addfa45.04",
-"f99c08e168a78addfa45.05",
-"f99c08e168a78addfa45.06"
+"79f85911200e7c1e4b6a.00",
+"79f85911200e7c1e4b6a.01",
+"79f85911200e7c1e4b6a.02",
+"79f85911200e7c1e4b6a.03",
+"79f85911200e7c1e4b6a.04",
+"79f85911200e7c1e4b6a.05",
+"79f85911200e7c1e4b6a.06"
 ]
 },
 {
