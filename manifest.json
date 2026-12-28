@@ -1,0 +1,399 @@
+{
+"files": [
+{
+"path": "film/imgs.py",
+"sha": "ec8090e645462d8618cd",
+"size": 373,
+"raw": false,
+"parts": [
+"ec8090e645462d8618cd.00"
+]
+},
+{
+"path": "film/lapfilm.npz",
+"sha": "68ef9a386f635fcace6e",
+"size": 575506,
+"raw": false,
+"parts": [
+"68ef9a386f635fcace6e.00"
+]
+},
+{
+"path": "film/motion.py",
+"sha": "3daae9fb8a761d3f3b8a",
+"size": 5718,
+"raw": false,
+"parts": [
+"3daae9fb8a761d3f3b8a.00"
+]
+},
+{
+"path": "film/pack.py",
+"sha": "82de68605fb3d93def61",
+"size": 2040,
+"raw": false,
+"parts": [
+"82de68605fb3d93def61.00"
+]
+},
+{
+"path": "film/render_lap.py",
+"sha": "de13f7d69152c3ec197a",
+"size": 2929,
+"raw": false,
+"parts": [
+"de13f7d69152c3ec197a.00"
+]
+},
+{
+"path": "py/plandata.py",
+"sha": "d69549417f3020ae64dd",
+"size": 3645,
+"raw": false,
+"parts": [
+"d69549417f3020ae64dd.00"
+]
+},
+{
+"path": "scene/assets/backdrop.blend",
+"sha": "43f4739b63bbb43d76bf",
+"size": 200122717,
+"raw": false,
+"parts": [
+"43f4739b63bbb43d76bf.00",
+"43f4739b63bbb43d76bf.01",
+"43f4739b63bbb43d76bf.02"
+]
+},
+{
+"path": "scene/assets/flora.blend",
+"sha": "e45594246d691d286f36",
+"size": 299186192,
+"raw": true,
+"parts": [
+"e45594246d691d286f36.00",
+"e45594246d691d286f36.01",
+"e45594246d691d286f36.02",
+"e45594246d691d286f36.03",
+"e45594246d691d286f36.04",
+"e45594246d691d286f36.05",
+"e45594246d691d286f36.06"
+]
+},
+{
+"path": "scene/assets/kart.blend",
+"sha": "4c2c2ad3f3b7685d24b6",
+"size": 21683713,
+"raw": true,
+"parts": [
+"4c2c2ad3f3b7685d24b6.00"
+]
+},
+{
+"path": "scene/assets/structures_v0.blend",
+"sha": "76bd50612f2eef0555cc",
+"size": 6762702,
+"raw": true,
+"parts": [
+"76bd50612f2eef0555cc.00"
+]
+},
+{
+"path": "scene/backdrop/sky.py",
+"sha": "6e63bb0a8036a95a8b98",
+"size": 3127,
+"raw": false,
+"parts": [
+"6e63bb0a8036a95a8b98.00"
+]
+},
+{
+"path": "scene/backdrop/tex/sky_clouds.exr",
+"sha": "6a87f039fef9233ada6f",
+"size": 32756463,
+"raw": false,
+"parts": [
+"6a87f039fef9233ada6f.00"
+]
+},
+{
+"path": "scene/kart/kart_rig.py",
+"sha": "96eb5406b828ac226065",
+"size": 5765,
+"raw": false,
+"parts": [
+"96eb5406b828ac226065.00"
+]
+},
+{
+"path": "scene/lookdev.py",
+"sha": "152920371c968f39b0cb",
+"size": 2662,
+"raw": false,
+"parts": [
+"152920371c968f39b0cb.00"
+]
+},
+{
+"path": "scene/near/classes.py",
+"sha": "d9617e7af9b3edc259a3",
+"size": 2622,
+"raw": false,
+"parts": [
+"d9617e7af9b3edc259a3.00"
+]
+},
+{
+"path": "scene/near/gheight.npy",
+"sha": "224e771da4fb84362936",
+"size": 3247372,
+"raw": false,
+"parts": [
+"224e771da4fb84362936.00"
+]
+},
+{
+"path": "scene/near/gheight_xy.npy",
+"sha": "d0d95f1a49d4ff2c8ff9",
+"size": 152,
+"raw": false,
+"parts": [
+"d0d95f1a49d4ff2c8ff9.00"
+]
+},
+{
+"path": "scene/near/height.npy",
+"sha": "c7a829316e9b4bd654eb",
+"size": 1170876,
+"raw": false,
+"parts": [
+"c7a829316e9b4bd654eb.00"
+]
+},
+{
+"path": "scene/near/height.py",
+"sha": "a05d6c2b23daa21c8c0e",
+"size": 3781,
+"raw": false,
+"parts": [
+"a05d6c2b23daa21c8c0e.00"
+]
+},
+{
+"path": "scene/near/lawn.npy",
+"sha": "99e9c91763a1c878c4c1",
+"size": 160736,
+"raw": false,
+"parts": [
+"99e9c91763a1c878c4c1.00"
+]
+},
+{
+"path": "scene/near/near.blend",
+"sha": "e8656297f2fbd9804443",
+"size": 77027626,
+"raw": false,
+"parts": [
+"e8656297f2fbd9804443.00"
+]
+},
+{
+"path": "scene/near/near_build.py",
+"sha": "e2c293b2b06e6767628b",
+"size": 20431,
+"raw": false,
+"parts": [
+"e2c293b2b06e6767628b.00"
+]
+},
+{
+"path": "scene/near/near_prep.py",
+"sha": "2c992df013a53c67e683",
+"size": 5853,
+"raw": false,
+"parts": [
+"2c992df013a53c67e683.00"
+]
+},
+{
+"path": "scene/near/nlib.py",
+"sha": "c464a0eb1ab17730d301",
+"size": 9099,
+"raw": false,
+"parts": [
+"c464a0eb1ab17730d301.00"
+]
+},
+{
+"path": "scene/near/plants.py",
+"sha": "2f5b79baa49b07b62e77",
+"size": 7672,
+"raw": false,
+"parts": [
+"2f5b79baa49b07b62e77.00"
+]
+},
+{
+"path": "scene/near/plants2.py",
+"sha": "cb522317683e7bb394fe",
+"size": 7949,
+"raw": false,
+"parts": [
+"cb522317683e7bb394fe.00"
+]
+},
+{
+"path": "scene/near/plants_v2.npy",
+"sha": "3d5847f6d641de91bf0d",
+"size": 2113232,
+"raw": false,
+"parts": [
+"3d5847f6d641de91bf0d.00"
+]
+},
+{
+"path": "scene/near/prep_tyres.py",
+"sha": "88904432ef5c48ee508c",
+"size": 3158,
+"raw": false,
+"parts": [
+"88904432ef5c48ee508c.00"
+]
+},
+{
+"path": "scene/near/rings.py",
+"sha": "7ab5c738724e838b84ba",
+"size": 2073,
+"raw": false,
+"parts": [
+"7ab5c738724e838b84ba.00"
+]
+},
+{
+"path": "scene/near/skids.py",
+"sha": "741d95c187e2e6aa4728",
+"size": 2860,
+"raw": false,
+"parts": [
+"741d95c187e2e6aa4728.00"
+]
+},
+{
+"path": "scene/near/t_inst.py",
+"sha": "a7f66941e69a7931b6e6",
+"size": 972,
+"raw": false,
+"parts": [
+"a7f66941e69a7931b6e6.00"
+]
+},
+{
+"path": "scene/near/tex/film.png",
+"sha": "d5f66a87f7b678977c86",
+"size": 465584,
+"raw": false,
+"parts": [
+"d5f66a87f7b678977c86.00"
+]
+},
+{
+"path": "scene/near/tex/gclass.png",
+"sha": "bfd196320fa87d675fb3",
+"size": 1773277,
+"raw": false,
+"parts": [
+"bfd196320fa87d675fb3.00"
+]
+},
+{
+"path": "scene/near/tex/ground.png",
+"sha": "a7f27e437a201d8392c8",
+"size": 5650343,
+"raw": false,
+"parts": [
+"a7f27e437a201d8392c8.00"
+]
+},
+{
+"path": "scene/near/tex/skids.png",
+"sha": "b512c0d9073bce8b372d",
+"size": 1755053,
+"raw": false,
+"parts": [
+"b512c0d9073bce8b372d.00"
+]
+},
+{
+"path": "scene/near/tex/tone.png",
+"sha": "e117bcd9f895ece5f2c6",
+"size": 801159,
+"raw": false,
+"parts": [
+"e117bcd9f895ece5f2c6.00"
+]
+},
+{
+"path": "scene/near/tones.py",
+"sha": "f25003819370fca9d925",
+"size": 3728,
+"raw": false,
+"parts": [
+"f25003819370fca9d925.00"
+]
+},
+{
+"path": "scene/near/tyrelayout.py",
+"sha": "f03a3939592cc592d34d",
+"size": 3976,
+"raw": false,
+"parts": [
+"f03a3939592cc592d34d.00"
+]
+},
+{
+"path": "scene/near/walls.py",
+"sha": "58367fe19002271ec237",
+"size": 1902,
+"raw": false,
+"parts": [
+"58367fe19002271ec237.00"
+]
+},
+{
+"path": "scene/near/walls2.py",
+"sha": "810e2062296d35db0812",
+"size": 6321,
+"raw": false,
+"parts": [
+"810e2062296d35db0812.00"
+]
+},
+{
+"path": "scene/stage.py",
+"sha": "31dd2cf7c276c503f6e4",
+"size": 4032,
+"raw": false,
+"parts": [
+"31dd2cf7c276c503f6e4.00"
+]
+},
+{
+"path": "work/final.pkl",
+"sha": "f4260e9b2adc70377aa4",
+"size": 347669,
+"raw": false,
+"parts": [
+"f4260e9b2adc70377aa4.00"
+]
+},
+{
+"path": "work/track.json",
+"sha": "c2f3a9d0c599da7c4001",
+"size": 501721,
+"raw": false,
+"parts": [
+"c2f3a9d0c599da7c4001.00"
+]
+}
+]
+}
