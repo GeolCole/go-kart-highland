@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'); const [,,src,pdf,png,wmm,hmm,scale]=process.argv;
+(async()=>{const b=await chromium.launch(); const W=Math.round(wmm*96/25.4),H=Math.round(hmm*96/25.4); const p=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:+scale||2}); await p.goto('file://'+src); await p.evaluate(()=>document.fonts.ready); if(pdf!=='-') await p.pdf({path:pdf,width:wmm+'mm',height:hmm+'mm',printBackground:true,preferCSSPageSize:true}); if(png!=='-') await p.screenshot({path:png,fullPage:true}); await b.close();})();
