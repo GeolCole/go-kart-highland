@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-people1-r:3:60:rain 7 s 558
+exit 0 seconds 7 cores 4
