@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g2-phone_e466 37 s 5163204
-exit 0 seconds 38 cores 4

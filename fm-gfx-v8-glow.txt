@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v8-glow 63 s 37717653
-exit 0 seconds 63 cores 4
