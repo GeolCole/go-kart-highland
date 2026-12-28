@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-show1-golden:505:chase 107 s 591749
+exit 0 seconds 107 cores 4
