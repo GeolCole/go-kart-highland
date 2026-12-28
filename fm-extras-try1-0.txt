@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-try1-0 43 s 6003
+exit 0 seconds 43 cores 4
