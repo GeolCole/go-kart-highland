@@ -2,6 +2,24 @@
 "stop": false,
 "jobs": [
 {
+"id": "ct_0639_0709",
+"w": 10,
+"script": "comp_chunk.py",
+"args": {
+"src": "p2_0639_0709",
+"srcw": "10",
+"film": "lap",
+"shift": "0",
+"first": "639",
+"last": "709",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/lapfilm.npz",
+"w": "640",
+"h": "360",
+"meas": "/tmp/claude-0/s/193920598711/scratchpad/film/meas/test.npz"
+},
+"prefix": 1
+},
+{
 "id": "or4_0",
 "w": 2,
 "script": "ortho.py",
