@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-f1-long-keys 70 s 93074
+exit 0 seconds 70 cores 4
