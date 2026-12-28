@@ -109,6 +109,15 @@
 ]
 },
 {
+"path": "film/jobs3.py",
+"sha": "7e36f19426954f7cb9ab",
+"size": 584,
+"raw": false,
+"parts": [
+"7e36f19426954f7cb9ab.00"
+]
+},
+{
 "path": "film/lapfilm.npz",
 "sha": "68ef9a386f635fcace6e",
 "size": 575506,
@@ -146,11 +155,11 @@
 },
 {
 "path": "film/render_lap.py",
-"sha": "c095140ccde957fa590a",
-"size": 4940,
+"sha": "976f9c656c0f994f731e",
+"size": 5685,
 "raw": false,
 "parts": [
-"c095140ccde957fa590a.00"
+"976f9c656c0f994f731e.00"
 ]
 },
 {
@@ -164,11 +173,11 @@
 },
 {
 "path": "film/sound.py",
-"sha": "b3bf7c846a47c07b58c4",
-"size": 33019,
+"sha": "79e52f899ffd9462beda",
+"size": 33091,
 "raw": false,
 "parts": [
-"b3bf7c846a47c07b58c4.00"
+"79e52f899ffd9462beda.00"
 ]
 },
 {
@@ -200,11 +209,11 @@
 },
 {
 "path": "scene/kart/kart_rig.py",
-"sha": "8a225e54322f47ddaae8",
-"size": 9150,
+"sha": "e5115ba995a76ed025ae",
+"size": 9634,
 "raw": false,
 "parts": [
-"8a225e54322f47ddaae8.00"
+"e5115ba995a76ed025ae.00"
 ]
 },
 {
@@ -227,11 +236,11 @@
 },
 {
 "path": "scene/near/gheight.npy",
-"sha": "224e771da4fb84362936",
+"sha": "6710dd2201291db7f574",
 "size": 3247372,
 "raw": false,
 "parts": [
-"224e771da4fb84362936.00"
+"6710dd2201291db7f574.00"
 ]
 },
 {
@@ -263,11 +272,11 @@
 },
 {
 "path": "scene/near/lawn.npy",
-"sha": "43a2be4be528a83d43c2",
-"size": 249408,
+"sha": "79182b8f6f0f91623ce8",
+"size": 695104,
 "raw": false,
 "parts": [
-"43a2be4be528a83d43c2.00"
+"79182b8f6f0f91623ce8.00"
 ]
 },
 {
@@ -281,11 +290,11 @@
 },
 {
 "path": "scene/near/near.blend",
-"sha": "7909b9e8b5ceba3cd2e6",
-"size": 78199780,
+"sha": "4f3cb6a97f6531c8d301",
+"size": 78198097,
 "raw": false,
 "parts": [
-"7909b9e8b5ceba3cd2e6.00"
+"4f3cb6a97f6531c8d301.00"
 ]
 },
 {
@@ -308,11 +317,11 @@
 },
 {
 "path": "scene/near/near_prep.py",
-"sha": "c2d236fe31333dd68976",
-"size": 5855,
+"sha": "3c095452d15eb8d9c17d",
+"size": 6118,
 "raw": false,
 "parts": [
-"c2d236fe31333dd68976.00"
+"3c095452d15eb8d9c17d.00"
 ]
 },
 {
@@ -344,6 +353,15 @@
 },
 {
 "path": "scene/near/plants2.py",
+"sha": "11f114b345b9933d72ec",
+"size": 8724,
+"raw": false,
+"parts": [
+"11f114b345b9933d72ec.00"
+]
+},
+{
+"path": "scene/near/plants2_prev.bak.py",
 "sha": "4266b0acb272ed8289e2",
 "size": 8558,
 "raw": false,
