@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-spot1-phone 58 s 1518349
+exit 0 seconds 58 cores 4
