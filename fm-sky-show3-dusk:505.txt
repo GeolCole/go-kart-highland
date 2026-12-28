@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-show3-dusk:505 119 s 529369
+exit 0 seconds 119 cores 4
