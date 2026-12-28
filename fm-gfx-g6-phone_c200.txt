@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g6-phone_c200 87 s 21200335
+exit 0 seconds 87 cores 4
