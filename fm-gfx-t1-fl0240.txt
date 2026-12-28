@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-t1-fl0240 66 s 3948528
+exit 0 seconds 66 cores 4
