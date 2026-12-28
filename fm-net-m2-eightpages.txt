@@ -1,0 +1,2 @@
+frame 0 farm fm-net-m2-eightpages 246 s 32660
+exit 0 seconds 246 cores 4
