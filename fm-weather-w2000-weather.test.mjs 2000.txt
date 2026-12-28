@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-w2000-weather.test.mjs 2000 0 s 272
+exit 0 seconds 0 cores 4
