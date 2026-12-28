@@ -1,0 +1,2 @@
+frame 0 farm fm-race-z3b-p1-2 193 s 11298
+exit 0 seconds 193 cores 4
