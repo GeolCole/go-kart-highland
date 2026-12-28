@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v8-high 185 s 15682486
+exit 0 seconds 185 cores 4
