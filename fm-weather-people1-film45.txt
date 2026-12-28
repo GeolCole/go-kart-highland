@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-people1-film45 7 s 563
+exit 0 seconds 7 cores 4
