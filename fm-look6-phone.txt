@@ -1,2 +1,0 @@
-frame 0 farm fm-look6-phone 32 s 609448
-exit 0 seconds 32 cores 4

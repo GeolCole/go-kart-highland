@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g1p-on-straight.hands-phone 1 s 761
-exit 0 seconds 1 cores 4

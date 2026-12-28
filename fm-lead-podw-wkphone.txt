@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-podw-wkphone 18 s 759
-exit 0 seconds 18 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-net-m2-lines 282 s 31761
-exit 0 seconds 282 cores 4

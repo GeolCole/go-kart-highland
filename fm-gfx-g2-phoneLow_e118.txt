@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g2-phoneLow_e118 27 s 4532428
-exit 0 seconds 27 cores 4

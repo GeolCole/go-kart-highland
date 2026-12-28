@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-tilt2-3 150 s 14106
-exit 0 seconds 150 cores 4

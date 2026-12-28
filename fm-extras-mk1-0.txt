@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-mk1-0 63 s 432
-exit 0 seconds 63 cores 4
