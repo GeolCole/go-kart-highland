@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v9-pit 101 s 10954682
+exit 0 seconds 101 cores 4
