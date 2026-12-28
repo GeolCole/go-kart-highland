@@ -38,11 +38,11 @@
 },
 {
 "path": "film/eyefilm.npz",
-"sha": "ac1136eff2b68e8725b5",
+"sha": "78c6625a6e889c699215",
 "size": 466934,
 "raw": false,
 "parts": [
-"ac1136eff2b68e8725b5.00"
+"78c6625a6e889c699215.00"
 ]
 },
 {
@@ -65,11 +65,11 @@
 },
 {
 "path": "film/hud.py",
-"sha": "754396cf11ef9bbc8140",
-"size": 23726,
+"sha": "bd71069e2e4119f18611",
+"size": 24338,
 "raw": false,
 "parts": [
-"754396cf11ef9bbc8140.00"
+"bd71069e2e4119f18611.00"
 ]
 },
 {
@@ -92,11 +92,11 @@
 },
 {
 "path": "film/motion.py",
-"sha": "8bd28f75a33176a81764",
+"sha": "d0957ec7fbf812e2f682",
 "size": 7755,
 "raw": false,
 "parts": [
-"8bd28f75a33176a81764.00"
+"d0957ec7fbf812e2f682.00"
 ]
 },
 {
@@ -119,11 +119,11 @@
 },
 {
 "path": "film/sound.py",
-"sha": "5cb229284fbc4e40103a",
-"size": 30395,
+"sha": "e9cb38f13abfcf36f7bf",
+"size": 31123,
 "raw": false,
 "parts": [
-"5cb229284fbc4e40103a.00"
+"e9cb38f13abfcf36f7bf.00"
 ]
 },
 {
@@ -236,15 +236,24 @@
 },
 {
 "path": "scene/near/near.blend",
-"sha": "6e534a5bcf8b2c33e610",
-"size": 78370292,
+"sha": "7fd33900350e47f1161b",
+"size": 78199780,
 "raw": false,
 "parts": [
-"6e534a5bcf8b2c33e610.00"
+"7fd33900350e47f1161b.00"
 ]
 },
 {
 "path": "scene/near/near_build.py",
+"sha": "55403e59920a796f4c85",
+"size": 21114,
+"raw": false,
+"parts": [
+"55403e59920a796f4c85.00"
+]
+},
+{
+"path": "scene/near/near_build_noise.bak.py",
 "sha": "bcf7717d18d5fafebcc9",
 "size": 21724,
 "raw": false,
@@ -272,11 +281,11 @@
 },
 {
 "path": "scene/near/nztex.py",
-"sha": "8a7f45f6f7f94776f40a",
-"size": 3701,
+"sha": "9f4cfcfb4cc3f951e77a",
+"size": 3704,
 "raw": false,
 "parts": [
-"8a7f45f6f7f94776f40a.00"
+"9f4cfcfb4cc3f951e77a.00"
 ]
 },
 {
@@ -353,11 +362,11 @@
 },
 {
 "path": "scene/near/tex/cz1a.png",
-"sha": "8a8faf601ad77e12e316",
-"size": 484041,
+"sha": "d55c3a957be3a5dd148f",
+"size": 276920,
 "raw": false,
 "parts": [
-"8a8faf601ad77e12e316.00"
+"d55c3a957be3a5dd148f.00"
 ]
 },
 {
