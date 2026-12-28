@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h1-off-gbend.gstraight.geye.geye2-high 166 s 2592430
-exit 0 seconds 166 cores 4

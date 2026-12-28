@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g2-long-pad 61 s 103369
-exit 0 seconds 61 cores 4

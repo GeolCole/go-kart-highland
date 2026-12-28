@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g1p-on-chase.pit-phone 1 s 769
-exit 0 seconds 1 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-game2-mist 112 s 783979
-exit 0 seconds 112 cores 4

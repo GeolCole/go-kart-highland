@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-t1-phone 64 s 2716041
-exit 0 seconds 64 cores 4
