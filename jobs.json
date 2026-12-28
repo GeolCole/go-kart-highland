@@ -1,7 +1,3 @@
 {"stop":false,"jobs":[
- {"id":"bench_b","w":1,"args":{"frames":"475,476","spp":"32","w":"1920","h":"1080","fmt":"exr"},"enc":[475,476]},
- {"id":"bench_c","w":1,"args":{"frames":"475,476,477","spp":"8","w":"854","h":"480","fmt":"exr"},"enc":[475,477]},
- {"id":"bench_e","w":1,"args":{"frames":"475,476","spp":"16","w":"1920","h":"1080","fmt":"exr","db":"1","mb":"4","gb":"2"},"enc":[475,476]},
- {"id":"bench_f","w":1,"args":{"frames":"475,476","spp":"16","w":"1920","h":"1080","fmt":"exr","ao":"1"},"enc":[475,476]},
- {"id":"bench_g","w":1,"args":{"frames":"475,476","spp":"16","w":"1920","h":"1080","fmt":"exr","ao":"1","dq":"BALANCED"},"enc":[475,476]}
+ {"id":"prof_1","w":1,"script":"bench.py","args":{"w":"960","h":"540","spp":"16","f":"475"},"prefix":1}
 ]}
