@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g5-ph-phone 78 s 3016595
+exit 0 seconds 78 cores 4
