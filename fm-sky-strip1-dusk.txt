@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip1-dusk 93 s 429084
+exit 0 seconds 93 cores 4
