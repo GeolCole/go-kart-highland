@@ -1,0 +1,2 @@
+frame 0 farm fm-first2-2 1 s 756
+exit 0 seconds 1 cores 4
