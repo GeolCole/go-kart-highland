@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g10-phoneLow_e200 41 s 17800706
+exit 0 seconds 41 cores 4
