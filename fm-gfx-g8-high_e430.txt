@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g8-high_e430 186 s 28284418
+exit 0 seconds 186 cores 4
