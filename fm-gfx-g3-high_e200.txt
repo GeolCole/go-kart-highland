@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g3-high_e200 210 s 26916610
+exit 0 seconds 210 cores 4
