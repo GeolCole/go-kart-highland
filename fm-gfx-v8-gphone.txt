@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v8-gphone 191 s 42470904
+exit 0 seconds 191 cores 4
