@@ -298,6 +298,15 @@
 ]
 },
 {
+"path": "film/meas/eye.npz",
+"sha": "67d9018abe75e2408e99",
+"size": 53380,
+"raw": false,
+"parts": [
+"67d9018abe75e2408e99.00"
+]
+},
+{
 "path": "film/meas/lap.npz",
 "sha": "879451d1596f2b10942e",
 "size": 57796,
