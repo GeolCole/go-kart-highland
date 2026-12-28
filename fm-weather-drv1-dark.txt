@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-drv1-dark 44 s 701
+exit 0 seconds 45 cores 4
