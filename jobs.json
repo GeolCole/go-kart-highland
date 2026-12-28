@@ -4819,16 +4819,16 @@
 312
 ],
 "crf": "9",
-"w": 11,
+"w": 2,
 "script": "render_lap2.py"
 },
 {
 "id": "eeye_0305_0312",
-"w": 11,
+"w": 2,
 "script": "comp_chunk.py",
 "args": {
 "src": "en_0305_0312",
-"srcw": "11",
+"srcw": "2",
 "film": "eye",
 "shift": "0",
 "first": "305",
@@ -4886,7 +4886,7 @@
 328
 ],
 "crf": "9",
-"w": 5,
+"w": 1,
 "script": "render_lap2.py"
 },
 {
@@ -4910,11 +4910,11 @@
 },
 {
 "id": "eeye_0321_0328",
-"w": 5,
+"w": 1,
 "script": "comp_chunk.py",
 "args": {
 "src": "en_0321_0328",
-"srcw": "5",
+"srcw": "1",
 "film": "eye",
 "shift": "0",
 "first": "321",
