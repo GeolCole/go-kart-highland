@@ -1,0 +1,2 @@
+frame 0 farm fm-net-b1-oldmix 181 s 22987
+exit 0 seconds 181 cores 4
