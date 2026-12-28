@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-hi1-halo 16 s 699797
+exit 0 seconds 16 cores 4
