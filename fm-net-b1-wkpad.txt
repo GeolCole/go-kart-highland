@@ -1,2 +1,0 @@
-frame 0 farm fm-net-b1-wkpad 524 s 879387
-exit 0 seconds 524 cores 4

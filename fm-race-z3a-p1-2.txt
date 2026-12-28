@@ -1,2 +1,0 @@
-frame 0 farm fm-race-z3a-p1-2 154 s 11211
-exit 0 seconds 154 cores 4

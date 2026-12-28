@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-f1n-net 215 s 1355
-exit 0 seconds 215 cores 4

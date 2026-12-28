@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v4-pitph 249 s 7169243
-exit 0 seconds 249 cores 4

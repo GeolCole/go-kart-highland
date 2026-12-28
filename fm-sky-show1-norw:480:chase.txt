@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show1-norw:480:chase 86 s 591449
-exit 0 seconds 86 cores 4

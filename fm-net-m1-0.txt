@@ -1,2 +1,0 @@
-frame 0 farm fm-net-m1-0 184 s 19857
-exit 0 seconds 184 cores 4

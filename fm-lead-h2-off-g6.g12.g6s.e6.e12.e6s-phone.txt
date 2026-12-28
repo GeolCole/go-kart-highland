@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h2-off-g6.g12.g6s.e6.e12.e6s-phone 193 s 6655953
-exit 0 seconds 193 cores 4

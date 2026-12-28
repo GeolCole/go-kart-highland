@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h3-on-e6.e12.e6s-high 133 s 1654330
-exit 0 seconds 133 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-look1-5 100 s 5933917
-exit 0 seconds 100 cores 4

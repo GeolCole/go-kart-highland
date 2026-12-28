@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-look-d1-lapeye 170 s 5470786
-exit 0 seconds 170 cores 4
