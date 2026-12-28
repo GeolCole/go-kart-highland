@@ -1,0 +1,2 @@
+frame 0 farm fm-net-m6-twelvebad 381 s 36327
+exit 0 seconds 381 cores 4
