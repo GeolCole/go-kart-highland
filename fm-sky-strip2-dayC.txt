@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip2-dayC 271 s 289654
+exit 0 seconds 271 cores 4
