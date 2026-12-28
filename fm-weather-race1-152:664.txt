@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-race1-152:664 32 s 689
+exit 0 seconds 32 cores 4
