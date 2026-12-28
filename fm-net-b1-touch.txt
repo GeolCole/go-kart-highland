@@ -1,0 +1,2 @@
+frame 0 farm fm-net-b1-touch 558 s 600609
+exit 0 seconds 558 cores 4
