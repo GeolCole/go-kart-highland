@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v2-pit_high 175 s 11970834
+exit 0 seconds 175 cores 4
