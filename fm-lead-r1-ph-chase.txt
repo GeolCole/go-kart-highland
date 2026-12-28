@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r1-ph-chase 82 s 3823511
+exit 0 seconds 82 cores 4
