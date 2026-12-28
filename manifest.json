@@ -335,11 +335,11 @@
 },
 {
 "path": "film/pack.py",
-"sha": "0d10938b74a4f1e4138c",
-"size": 2375,
+"sha": "42f4d9ac1c1142c0b1bb",
+"size": 2643,
 "raw": false,
 "parts": [
-"0d10938b74a4f1e4138c.00"
+"42f4d9ac1c1142c0b1bb.00"
 ]
 },
 {
@@ -376,6 +376,15 @@
 "raw": false,
 "parts": [
 "976f9c656c0f994f731e.00"
+]
+},
+{
+"path": "film/render_podium.py",
+"sha": "7b859be3f3a083fa6f3c",
+"size": 4420,
+"raw": false,
+"parts": [
+"7b859be3f3a083fa6f3c.00"
 ]
 },
 {
@@ -601,6 +610,25 @@
 "raw": false,
 "parts": [
 "d69549417f3020ae64dd.00"
+]
+},
+{
+"path": "scene/assets/podium.blend",
+"sha": "3a3ed2372789b7c7cd38",
+"size": 84319796,
+"raw": true,
+"parts": [
+"3a3ed2372789b7c7cd38.00",
+"3a3ed2372789b7c7cd38.01"
+]
+},
+{
+"path": "scene/assets/podium_place.json",
+"sha": "144f4103650dc63919ec",
+"size": 101914,
+"raw": false,
+"parts": [
+"144f4103650dc63919ec.00"
 ]
 },
 {
@@ -1042,6 +1070,42 @@
 "raw": false,
 "parts": [
 "107dcfa64d367a85b604.00"
+]
+},
+{
+"path": "scene/structures/pod/flag_sim.npz",
+"sha": "da34affa938cff69884a",
+"size": 9574791,
+"raw": false,
+"parts": [
+"da34affa938cff69884a.00"
+]
+},
+{
+"path": "scene/structures/pod/flag_topo.npz",
+"sha": "896646f3d12b77d1f623",
+"size": 63698,
+"raw": false,
+"parts": [
+"896646f3d12b77d1f623.00"
+]
+},
+{
+"path": "scene/structures/podium_anim.py",
+"sha": "6a67af185b2abaa500bf",
+"size": 12577,
+"raw": false,
+"parts": [
+"6a67af185b2abaa500bf.00"
+]
+},
+{
+"path": "scene/structures/podium_karts.py",
+"sha": "f246d2877c5ce38ecf3a",
+"size": 1170,
+"raw": false,
+"parts": [
+"f246d2877c5ce38ecf3a.00"
 ]
 },
 {

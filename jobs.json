@@ -744,6 +744,21 @@
 "prefix": 1
 },
 {
+"id": "pt_set_0120",
+"w": 2,
+"script": "render_podium.py",
+"args": {
+"frames": "120",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr",
+"people": "0"
+},
+"prefix": 1,
+"crf": "9"
+},
+{
 "id": "cf_0000_0007",
 "args": {
 "frames": "0-7",
