@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g1-phone_e466 92 s 20574712
+exit 0 seconds 92 cores 4
