@@ -1,0 +1,2 @@
+frame 0 farm fm-race-try1-0 60 s 3059
+exit 0 seconds 60 cores 4
