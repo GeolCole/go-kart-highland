@@ -1,0 +1,2 @@
+frame 0 farm fm-net-m2-eight 220 s 33056
+exit 0 seconds 220 cores 4
