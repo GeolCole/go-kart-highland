@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-h0-high_e221 205 s 27445880
+exit 0 seconds 205 cores 4
