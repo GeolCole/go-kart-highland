@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g3-high_e466 192 s 27202208
+exit 0 seconds 192 cores 4
