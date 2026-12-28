@@ -1,0 +1,2 @@
+frame 0 farm fm-first4-0 22 s 1536338
+exit 0 seconds 22 cores 4
