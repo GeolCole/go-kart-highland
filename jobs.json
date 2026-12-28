@@ -372,6 +372,114 @@
 "prefix": 1
 },
 {
+"id": "tt_headon_0200",
+"args": {
+"frames": "200",
+"spp": "10",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/headon.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"crf": "9",
+"w": 2,
+"prefix": 1
+},
+{
+"id": "tt_nose_0434",
+"args": {
+"frames": "434",
+"spp": "10",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "150",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/nose.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"crf": "9",
+"w": 3,
+"prefix": 1
+},
+{
+"id": "tt_side1_0535",
+"args": {
+"frames": "535",
+"spp": "10",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "150",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/side1.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"crf": "9",
+"w": 4,
+"prefix": 1
+},
+{
+"id": "tt_side2_1475",
+"args": {
+"frames": "1475",
+"spp": "10",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "150",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/side2.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"crf": "9",
+"w": 6,
+"prefix": 1
+},
+{
+"id": "tt_wheel_0887",
+"args": {
+"frames": "887",
+"spp": "10",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "150",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/wheel.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"crf": "9",
+"w": 7,
+"prefix": 1
+},
+{
+"id": "tt_finish_1686",
+"args": {
+"frames": "1686",
+"spp": "10",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "0",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/finish.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"crf": "9",
+"w": 10,
+"prefix": 1
+},
+{
 "id": "cf_0000_0007",
 "args": {
 "frames": "0-7",
