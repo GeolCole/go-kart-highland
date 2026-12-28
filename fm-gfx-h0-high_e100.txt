@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-h0-high_e100 180 s 27926320
+exit 0 seconds 180 cores 4
