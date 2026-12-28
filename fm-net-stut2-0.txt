@@ -1,0 +1,2 @@
+frame 0 farm fm-net-stut2-0 22 s 773
+exit 0 seconds 22 cores 4
