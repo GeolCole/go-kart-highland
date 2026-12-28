@@ -11,7 +11,7 @@ A private, unofficial fan project about the outdoor kart track in Cromwell, New 
 | `3_Phone_Card.png` | The six marks on one phone screen |
 | `track/` | The digitised track: edges, centre line and racing line (GeoJSON, DXF, CSV; NZTM and local metres) |
 
-Target lap: **48.6 s** in the dry with an 89 kg driver. Six lifts, two of them with a 0.4 s tap of about 20 % brake, everything else flat out.
+Target lap: **48.6 s** in the dry. Six lifts, two of them with a 0.4 s tap of about 20 % brake, everything else flat out.
 
 ## The game
 
