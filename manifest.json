@@ -19,6 +19,15 @@
 ]
 },
 {
+"path": "film/bench3.py",
+"sha": "ec83292ad588a6629b26",
+"size": 2462,
+"raw": false,
+"parts": [
+"ec83292ad588a6629b26.00"
+]
+},
+{
 "path": "film/codec.py",
 "sha": "4a1968865619b70d5b0f",
 "size": 834,
@@ -47,11 +56,11 @@
 },
 {
 "path": "film/eyefilm.npz",
-"sha": "78c6625a6e889c699215",
+"sha": "dd40ac344b883bb61daf",
 "size": 466934,
 "raw": false,
 "parts": [
-"78c6625a6e889c699215.00"
+"dd40ac344b883bb61daf.00"
 ]
 },
 {
@@ -74,11 +83,11 @@
 },
 {
 "path": "film/hud.py",
-"sha": "2d9099b1269fb5e35d45",
-"size": 24551,
+"sha": "d1b8c1dddf3abdd07dac",
+"size": 24747,
 "raw": false,
 "parts": [
-"2d9099b1269fb5e35d45.00"
+"d1b8c1dddf3abdd07dac.00"
 ]
 },
 {
@@ -101,11 +110,20 @@
 },
 {
 "path": "film/motion.py",
-"sha": "d0957ec7fbf812e2f682",
+"sha": "2d939fe4792f018c0c3e",
 "size": 7755,
 "raw": false,
 "parts": [
-"d0957ec7fbf812e2f682.00"
+"2d939fe4792f018c0c3e.00"
+]
+},
+{
+"path": "film/ortho.py",
+"sha": "02d5b4733c48d7fce7a6",
+"size": 1845,
+"raw": false,
+"parts": [
+"02d5b4733c48d7fce7a6.00"
 ]
 },
 {
@@ -127,12 +145,21 @@
 ]
 },
 {
-"path": "film/sound.py",
-"sha": "cd9c9b8cc9e3a8f31e9b",
-"size": 31335,
+"path": "film/sheet.py",
+"sha": "ca21d367dda348abae1d",
+"size": 1356,
 "raw": false,
 "parts": [
-"cd9c9b8cc9e3a8f31e9b.00"
+"ca21d367dda348abae1d.00"
+]
+},
+{
+"path": "film/sound.py",
+"sha": "5a430b2fc417e56079dc",
+"size": 32276,
+"raw": false,
+"parts": [
+"5a430b2fc417e56079dc.00"
 ]
 },
 {
@@ -164,11 +191,11 @@
 },
 {
 "path": "scene/kart/kart_rig.py",
-"sha": "7838d7b3caa86abda3d1",
-"size": 8894,
+"sha": "8a225e54322f47ddaae8",
+"size": 9150,
 "raw": false,
 "parts": [
-"7838d7b3caa86abda3d1.00"
+"8a225e54322f47ddaae8.00"
 ]
 },
 {
@@ -245,20 +272,20 @@
 },
 {
 "path": "scene/near/near.blend",
-"sha": "7fd33900350e47f1161b",
+"sha": "869bb8079d1e2f577a0a",
 "size": 78199780,
 "raw": false,
 "parts": [
-"7fd33900350e47f1161b.00"
+"869bb8079d1e2f577a0a.00"
 ]
 },
 {
 "path": "scene/near/near_build.py",
-"sha": "55403e59920a796f4c85",
-"size": 21114,
+"sha": "3be7d19451376c3ead92",
+"size": 21610,
 "raw": false,
 "parts": [
-"55403e59920a796f4c85.00"
+"3be7d19451376c3ead92.00"
 ]
 },
 {
@@ -488,11 +515,11 @@
 },
 {
 "path": "scene/stage.py",
-"sha": "4f069f6b2c88478143e0",
+"sha": "107dcfa64d367a85b604",
 "size": 4012,
 "raw": false,
 "parts": [
-"4f069f6b2c88478143e0.00"
+"107dcfa64d367a85b604.00"
 ]
 },
 {
@@ -539,22 +566,22 @@
 },
 {
 "path": "scene/assets/backdrop.blend",
-"sha": "ce03bdd3a14d259fd1c7",
-"size": 267746171,
+"sha": "1613f4fd376bd3452e88",
+"size": 266976630,
 "raw": false,
 "parts": [
-"ce03bdd3a14d259fd1c7.00",
-"ce03bdd3a14d259fd1c7.01",
-"ce03bdd3a14d259fd1c7.02"
+"1613f4fd376bd3452e88.00",
+"1613f4fd376bd3452e88.01",
+"1613f4fd376bd3452e88.02"
 ]
 },
 {
 "path": "scene/assets/structures.blend",
-"sha": "188be7aac898e2e76f47",
-"size": 16815920,
+"sha": "8eb2bfa16c6b08e9f94d",
+"size": 16820882,
 "raw": true,
 "parts": [
-"188be7aac898e2e76f47.00"
+"8eb2bfa16c6b08e9f94d.00"
 ]
 }
 ]
