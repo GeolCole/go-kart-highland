@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-h2-r1 39 s 1831606
+exit 0 seconds 39 cores 4
