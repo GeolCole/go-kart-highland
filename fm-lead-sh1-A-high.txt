@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-sh1-A-high 214 s 2831322
+exit 0 seconds 214 cores 4
