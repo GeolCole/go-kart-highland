@@ -578,11 +578,11 @@
 },
 {
 "path": "scene/kart/kart_rig.py",
-"sha": "09a6a28dccd50343e1f9",
-"size": 9927,
+"sha": "14b47ee3ebb72df0c08a",
+"size": 12554,
 "raw": false,
 "parts": [
-"09a6a28dccd50343e1f9.00"
+"14b47ee3ebb72df0c08a.00"
 ]
 },
 {
@@ -812,11 +812,11 @@
 },
 {
 "path": "scene/near/plants_v2.npy",
-"sha": "2557c0c46739af36a262",
+"sha": "62c65e25de7b739beffe",
 "size": 2110448,
 "raw": false,
 "parts": [
-"2557c0c46739af36a262.00"
+"62c65e25de7b739beffe.00"
 ]
 },
 {
@@ -835,6 +835,15 @@
 "raw": false,
 "parts": [
 "7ab5c738724e838b84ba.00"
+]
+},
+{
+"path": "scene/near/sight.py",
+"sha": "636b78732983f881fbaa",
+"size": 3480,
+"raw": false,
+"parts": [
+"636b78732983f881fbaa.00"
 ]
 },
 {
@@ -1010,11 +1019,11 @@
 },
 {
 "path": "scene/assets/kart.blend",
-"sha": "129c06bdc6fca695fdd9",
-"size": 31569290,
+"sha": "3c4e0a991002af646007",
+"size": 41790288,
 "raw": true,
 "parts": [
-"129c06bdc6fca695fdd9.00"
+"3c4e0a991002af646007.00"
 ]
 },
 {
