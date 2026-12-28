@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-t1-ey0166 63 s 3595237
+exit 0 seconds 63 cores 4
