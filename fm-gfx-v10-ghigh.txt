@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v10-ghigh 218 s 20325131
+exit 0 seconds 218 cores 4
