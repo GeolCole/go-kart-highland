@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v10-ghighoff 232 s 19549395
+exit 0 seconds 232 cores 4
