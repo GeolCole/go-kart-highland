@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g4p-on-pit.hands.straight-high 147 s 1735386
+exit 0 seconds 147 cores 4
