@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v7-pit 79 s 10953704
-exit 0 seconds 79 cores 4

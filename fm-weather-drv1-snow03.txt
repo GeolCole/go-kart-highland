@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-drv1-snow03 39 s 1392
-exit 0 seconds 39 cores 4

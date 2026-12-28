@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g2p-on-straight.hands-phone 0 s 653
-exit 0 seconds 0 cores 4
