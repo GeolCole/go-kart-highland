@@ -1,0 +1,2 @@
+frame 0 farm fm-net-tie2-next 1500 s 1922
+exit 0 seconds 1500 cores 4
