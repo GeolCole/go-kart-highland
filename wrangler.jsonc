@@ -1,11 +1,13 @@
 {
   // Cloudflare settings for the game. The name must be the same as the Worker's name on Cloudflare's page (kartaway).
-  // web/public = the game, web/src/worker.js = leaderboard (/api/*). The D1 database is created automatically on the first deploy.
+  // web/public = the game, web/src/worker.js = leaderboard (/api/*), web/src/lobby.js = races over the network (one Durable Object per room). The D1 database is created automatically on the first deploy.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kartaway",
   "main": "web/src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./web/public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "d1_databases": [ { "binding": "DB", "database_name": "highlands-kart-times" } ],
+  "durable_objects": { "bindings": [ { "name": "LOBBY", "class_name": "Lobby" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["Lobby"] } ],
   "observability": { "enabled": true }
 }

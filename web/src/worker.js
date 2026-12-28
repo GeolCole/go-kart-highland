@@ -1,5 +1,7 @@
-// Leaderboard for the kart game. One row per driver (best lap), plus the ghost of that lap. Everything else is static files.
-const LAP_MIN = 40000, LAP_MAX = 180000, TOP = 10, GHOST_MAX = 60000;          // ms, ms, places, bytes
+// Leaderboard for the kart game. One row per driver (best lap), plus the ghost of that lap. Races over the network: lobby.js. Everything else is static files.
+import { Lobby, lobby } from './lobby.js';
+export { Lobby };
+const LAP_MIN = 47000, LAP_MAX = 180000, TOP = 10, GHOST_MAX = 60000;          // ms, ms, places, bytes
 const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*', ...extra } });
 const cleanName = s => String(s ?? '').normalize('NFKC').replace(/[^\p{L}\p{N} '\-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
 let ready = null;
@@ -40,6 +42,7 @@ export default {
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (req.method === 'OPTIONS') return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
     try {
+      if (url.pathname.startsWith('/api/lobby')) return await lobby(req, env, url);
       if (!env.DB) return json({ error: 'no database connected' }, 503);
       await setup(env.DB);
       if (url.pathname === '/api/board' && req.method === 'GET') return json({ top: await board(env.DB), now: Date.now() });
