@@ -7,7 +7,7 @@ export const RULES = {                                              // milliseco
   lap: 95e3, flag: 75e3, tail: 6e3, result: 25e3,                   // longest race = laps x this; after the winner; computer drivers after the last person; the result is shown
   keep: 15e3, silent: 1300, leave: 4e3, hello: 10e3,                // a place is kept this long; no state from a driver: absent; a kart whose driver left stays this long; time to say who you are
 };
-export const SET0 = { laps: 3, fill: 8, level: 'mixed' }, LEVELS = ['mixed', 'novice', 'club', 'elite'];
+export const SET0 = { laps: 3, fill: 8, level: 'mixed', nohelp: false }, LEVELS = ['mixed', 'novice', 'club', 'elite'];
 export const CLOSE = { twice: 4001, full: 4002, version: 4003, silent: 4004, rude: 4005, left: 4006 };             // after 4001, 4002, 4003 and 4006 the game does not come back by itself
 export const BOX = [-75, 85, -92, 88];                              // m, everything a kart can reach
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, whole = (x, a, b, d) => { x = Math.round(+x); return Number.isFinite(x) ? clamp(x, a, b) : d; };
@@ -25,7 +25,7 @@ export const newCode = (rnd = Math.random) => { let s = ''; for (let i = 0; i < 
 // hit     [3][from][to][closing speed .1 m/s][race u16][step u32][length u16][push on `to`: dvx dvy mm/s, turn mrad/s, i16 each][place on `to` and on `from`, cm, 4 x i8]
 export const T_STATE = 1, T_TIME = 2, T_HIT = 3, HEAD = 8, REC = 23, HIT = 22;
 const TURN = 65536 / (2 * Math.PI), i16 = (x) => { x = Math.round(x); return x > 32767 ? 32767 : x < -32768 ? -32768 : x === x ? x : 0; }, u8 = (x) => { x = Math.round(x); return x > 255 ? 255 : x > 0 ? x : 0; };
-export const F = { done: 1, rev: 2, marshal: 4, absent: 8, cheer: 16 };
+export const F = { done: 1, rev: 2, marshal: 4, absent: 8, cheer: 16, help: 5, walls: 7 };         // help, walls = the places of two bits each: driving help (0 to 3) and softer tyre walls (0 to 2) in use
 export function head(v, count, race, step) { v.setUint8(0, T_STATE); v.setUint8(1, count); v.setUint16(2, race, true); v.setUint32(4, step, true); }
 // z = x y heading u v yaw-rate wheel throttle brake (as in the physics), S = distance since the start line, c = what hands and feet want
 export function put(v, o, i, z, S, c, lock, f) {
@@ -67,7 +67,7 @@ export class Room {
 
   text(l, o) { this.n.out++; this.io.send(l, JSON.stringify(o)); }
   all(o, but) { const t = JSON.stringify(o); for (const [p, l] of this.by) if (p !== but) { this.n.out++; this.io.send(l, t); } }
-  view() { const s = this.s; return { k: 'room', now: this.now, code: s.code, ph: s.ph, t0: s.t0, t1: s.t1, set: s.set, host: this.host(), sim: this.sim(), ppl: s.ppl.map(q => ({ p: q.p, name: q.name, look: q.look, ready: q.ready, on: q.on, abs: q.abs, slot: q.slot, best: q.best })), ses: s.ses, last: s.last }; }
+  view() { const s = this.s; return { k: 'room', now: this.now, code: s.code, ph: s.ph, t0: s.t0, t1: s.t1, set: s.set, host: this.host(), sim: this.sim(), ppl: s.ppl.map(q => ({ p: q.p, name: q.name, look: q.look, ready: q.ready, on: q.on, abs: q.abs, slot: q.slot, best: q.best, help: q.help || 0, walls: q.walls || 0 })), ses: s.ses, last: s.last }; }
   push() { this.all(this.view()); this.io.save(this.s.ppl.length ? this.s : null); this.plan(); }
   // the next moment something happens without anybody sending a message
   plan() { const s = this.s; let at = Infinity; if (s.ph !== 'lobby') at = s.t1; if (s.ses && s.ses.te) at = Math.min(at, s.ses.te); for (const q of s.ppl) if (q.abs && q.gone) at = Math.min(at, q.gone + q.keep); for (const [, k] of this.link) if (!k.p) at = Math.min(at, k.at + RULES.hello); if (at === Infinity) at = 0; if (at) at = Math.max(Math.ceil(at), this.now + 5); if (at !== this.al) { this.al = at; this.io.alarm(at); } }
@@ -80,9 +80,9 @@ export class Room {
     if (typeof d !== 'string') { const v = view(d); if (v.byteLength < 9) return; const t = v.getUint8(0); if (t === T_TIME && v.byteLength === 9) { const b = new ArrayBuffer(17), w = new DataView(b); w.setUint8(0, T_TIME); w.setFloat64(1, v.getFloat64(1, true), true); w.setFloat64(9, now, true); this.n.out++; this.io.send(l, b); } else if (t === T_STATE && k.p) this.state(k.p, v, d, now); else if (t === T_HIT && k.p) this.hit(k.p, v, d); if (now >= this.tw) { this.tw = now + 250; this.watch(now); } return; }
     if (d === 'ping') { this.n.out++; return this.io.send(l, 'pong'); } k.txt--; if (d.length > 1200) { this.n.bad++; return; } let m; try { m = JSON.parse(d); } catch { this.n.bad++; return; } if (!m || typeof m !== 'object') return; if (m.k === 'join') return this.join(l, k, m, now); const q = this.who(k.p); if (!q) return;
     const s = this.s; if (m.k === 'ready') { if (s.ph === 'result' && m.on) this.lobby(); if (s.ph !== 'lobby' && s.ph !== 'count' || q.ready === !!m.on) return; q.ready = !!m.on; this.count(now); this.push(); }
-    else if (m.k === 'set') { if (q.p !== this.host() || this.busy() && s.ph !== 'result') return; s.set = { laps: whole(m.laps, 1, 10, s.set.laps), fill: whole(m.fill, 0, MAX, s.set.fill), level: LEVELS.includes(m.level) ? m.level : s.set.level }; this.push(); }
+    else if (m.k === 'set') { if (q.p !== this.host() || this.busy() && s.ph !== 'result') return; s.set = { laps: whole(m.laps, 1, 10, s.set.laps), fill: whole(m.fill, 0, MAX, s.set.fill), level: LEVELS.includes(m.level) ? m.level : s.set.level, nohelp: typeof m.nohelp === 'boolean' ? m.nohelp : !!s.set.nohelp }; this.push(); }
     else if (m.k === 'go') { if (q.p === this.host() && q.ready && s.ph === 'count') { s.t1 = s.soon = Math.min(s.t1, now + RULES.now); s.hurry = 1; this.push(); } }
-    else if (m.k === 'look') { if (m.name !== undefined) q.name = this.unique(cleanName(m.name) || q.name, q); q.look = cleanLook(m.look) || q.look; this.push(); }
+    else if (m.k === 'look') { if (m.name !== undefined) q.name = this.unique(cleanName(m.name) || q.name, q); q.look = cleanLook(m.look) || q.look; q.help = whole(m.help, 0, 3, q.help); q.walls = whole(m.walls, 0, 2, q.walls); this.push(); }
     else if (m.k === 'away') { q.hid = true; if (!q.abs) { this.off(q, now, true); this.count(now); this.push(); } }
     else if (m.k === 'here') { q.hid = false; if (q.abs) { q.abs = false; q.gone = 0; this.seen.set(q.p, now + 400); this.count(now); this.push(); } }
     else if (m.k === 'lap') this.lap(q, m, now);
@@ -91,8 +91,8 @@ export class Room {
   unique(n, me) { const has = (x) => this.s.ppl.some(q => q !== me && q.name.toLowerCase() === x.toLowerCase()); if (!has(n)) return n; for (let i = 2; i < 99; i++) { const t = `${n.slice(0, 13 - String(i).length).trim()} ${i}`; if (!has(t)) return t; } return n; }
   join(l, k, m, now) {
     const s = this.s; if (m.v !== PROTO) { this.text(l, { k: 'no', why: 'version' }); return this.io.close(l, CLOSE.version, 'version'); } const id = String(m.id ?? ''); if (!/^[\w\-]{8,40}$/.test(id) || k.p) return;
-    let q = s.ppl.find(x => x.id === id); if (q) { const o = this.by.get(q.p); if (o && o !== l) { this.text(o, { k: 'no', why: 'twice' }); this.io.close(o, CLOSE.twice, 'opened somewhere else'); this.link.delete(o); } q.on = true; if (m.name) q.name = this.unique(cleanName(m.name) || q.name, q); q.look = cleanLook(m.look) || q.look; q.left = q.hid = false; if (!this.busy() || q.slot < 0) { q.abs = false; q.gone = 0; } else if (!q.abs) { q.abs = true; q.gone = now; q.keep = RULES.keep; } }         // back again. In a race his kart is handed over when his game says "here"
-    else { if (s.ppl.length >= MAX) { this.text(l, { k: 'no', why: 'full' }); return this.io.close(l, CLOSE.full, 'full'); } if (!s.ppl.length) s.set = { ...SET0 }; q = { p: ++s.np, id, name: '', look: cleanLook(m.look), ready: false, on: true, abs: false, hid: false, gone: 0, keep: RULES.keep, slot: -1, best: 0 }; q.name = this.unique(cleanName(m.name) || 'Driver', q); s.ppl.push(q); }
+    let q = s.ppl.find(x => x.id === id); if (q) { const o = this.by.get(q.p); if (o && o !== l) { this.text(o, { k: 'no', why: 'twice' }); this.io.close(o, CLOSE.twice, 'opened somewhere else'); this.link.delete(o); } q.on = true; if (m.name) q.name = this.unique(cleanName(m.name) || q.name, q); q.look = cleanLook(m.look) || q.look; q.help = whole(m.help, 0, 3, q.help); q.walls = whole(m.walls, 0, 2, q.walls); q.left = q.hid = false; if (!this.busy() || q.slot < 0) { q.abs = false; q.gone = 0; } else if (!q.abs) { q.abs = true; q.gone = now; q.keep = RULES.keep; } }         // back again. In a race his kart is handed over when his game says "here"
+    else { if (s.ppl.length >= MAX) { this.text(l, { k: 'no', why: 'full' }); return this.io.close(l, CLOSE.full, 'full'); } if (!s.ppl.length) s.set = { ...SET0 }; q = { p: ++s.np, id, name: '', look: cleanLook(m.look), help: whole(m.help, 0, 3, 0), walls: whole(m.walls, 0, 2, 0), ready: false, on: true, abs: false, hid: false, gone: 0, keep: RULES.keep, slot: -1, best: 0 }; q.name = this.unique(cleanName(m.name) || 'Driver', q); s.ppl.push(q); }
     k.p = q.p; this.by.set(q.p, l); this.io.tag(l, q.p); this.seen.set(q.p, now); this.text(l, { k: 'hi', p: q.p, now }); if (this.busy() && now > s.t0) this.text(l, this.way()); this.count(now); this.push();
   }
   closed(l) { const k = this.link.get(l); this.link.delete(l); if (!k || !k.p || this.by.get(k.p) !== l) return; this.by.delete(k.p); const q = this.who(k.p); if (q) { this.off(q, this.now); this.count(this.now); this.push(); } }
@@ -111,7 +111,7 @@ export class Room {
   start(now) {
     const s = this.s, R = s.ppl.filter(q => q.on && q.ready); if (!R.length) return this.lobby(); R.sort((a, b) => (a.best || 1e9) - (b.best || 1e9) || a.p - b.p);                // the quicker ones first, so that nobody has to pass in his qualifying lap
     const n = clamp(s.set.fill, R.length, MAX); s.nr = s.nr % 65535 + 1; s.last = null; for (const q of s.ppl) { q.slot = -1; q.ready = false; } R.forEach((q, i) => { q.slot = i; });
-    s.ses = { n: s.nr, mode: 'quali', seed: 1 + Math.floor(this.io.rnd() * 9e5), laps: s.set.laps, level: s.set.level, count: n, karts: R.map(q => ({ p: q.p, name: q.name, look: q.look })), grid: null, lap: Array.from({ length: n }, () => []), fin: new Array(n).fill(0), pen: new Array(n).fill(0), out: new Array(n).fill(0), te: 0, q: null };
+    s.ses = { n: s.nr, mode: 'quali', seed: 1 + Math.floor(this.io.rnd() * 9e5), laps: s.set.laps, level: s.set.level, nohelp: !!s.set.nohelp, count: n, karts: R.map(q => ({ p: q.p, name: q.name, look: q.look })), grid: null, lap: Array.from({ length: n }, () => []), fin: new Array(n).fill(0), pen: new Array(n).fill(0), out: new Array(n).fill(0), te: 0, q: null };
     s.ph = 'quali'; s.t0 = now + RULES.lead; s.t1 = s.t0 + RULES.quali; this.begin(s.t0);
   }
   begin(t0) { for (const q of this.s.ppl) { this.seen.set(q.p, t0 + 700); if (q.abs && q.slot >= 0) q.gone = Math.max(q.gone, t0); } this.S.fill(-600); this.tb = 0; }
