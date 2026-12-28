@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-people1-dry 6 s 548
+exit 0 seconds 6 cores 4
