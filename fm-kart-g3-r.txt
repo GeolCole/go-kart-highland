@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-g3-r 39 s 1436529
+exit 0 seconds 39 cores 4
