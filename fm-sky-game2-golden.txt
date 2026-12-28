@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-game2-golden 142 s 782455
+exit 0 seconds 143 cores 4
