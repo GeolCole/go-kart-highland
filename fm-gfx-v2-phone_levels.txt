@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v2-phone_levels 224 s 19651471
+exit 0 seconds 224 cores 4
