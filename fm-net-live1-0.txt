@@ -1,0 +1,2 @@
+frame 0 farm fm-net-live1-0 220 s 3067644
+exit 0 seconds 220 cores 4
