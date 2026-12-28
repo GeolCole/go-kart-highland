@@ -1,3 +1,3 @@
 {"stop":false,"jobs":[
- {"id":"prof_1","w":1,"script":"bench.py","args":{"w":"960","h":"540","spp":"16","f":"475"},"prefix":1}
+ {"id":"prof_2","w":1,"script":"bench2.py","args":{"f":"475"},"prefix":1}
 ]}

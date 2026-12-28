@@ -10,6 +10,15 @@
 ]
 },
 {
+"path": "film/bench2.py",
+"sha": "35258468ec2f7706d5ac",
+"size": 2299,
+"raw": false,
+"parts": [
+"35258468ec2f7706d5ac.00"
+]
+},
+{
 "path": "film/codec.py",
 "sha": "4a1968865619b70d5b0f",
 "size": 834,
@@ -29,29 +38,38 @@
 },
 {
 "path": "film/eyefilm.npz",
-"sha": "a9095660032947df3aee",
+"sha": "ac1136eff2b68e8725b5",
 "size": 466934,
 "raw": false,
 "parts": [
-"a9095660032947df3aee.00"
+"ac1136eff2b68e8725b5.00"
+]
+},
+{
+"path": "film/eyepos.py",
+"sha": "685278ac23b41b1d269c",
+"size": 416,
+"raw": false,
+"parts": [
+"685278ac23b41b1d269c.00"
 ]
 },
 {
 "path": "film/grade.py",
-"sha": "6feaf063b0bf7b8dfd75",
-"size": 4119,
+"sha": "923cdf7dc17f97b75dc8",
+"size": 4243,
 "raw": false,
 "parts": [
-"6feaf063b0bf7b8dfd75.00"
+"923cdf7dc17f97b75dc8.00"
 ]
 },
 {
 "path": "film/hud.py",
-"sha": "000ac36a7b6bf039a783",
-"size": 20582,
+"sha": "754396cf11ef9bbc8140",
+"size": 23726,
 "raw": false,
 "parts": [
-"000ac36a7b6bf039a783.00"
+"754396cf11ef9bbc8140.00"
 ]
 },
 {
@@ -74,11 +92,11 @@
 },
 {
 "path": "film/motion.py",
-"sha": "56666fcf6f2875995ce2",
-"size": 7752,
+"sha": "8bd28f75a33176a81764",
+"size": 7755,
 "raw": false,
 "parts": [
-"56666fcf6f2875995ce2.00"
+"8bd28f75a33176a81764.00"
 ]
 },
 {
@@ -101,11 +119,11 @@
 },
 {
 "path": "film/sound.py",
-"sha": "0a4a47fcb3d4467733b8",
-"size": 30095,
+"sha": "5cb229284fbc4e40103a",
+"size": 30395,
 "raw": false,
 "parts": [
-"0a4a47fcb3d4467733b8.00"
+"5cb229284fbc4e40103a.00"
 ]
 },
 {
@@ -137,11 +155,11 @@
 },
 {
 "path": "scene/kart/kart_rig.py",
-"sha": "96eb5406b828ac226065",
-"size": 5765,
+"sha": "7838d7b3caa86abda3d1",
+"size": 8894,
 "raw": false,
 "parts": [
-"96eb5406b828ac226065.00"
+"7838d7b3caa86abda3d1.00"
 ]
 },
 {
@@ -200,11 +218,11 @@
 },
 {
 "path": "scene/near/lawn.npy",
-"sha": "99e9c91763a1c878c4c1",
-"size": 160736,
+"sha": "43a2be4be528a83d43c2",
+"size": 249408,
 "raw": false,
 "parts": [
-"99e9c91763a1c878c4c1.00"
+"43a2be4be528a83d43c2.00"
 ]
 },
 {
@@ -253,6 +271,15 @@
 ]
 },
 {
+"path": "scene/near/nztex.py",
+"sha": "8a7f45f6f7f94776f40a",
+"size": 3701,
+"raw": false,
+"parts": [
+"8a7f45f6f7f94776f40a.00"
+]
+},
+{
 "path": "scene/near/plants.py",
 "sha": "2f5b79baa49b07b62e77",
 "size": 7672,
@@ -263,11 +290,11 @@
 },
 {
 "path": "scene/near/plants2.py",
-"sha": "cb522317683e7bb394fe",
-"size": 7949,
+"sha": "4266b0acb272ed8289e2",
+"size": 8558,
 "raw": false,
 "parts": [
-"cb522317683e7bb394fe.00"
+"4266b0acb272ed8289e2.00"
 ]
 },
 {
@@ -313,6 +340,51 @@
 "raw": false,
 "parts": [
 "a7f66941e69a7931b6e6.00"
+]
+},
+{
+"path": "scene/near/tex/cz1.png",
+"sha": "70113278e282f6a5b7f1",
+"size": 24634589,
+"raw": false,
+"parts": [
+"70113278e282f6a5b7f1.00"
+]
+},
+{
+"path": "scene/near/tex/cz1a.png",
+"sha": "8a8faf601ad77e12e316",
+"size": 484041,
+"raw": false,
+"parts": [
+"8a8faf601ad77e12e316.00"
+]
+},
+{
+"path": "scene/near/tex/cz2.png",
+"sha": "220beff878f99428d927",
+"size": 9962063,
+"raw": false,
+"parts": [
+"220beff878f99428d927.00"
+]
+},
+{
+"path": "scene/near/tex/cz3.png",
+"sha": "d8004ea41f553479c6d9",
+"size": 6865591,
+"raw": false,
+"parts": [
+"d8004ea41f553479c6d9.00"
+]
+},
+{
+"path": "scene/near/tex/cz4.png",
+"sha": "2c31b6a3afb50b81e01f",
+"size": 7164984,
+"raw": false,
+"parts": [
+"2c31b6a3afb50b81e01f.00"
 ]
 },
 {
@@ -398,11 +470,11 @@
 },
 {
 "path": "scene/stage.py",
-"sha": "31dd2cf7c276c503f6e4",
-"size": 4032,
+"sha": "4f069f6b2c88478143e0",
+"size": 4012,
 "raw": false,
 "parts": [
-"31dd2cf7c276c503f6e4.00"
+"4f069f6b2c88478143e0.00"
 ]
 },
 {
