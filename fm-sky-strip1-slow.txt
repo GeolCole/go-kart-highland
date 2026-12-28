@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip1-slow 130 s 478356
+exit 0 seconds 130 cores 4
