@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g5-phoneLow_e118 53 s 17632556
+exit 0 seconds 53 cores 4
