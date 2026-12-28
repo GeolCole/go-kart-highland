@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-race1-live:183:1000 50 s 741
+exit 0 seconds 50 cores 4
