@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g2p-off-straight.hands.chase-high 144 s 1925374
+exit 0 seconds 144 cores 4
