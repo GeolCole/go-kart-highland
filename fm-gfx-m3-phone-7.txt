@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-m3-phone-7 213 s 13473319
+exit 0 seconds 213 cores 4
