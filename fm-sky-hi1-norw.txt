@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-hi1-norw 16 s 671967
+exit 0 seconds 16 cores 4
