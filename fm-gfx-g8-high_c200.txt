@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g8-high_c200 211 s 28724918
+exit 0 seconds 211 cores 4
