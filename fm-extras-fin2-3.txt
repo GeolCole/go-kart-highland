@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-fin2-3 28 s 1289276
+exit 0 seconds 28 cores 4
