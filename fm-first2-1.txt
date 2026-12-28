@@ -1,2 +1,0 @@
-frame 0 farm fm-first2-1 1 s 755
-exit 0 seconds 1 cores 4

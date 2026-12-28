@@ -1,2 +1,0 @@
-frame 0 farm fm-first4-1 20 s 1536300
-exit 0 seconds 20 cores 4

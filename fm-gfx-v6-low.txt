@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-v6-low 40 s 9507844
-exit 0 seconds 40 cores 4
