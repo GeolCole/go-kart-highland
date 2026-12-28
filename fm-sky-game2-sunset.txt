@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-game2-sunset 199 s 739607
+exit 0 seconds 199 cores 4
