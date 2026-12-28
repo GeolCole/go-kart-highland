@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g7-high_c300 208 s 29124477
+exit 0 seconds 208 cores 4
