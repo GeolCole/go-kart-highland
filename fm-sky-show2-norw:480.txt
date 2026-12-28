@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-show2-norw:480 84 s 590184
+exit 0 seconds 84 cores 4
