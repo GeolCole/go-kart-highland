@@ -1,0 +1,2 @@
+frame measured 16 3 s
+exit 0 seconds 3 cores 4
