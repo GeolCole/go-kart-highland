@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g6-high_c200 191 s 28748870
+exit 0 seconds 191 cores 4
