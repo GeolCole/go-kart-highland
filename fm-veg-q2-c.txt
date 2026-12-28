@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-q2-c 43 s 1649213
+exit 0 seconds 44 cores 4
