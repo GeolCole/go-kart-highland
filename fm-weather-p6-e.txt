@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-p6-e 12 s 608
+exit 0 seconds 12 cores 4
