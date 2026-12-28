@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-m2-phone-3 188 s 14130929
+exit 0 seconds 188 cores 4
