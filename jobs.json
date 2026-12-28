@@ -4082,15 +4082,15 @@
 1605
 ],
 "crf": "9",
-"w": 2
+"w": 5
 },
 {
 "id": "eeye_1598_1605",
-"w": 2,
+"w": 5,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1598_1605",
-"srcw": "2",
+"srcw": "5",
 "film": "eye",
 "shift": "0",
 "first": "1598",
@@ -4425,11 +4425,11 @@
 },
 {
 "id": "meg_1598_1605",
-"w": 2,
+"w": 5,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1598_1605",
-"srcw": "2",
+"srcw": "5",
 "film": "eye",
 "shift": "0",
 "first": "1598",
@@ -4819,16 +4819,16 @@
 312
 ],
 "crf": "9",
-"w": 7,
+"w": 11,
 "script": "render_lap2.py"
 },
 {
 "id": "eeye_0305_0312",
-"w": 7,
+"w": 11,
 "script": "comp_chunk.py",
 "args": {
 "src": "en_0305_0312",
-"srcw": "7",
+"srcw": "11",
 "film": "eye",
 "shift": "0",
 "first": "305",
@@ -4842,9 +4842,9 @@
 "prefix": 1
 },
 {
-"id": "en_0313_0328",
+"id": "en_0313_0320",
 "args": {
-"frames": "313-328",
+"frames": "313-320",
 "spp": "6",
 "w": "1920",
 "h": "1080",
@@ -4859,22 +4859,65 @@
 },
 "enc": [
 313,
-328
+320
 ],
 "crf": "9",
 "w": 1,
 "script": "render_lap2.py"
 },
 {
-"id": "eeye_0313_0328",
+"id": "en_0321_0328",
+"args": {
+"frames": "321-328",
+"spp": "6",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"view": "eye",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final",
+"fix": "1"
+},
+"enc": [
+321,
+328
+],
+"crf": "9",
+"w": 5,
+"script": "render_lap2.py"
+},
+{
+"id": "eeye_0313_0320",
 "w": 1,
 "script": "comp_chunk.py",
 "args": {
-"src": "en_0313_0328",
+"src": "en_0313_0320",
 "srcw": "1",
 "film": "eye",
 "shift": "0",
 "first": "313",
+"last": "320",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"w": "1920",
+"h": "1080",
+"meas": "/tmp/claude-0/s/193920598711/scratchpad/film/meas/eye.npz",
+"crf": "17"
+},
+"prefix": 1
+},
+{
+"id": "eeye_0321_0328",
+"w": 5,
+"script": "comp_chunk.py",
+"args": {
+"src": "en_0321_0328",
+"srcw": "5",
+"film": "eye",
+"shift": "0",
+"first": "321",
 "last": "328",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
 "w": "1920",
