@@ -2,6 +2,222 @@
 "stop": false,
 "jobs": [
 {
+"id": "ey_0166",
+"w": 1,
+"args": {
+"frames": "166",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_0295",
+"w": 2,
+"args": {
+"frames": "295",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_0529",
+"w": 3,
+"args": {
+"frames": "529",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_0703",
+"w": 4,
+"args": {
+"frames": "703",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_0886",
+"w": 5,
+"args": {
+"frames": "886",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_1014",
+"w": 6,
+"args": {
+"frames": "1014",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_1122",
+"w": 7,
+"args": {
+"frames": "1122",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_1373",
+"w": 8,
+"args": {
+"frames": "1373",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_0749",
+"w": 9,
+"args": {
+"frames": "749",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_0965",
+"w": 10,
+"args": {
+"frames": "965",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_0020",
+"w": 11,
+"args": {
+"frames": "20",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
+"id": "ey_0820",
+"w": 12,
+"args": {
+"frames": "820",
+"spp": "16",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"view": "eye",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final"
+},
+"prefix": 1
+},
+{
 "id": "fin_1636_1670",
 "w": 12,
 "script": "comp_chunk.py",

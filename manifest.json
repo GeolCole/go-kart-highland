@@ -335,11 +335,11 @@
 },
 {
 "path": "film/pack.py",
-"sha": "662bacddde5d6c3f5149",
-"size": 2152,
+"sha": "0d10938b74a4f1e4138c",
+"size": 2375,
 "raw": false,
 "parts": [
-"662bacddde5d6c3f5149.00"
+"0d10938b74a4f1e4138c.00"
 ]
 },
 {
@@ -362,11 +362,11 @@
 },
 {
 "path": "film/render_lap.py",
-"sha": "176b071af00d446017f4",
-"size": 6018,
+"sha": "be0198894c6815d4cbae",
+"size": 6093,
 "raw": false,
 "parts": [
-"176b071af00d446017f4.00"
+"be0198894c6815d4cbae.00"
 ]
 },
 {
@@ -403,6 +403,15 @@
 "raw": false,
 "parts": [
 "45539747711964137ffa.00"
+]
+},
+{
+"path": "film/sound_tv.py",
+"sha": "3135346317637e368afa",
+"size": 7517,
+"raw": false,
+"parts": [
+"3135346317637e368afa.00"
 ]
 },
 {
@@ -1095,6 +1104,24 @@
 "raw": true,
 "parts": [
 "64f6da175c697d044cf8.00"
+]
+},
+{
+"path": "scene/assets/kart_final.blend",
+"sha": "29347e5eb06d023f312a",
+"size": 41730571,
+"raw": true,
+"parts": [
+"29347e5eb06d023f312a.00"
+]
+},
+{
+"path": "scene/kart/kart_rig_final.py",
+"sha": "8330fe6c68509953e3e4",
+"size": 12562,
+"raw": false,
+"parts": [
+"8330fe6c68509953e3e4.00"
 ]
 }
 ]
