@@ -1,0 +1,2 @@
+frame 0 farm fm-net-m2-host 189 s 25943
+exit 0 seconds 189 cores 4
