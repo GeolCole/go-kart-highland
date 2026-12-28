@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip2-norw 67 s 541459
+exit 0 seconds 68 cores 4
