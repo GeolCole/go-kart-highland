@@ -47,11 +47,11 @@
 },
 {
 "path": "film/encode.py",
-"sha": "40e60f1f88353ea5c72d",
-"size": 1400,
+"sha": "caa9dc9037e56dcd7fad",
+"size": 1463,
 "raw": false,
 "parts": [
-"40e60f1f88353ea5c72d.00"
+"caa9dc9037e56dcd7fad.00"
 ]
 },
 {
@@ -83,11 +83,11 @@
 },
 {
 "path": "film/hud.py",
-"sha": "d1b8c1dddf3abdd07dac",
-"size": 24747,
+"sha": "c35c5abc0a7a57bfe359",
+"size": 25015,
 "raw": false,
 "parts": [
-"d1b8c1dddf3abdd07dac.00"
+"c35c5abc0a7a57bfe359.00"
 ]
 },
 {
@@ -97,6 +97,15 @@
 "raw": false,
 "parts": [
 "ec8090e645462d8618cd.00"
+]
+},
+{
+"path": "film/jobs2.py",
+"sha": "ada5a357a123e7491329",
+"size": 840,
+"raw": false,
+"parts": [
+"ada5a357a123e7491329.00"
 ]
 },
 {
@@ -155,11 +164,11 @@
 },
 {
 "path": "film/sound.py",
-"sha": "5a430b2fc417e56079dc",
-"size": 32276,
+"sha": "b3bf7c846a47c07b58c4",
+"size": 33019,
 "raw": false,
 "parts": [
-"5a430b2fc417e56079dc.00"
+"b3bf7c846a47c07b58c4.00"
 ]
 },
 {
@@ -272,11 +281,11 @@
 },
 {
 "path": "scene/near/near.blend",
-"sha": "869bb8079d1e2f577a0a",
+"sha": "7909b9e8b5ceba3cd2e6",
 "size": 78199780,
 "raw": false,
 "parts": [
-"869bb8079d1e2f577a0a.00"
+"7909b9e8b5ceba3cd2e6.00"
 ]
 },
 {
@@ -299,11 +308,11 @@
 },
 {
 "path": "scene/near/near_prep.py",
-"sha": "2c992df013a53c67e683",
-"size": 5853,
+"sha": "c2d236fe31333dd68976",
+"size": 5855,
 "raw": false,
 "parts": [
-"2c992df013a53c67e683.00"
+"c2d236fe31333dd68976.00"
 ]
 },
 {
@@ -452,11 +461,11 @@
 },
 {
 "path": "scene/near/tex/ground.png",
-"sha": "a7f27e437a201d8392c8",
-"size": 5650343,
+"sha": "90dc49cd7dc7bb3dd246",
+"size": 5625126,
 "raw": false,
 "parts": [
-"a7f27e437a201d8392c8.00"
+"90dc49cd7dc7bb3dd246.00"
 ]
 },
 {
@@ -577,11 +586,11 @@
 },
 {
 "path": "scene/assets/structures.blend",
-"sha": "8eb2bfa16c6b08e9f94d",
-"size": 16820882,
+"sha": "64f6da175c697d044cf8",
+"size": 17165416,
 "raw": true,
 "parts": [
-"8eb2bfa16c6b08e9f94d.00"
+"64f6da175c697d044cf8.00"
 ]
 }
 ]

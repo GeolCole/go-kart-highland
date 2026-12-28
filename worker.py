@@ -38,7 +38,7 @@ while True:
     log=open(R+f"log_{j['id']}.txt",'w'); r=subprocess.run([PY,'-u',R+'film/'+j.get('script','render_lap.py'),*[f'{k}={v}' for k,v in j['args'].items()],'out='+fr,'th=0','skip=1'],stdout=log,stderr=subprocess.STDOUT,cwd=R+'film',env=dict(os.environ,FILM_ROOT=R)); log.close()
     lines=[l for l in open(log.name) if l.startswith(('frame','posed','stage','Traceback','Error','BENCH')) or 'Error' in l][-400:]; tx=R+j['id']+'.txt'; open(tx,'w').write(''.join(lines)+f"exit {r.returncode} seconds {time.time()-t:.0f} cores {os.cpu_count()}\n"); out=[tx]
     if r.returncode==0 and j.get('enc'):
-        a,b=j['enc']; e=sh([PY,R+'film/encode.py',fr,str(a),str(b),R+j['id'],str(j.get('crf','9'))],cwd=R+'film')
+        a,b=j['enc']; e=sh([PY,R+'film/encode.py',fr,str(a),str(b),R+j['id'],str(j.get('crf','9')),str(j.get('step',1))],cwd=R+'film')
         if e.returncode: open(tx,'a').write('ENCODE FAILED '+e.stderr[-1500:])
         else: out+=glob.glob(R+j['id']+'_[bl].mkv'); shutil.rmtree(fr)
     elif r.returncode==0: out+=[p for p in glob.glob(fr+'/*')]

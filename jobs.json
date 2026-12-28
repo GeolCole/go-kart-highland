@@ -54,22 +54,70 @@
 "prefix": 1
 },
 {
-"id": "prof_3a",
+"id": "st2a",
 "w": 2,
-"script": "bench3.py",
 "args": {
-"f": "475",
-"set": "base+b0+b1+b2+tr2+noblur+override+flatsky"
-}
+"frames": "0,90,222,1036,1258,1702",
+"spp": "16",
+"w": "1280",
+"h": "720",
+"fmt": "exr"
+},
+"prefix": 1
 },
 {
-"id": "prof_3b",
+"id": "fl2a",
 "w": 3,
-"script": "bench3.py",
 "args": {
-"f": "475",
-"set": "base+nofence+nokart+nolawn+notuss+noplants+noback+nostruct+notyres"
-}
+"frames": "470-479",
+"spp": "8",
+"w": "960",
+"h": "540",
+"fmt": "exr"
+},
+"enc": [
+470,
+479
+]
+},
+{
+"id": "fl2b",
+"w": 3,
+"args": {
+"frames": "1250-1259",
+"spp": "8",
+"w": "960",
+"h": "540",
+"fmt": "exr"
+},
+"enc": [
+1250,
+1259
+]
+},
+{
+"id": "st2c",
+"w": 4,
+"args": {
+"frames": "440,860,920,1100",
+"spp": "16",
+"w": "1280",
+"h": "720",
+"fmt": "exr"
+},
+"prefix": 1
+},
+{
+"id": "st2d",
+"w": 5,
+"args": {
+"frames": "1180,1340,1500,1600",
+"spp": "16",
+"w": "1280",
+"h": "720",
+"fmt": "exr"
+},
+"prefix": 1
 }
 ]
 }
