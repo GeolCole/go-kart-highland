@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g1-high_c300 261 s 29695410
+exit 0 seconds 261 cores 4
