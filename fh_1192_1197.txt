@@ -1,0 +1,2 @@
+frame pieces 12 14 s
+exit 0 seconds 14 cores 4
