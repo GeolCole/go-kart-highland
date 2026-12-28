@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-game2-darkfront 147 s 688855
+exit 0 seconds 147 cores 4
