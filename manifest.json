@@ -65,11 +65,11 @@
 },
 {
 "path": "film/eyefilm.npz",
-"sha": "6eb7a97ff986105a5595",
+"sha": "200a2e69310a5915c98c",
 "size": 598606,
 "raw": false,
 "parts": [
-"6eb7a97ff986105a5595.00"
+"200a2e69310a5915c98c.00"
 ]
 },
 {
@@ -182,11 +182,11 @@
 },
 {
 "path": "film/lapfilm.npz",
-"sha": "7272f7427c7ac4a66e02",
+"sha": "27d9e50df35aab16e927",
 "size": 691146,
 "raw": false,
 "parts": [
-"7272f7427c7ac4a66e02.00"
+"27d9e50df35aab16e927.00"
 ]
 },
 {
@@ -208,21 +208,12 @@
 ]
 },
 {
-"path": "film/lapfilm_v4.bak.npz",
-"sha": "d07b76c80e233d611e8c",
-"size": 691146,
-"raw": false,
-"parts": [
-"d07b76c80e233d611e8c.00"
-]
-},
-{
 "path": "film/motion.py",
-"sha": "c304e659a62bd99836a1",
-"size": 13900,
+"sha": "a1430e32547348124f76",
+"size": 13898,
 "raw": false,
 "parts": [
-"c304e659a62bd99836a1.00"
+"a1430e32547348124f76.00"
 ]
 },
 {
@@ -340,33 +331,6 @@
 "raw": false,
 "parts": [
 "7a4109db8cad790b7cc4.00"
-]
-},
-{
-"path": "film/tv/eyeA.npz",
-"sha": "197c72e7d37964a1a746",
-"size": 598606,
-"raw": false,
-"parts": [
-"197c72e7d37964a1a746.00"
-]
-},
-{
-"path": "film/tv/eyeB.npz",
-"sha": "81bdf8ca40d7cf1e5412",
-"size": 598606,
-"raw": false,
-"parts": [
-"81bdf8ca40d7cf1e5412.00"
-]
-},
-{
-"path": "film/tv/eyeC.npz",
-"sha": "67cccbe35ee697eb4398",
-"size": 598606,
-"raw": false,
-"parts": [
-"67cccbe35ee697eb4398.00"
 ]
 },
 {
@@ -929,17 +893,17 @@
 },
 {
 "path": "scene/assets/flora.blend",
-"sha": "79f85911200e7c1e4b6a",
-"size": 300308206,
+"sha": "cb135d418beffa6fb4a6",
+"size": 299196699,
 "raw": true,
 "parts": [
-"79f85911200e7c1e4b6a.00",
-"79f85911200e7c1e4b6a.01",
-"79f85911200e7c1e4b6a.02",
-"79f85911200e7c1e4b6a.03",
-"79f85911200e7c1e4b6a.04",
-"79f85911200e7c1e4b6a.05",
-"79f85911200e7c1e4b6a.06"
+"cb135d418beffa6fb4a6.00",
+"cb135d418beffa6fb4a6.01",
+"cb135d418beffa6fb4a6.02",
+"cb135d418beffa6fb4a6.03",
+"cb135d418beffa6fb4a6.04",
+"cb135d418beffa6fb4a6.05",
+"cb135d418beffa6fb4a6.06"
 ]
 },
 {
