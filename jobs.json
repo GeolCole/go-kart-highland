@@ -3303,15 +3303,15 @@
 1171
 ],
 "crf": "9",
-"w": 9
+"w": 12
 },
 {
 "id": "eeye_1164_1171",
-"w": 9,
+"w": 12,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1164_1171",
-"srcw": "9",
+"srcw": "12",
 "film": "eye",
 "shift": "0",
 "first": "1164",
@@ -3344,15 +3344,15 @@
 1179
 ],
 "crf": "9",
-"w": 5
+"w": 6
 },
 {
 "id": "eeye_1172_1179",
-"w": 5,
+"w": 6,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1172_1179",
-"srcw": "5",
+"srcw": "6",
 "film": "eye",
 "shift": "0",
 "first": "1172",
@@ -3615,11 +3615,11 @@
 },
 {
 "id": "meg_1164_1171",
-"w": 9,
+"w": 12,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1164_1171",
-"srcw": "9",
+"srcw": "12",
 "film": "eye",
 "shift": "0",
 "first": "1164",
@@ -3633,11 +3633,11 @@
 },
 {
 "id": "meg_1172_1179",
-"w": 5,
+"w": 6,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1172_1179",
-"srcw": "5",
+"srcw": "6",
 "film": "eye",
 "shift": "0",
 "first": "1172",
@@ -4186,15 +4186,15 @@
 1589
 ],
 "crf": "9",
-"w": 1
+"w": 4
 },
 {
 "id": "eeye_1582_1589",
-"w": 1,
+"w": 4,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1582_1589",
-"srcw": "1",
+"srcw": "4",
 "film": "eye",
 "shift": "0",
 "first": "1582",
@@ -4479,11 +4479,11 @@
 },
 {
 "id": "meg_1582_1589",
-"w": 1,
+"w": 4,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1582_1589",
-"srcw": "1",
+"srcw": "4",
 "film": "eye",
 "shift": "0",
 "first": "1582",
@@ -4539,9 +4539,9 @@
 "prefix": 1
 },
 {
-"id": "en_0225_0240",
+"id": "en_0225_0232",
 "args": {
-"frames": "225-240",
+"frames": "225-232",
 "spp": "6",
 "w": "1920",
 "h": "1080",
@@ -4556,22 +4556,65 @@
 },
 "enc": [
 225,
-240
+232
 ],
 "crf": "9",
 "w": 3,
 "script": "render_lap2.py"
 },
 {
-"id": "eeye_0225_0240",
+"id": "en_0233_0240",
+"args": {
+"frames": "233-240",
+"spp": "6",
+"w": "1920",
+"h": "1080",
+"fmt": "exr",
+"fill": "22",
+"blur": ".3",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"view": "eye",
+"kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
+"rig": "kart_rig_final",
+"fix": "1"
+},
+"enc": [
+233,
+240
+],
+"crf": "9",
+"w": 2,
+"script": "render_lap2.py"
+},
+{
+"id": "eeye_0225_0232",
 "w": 3,
 "script": "comp_chunk.py",
 "args": {
-"src": "en_0225_0240",
+"src": "en_0225_0232",
 "srcw": "3",
 "film": "eye",
 "shift": "0",
 "first": "225",
+"last": "232",
+"motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
+"w": "1920",
+"h": "1080",
+"meas": "/tmp/claude-0/s/193920598711/scratchpad/film/meas/eye.npz",
+"crf": "17"
+},
+"prefix": 1
+},
+{
+"id": "eeye_0233_0240",
+"w": 2,
+"script": "comp_chunk.py",
+"args": {
+"src": "en_0233_0240",
+"srcw": "2",
+"film": "eye",
+"shift": "0",
+"first": "233",
 "last": "240",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/eyefilm.npz",
 "w": "1920",
@@ -4776,16 +4819,16 @@
 312
 ],
 "crf": "9",
-"w": 8,
+"w": 7,
 "script": "render_lap2.py"
 },
 {
 "id": "eeye_0305_0312",
-"w": 8,
+"w": 7,
 "script": "comp_chunk.py",
 "args": {
 "src": "en_0305_0312",
-"srcw": "8",
+"srcw": "7",
 "film": "eye",
 "shift": "0",
 "first": "305",
