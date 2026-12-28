@@ -5149,6 +5149,414 @@
 "crf": "17"
 },
 "prefix": 1
+},
+{
+"id": "pod_0000_0010",
+"w": 9,
+"script": "render_podium.py",
+"args": {
+"frames": "0-10",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+0,
+10
+],
+"crf": "9"
+},
+{
+"id": "pod_0011_0021",
+"w": 12,
+"script": "render_podium.py",
+"args": {
+"frames": "11-21",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+11,
+21
+],
+"crf": "9"
+},
+{
+"id": "pod_0022_0033",
+"w": 6,
+"script": "render_podium.py",
+"args": {
+"frames": "22-33",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+22,
+33
+],
+"crf": "9"
+},
+{
+"id": "pod_0034_0044",
+"w": 9,
+"script": "render_podium.py",
+"args": {
+"frames": "34-44",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+34,
+44
+],
+"crf": "9"
+},
+{
+"id": "pod_0045_0055",
+"w": 12,
+"script": "render_podium.py",
+"args": {
+"frames": "45-55",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+45,
+55
+],
+"crf": "9"
+},
+{
+"id": "pod_0056_0067",
+"w": 6,
+"script": "render_podium.py",
+"args": {
+"frames": "56-67",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+56,
+67
+],
+"crf": "9"
+},
+{
+"id": "pod_0068_0078",
+"w": 7,
+"script": "render_podium.py",
+"args": {
+"frames": "68-78",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+68,
+78
+],
+"crf": "9"
+},
+{
+"id": "pod_0079_0089",
+"w": 1,
+"script": "render_podium.py",
+"args": {
+"frames": "79-89",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+79,
+89
+],
+"crf": "9"
+},
+{
+"id": "pod_0090_0100",
+"w": 5,
+"script": "render_podium.py",
+"args": {
+"frames": "90-100",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+90,
+100
+],
+"crf": "9"
+},
+{
+"id": "pod_0101_0111",
+"w": 8,
+"script": "render_podium.py",
+"args": {
+"frames": "101-111",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+101,
+111
+],
+"crf": "9"
+},
+{
+"id": "pod_0112_0123",
+"w": 4,
+"script": "render_podium.py",
+"args": {
+"frames": "112-123",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+112,
+123
+],
+"crf": "9"
+},
+{
+"id": "pod_0124_0134",
+"w": 9,
+"script": "render_podium.py",
+"args": {
+"frames": "124-134",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+124,
+134
+],
+"crf": "9"
+},
+{
+"id": "pod_0135_0145",
+"w": 12,
+"script": "render_podium.py",
+"args": {
+"frames": "135-145",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+135,
+145
+],
+"crf": "9"
+},
+{
+"id": "pod_0146_0157",
+"w": 6,
+"script": "render_podium.py",
+"args": {
+"frames": "146-157",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+146,
+157
+],
+"crf": "9"
+},
+{
+"id": "pod_0158_0168",
+"w": 7,
+"script": "render_podium.py",
+"args": {
+"frames": "158-168",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+158,
+168
+],
+"crf": "9"
+},
+{
+"id": "pod_0169_0179",
+"w": 1,
+"script": "render_podium.py",
+"args": {
+"frames": "169-179",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+169,
+179
+],
+"crf": "9"
+},
+{
+"id": "pod_0180_0190",
+"w": 5,
+"script": "render_podium.py",
+"args": {
+"frames": "180-190",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+180,
+190
+],
+"crf": "9"
+},
+{
+"id": "pod_0191_0201",
+"w": 10,
+"script": "render_podium.py",
+"args": {
+"frames": "191-201",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+191,
+201
+],
+"crf": "9"
+},
+{
+"id": "pod_0202_0213",
+"w": 11,
+"script": "render_podium.py",
+"args": {
+"frames": "202-213",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+202,
+213
+],
+"crf": "9"
+},
+{
+"id": "pod_0214_0224",
+"w": 3,
+"script": "render_podium.py",
+"args": {
+"frames": "214-224",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+214,
+224
+],
+"crf": "9"
+},
+{
+"id": "pod_0225_0235",
+"w": 8,
+"script": "render_podium.py",
+"args": {
+"frames": "225-235",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+225,
+235
+],
+"crf": "9"
+},
+{
+"id": "pod_0236_0247",
+"w": 9,
+"script": "render_podium.py",
+"args": {
+"frames": "236-247",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+236,
+247
+],
+"crf": "9"
+},
+{
+"id": "pod_0248_0258",
+"w": 12,
+"script": "render_podium.py",
+"args": {
+"frames": "248-258",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+248,
+258
+],
+"crf": "9"
+},
+{
+"id": "pod_0259_0269",
+"w": 4,
+"script": "render_podium.py",
+"args": {
+"frames": "259-269",
+"w": "1920",
+"h": "1080",
+"spp": "10",
+"fmt": "exr"
+},
+"enc": [
+259,
+269
+],
+"crf": "9"
 }
 ]
 }

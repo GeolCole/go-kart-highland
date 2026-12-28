@@ -173,11 +173,11 @@
 },
 {
 "path": "film/hud.py",
-"sha": "ec942ea642ada12ce037",
-"size": 31724,
+"sha": "b7a04b8119bc0242c0b6",
+"size": 31782,
 "raw": false,
 "parts": [
-"ec942ea642ada12ce037.00"
+"b7a04b8119bc0242c0b6.00"
 ]
 },
 {
@@ -669,11 +669,11 @@
 },
 {
 "path": "scene/assets/podium_people.blend",
-"sha": "1197408c471673e0bbc9",
-"size": 43811285,
+"sha": "74c816bad457a0358be6",
+"size": 43623628,
 "raw": true,
 "parts": [
-"1197408c471673e0bbc9.00"
+"74c816bad457a0358be6.00"
 ]
 },
 {
