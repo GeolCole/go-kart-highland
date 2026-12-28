@@ -38,6 +38,15 @@
 },
 {
 "path": "film/comp.py",
+"sha": "40a98fea406d1c48347d",
+"size": 5932,
+"raw": false,
+"parts": [
+"40a98fea406d1c48347d.00"
+]
+},
+{
+"path": "film/comp_v1.bak.py",
 "sha": "2c47a06dc6868d497ca1",
 "size": 4877,
 "raw": false,
@@ -56,6 +65,15 @@
 },
 {
 "path": "film/eyefilm.npz",
+"sha": "a0450432087cacebf168",
+"size": 598606,
+"raw": false,
+"parts": [
+"a0450432087cacebf168.00"
+]
+},
+{
+"path": "film/eyefilm_v3.bak.npz",
 "sha": "3282fe18f13f5bb471d2",
 "size": 491798,
 "raw": false,
@@ -136,12 +154,21 @@
 ]
 },
 {
-"path": "film/lapfilm.npz",
-"sha": "a465332a739b026f154a",
-"size": 575506,
+"path": "film/jobs_tv.py",
+"sha": "9dd030a5280f44ac2141",
+"size": 1167,
 "raw": false,
 "parts": [
-"a465332a739b026f154a.00"
+"9dd030a5280f44ac2141.00"
+]
+},
+{
+"path": "film/lapfilm.npz",
+"sha": "d07b76c80e233d611e8c",
+"size": 691146,
+"raw": false,
+"parts": [
+"d07b76c80e233d611e8c.00"
 ]
 },
 {
@@ -154,7 +181,25 @@
 ]
 },
 {
+"path": "film/lapfilm_v3.bak.npz",
+"sha": "a465332a739b026f154a",
+"size": 575506,
+"raw": false,
+"parts": [
+"a465332a739b026f154a.00"
+]
+},
+{
 "path": "film/motion.py",
+"sha": "ffc32d20a6ed75a17236",
+"size": 11840,
+"raw": false,
+"parts": [
+"ffc32d20a6ed75a17236.00"
+]
+},
+{
+"path": "film/motion_v3.bak.py",
 "sha": "61cc52f756fdd0b2b21c",
 "size": 8310,
 "raw": false,
@@ -200,6 +245,15 @@
 },
 {
 "path": "film/render_lap.py",
+"sha": "176b071af00d446017f4",
+"size": 6018,
+"raw": false,
+"parts": [
+"176b071af00d446017f4.00"
+]
+},
+{
+"path": "film/render_lap_v3.bak.py",
 "sha": "976f9c656c0f994f731e",
 "size": 5685,
 "raw": false,
@@ -209,11 +263,11 @@
 },
 {
 "path": "film/sheet.py",
-"sha": "ca21d367dda348abae1d",
-"size": 1356,
+"sha": "686ad4ddb3ef2123f163",
+"size": 1394,
 "raw": false,
 "parts": [
-"ca21d367dda348abae1d.00"
+"686ad4ddb3ef2123f163.00"
 ]
 },
 {
@@ -236,110 +290,119 @@
 },
 {
 "path": "film/tv.py",
+"sha": "2f5b7614bfce244b182b",
+"size": 4722,
+"raw": false,
+"parts": [
+"2f5b7614bfce244b182b.00"
+]
+},
+{
+"path": "film/tv/arch.npz",
+"sha": "7a4109db8cad790b7cc4",
+"size": 648286,
+"raw": false,
+"parts": [
+"7a4109db8cad790b7cc4.00"
+]
+},
+{
+"path": "film/tv/finish.npz",
+"sha": "0400d58b0f865c6a8de5",
+"size": 648286,
+"raw": false,
+"parts": [
+"0400d58b0f865c6a8de5.00"
+]
+},
+{
+"path": "film/tv/headon.npz",
+"sha": "843fde8fb246878a9aef",
+"size": 648286,
+"raw": false,
+"parts": [
+"843fde8fb246878a9aef.00"
+]
+},
+{
+"path": "film/tv/heli.npz",
+"sha": "a171c77fbdad0e9a57e5",
+"size": 648286,
+"raw": false,
+"parts": [
+"a171c77fbdad0e9a57e5.00"
+]
+},
+{
+"path": "film/tv/nose.npz",
+"sha": "f57a81ed099dc27648df",
+"size": 648286,
+"raw": false,
+"parts": [
+"f57a81ed099dc27648df.00"
+]
+},
+{
+"path": "film/tv/side1.npz",
+"sha": "31a61bad7391d29eec1f",
+"size": 648286,
+"raw": false,
+"parts": [
+"31a61bad7391d29eec1f.00"
+]
+},
+{
+"path": "film/tv/side2.npz",
+"sha": "0181aba9a1733f0ae4a7",
+"size": 648286,
+"raw": false,
+"parts": [
+"0181aba9a1733f0ae4a7.00"
+]
+},
+{
+"path": "film/tv/t17.npz",
+"sha": "317fcc2c765527ccfcf9",
+"size": 648286,
+"raw": false,
+"parts": [
+"317fcc2c765527ccfcf9.00"
+]
+},
+{
+"path": "film/tv/t6.npz",
+"sha": "e89a478d639345fe8519",
+"size": 648286,
+"raw": false,
+"parts": [
+"e89a478d639345fe8519.00"
+]
+},
+{
+"path": "film/tv/t8.npz",
+"sha": "914885122778e7ee5047",
+"size": 648286,
+"raw": false,
+"parts": [
+"914885122778e7ee5047.00"
+]
+},
+{
+"path": "film/tv/wheel.npz",
+"sha": "8707b64c05c54c170060",
+"size": 648286,
+"raw": false,
+"parts": [
+"8707b64c05c54c170060.00"
+]
+},
+{
+"path": "film/tv_v1.bak.py",
 "sha": "e2209698ce3fa42294ae",
 "size": 4337,
 "raw": false,
 "parts": [
 "e2209698ce3fa42294ae.00"
-]
-},
-{
-"path": "film/tv/arch.npz",
-"sha": "6205ec1bd5e7564cbc99",
-"size": 532646,
-"raw": false,
-"parts": [
-"6205ec1bd5e7564cbc99.00"
-]
-},
-{
-"path": "film/tv/finish.npz",
-"sha": "20a4bd7920f2412ed7fe",
-"size": 532646,
-"raw": false,
-"parts": [
-"20a4bd7920f2412ed7fe.00"
-]
-},
-{
-"path": "film/tv/headon.npz",
-"sha": "e96549f7b0db6e24de58",
-"size": 532646,
-"raw": false,
-"parts": [
-"e96549f7b0db6e24de58.00"
-]
-},
-{
-"path": "film/tv/heli.npz",
-"sha": "a509672901095705df78",
-"size": 532646,
-"raw": false,
-"parts": [
-"a509672901095705df78.00"
-]
-},
-{
-"path": "film/tv/nose.npz",
-"sha": "05a739e9fde93e4a4ea1",
-"size": 532646,
-"raw": false,
-"parts": [
-"05a739e9fde93e4a4ea1.00"
-]
-},
-{
-"path": "film/tv/side1.npz",
-"sha": "fce85fde1ff0bb75938c",
-"size": 532646,
-"raw": false,
-"parts": [
-"fce85fde1ff0bb75938c.00"
-]
-},
-{
-"path": "film/tv/side2.npz",
-"sha": "946c145a621cc2bdfdcc",
-"size": 532646,
-"raw": false,
-"parts": [
-"946c145a621cc2bdfdcc.00"
-]
-},
-{
-"path": "film/tv/t17.npz",
-"sha": "f24d4b0b37fcde438d23",
-"size": 532646,
-"raw": false,
-"parts": [
-"f24d4b0b37fcde438d23.00"
-]
-},
-{
-"path": "film/tv/t6.npz",
-"sha": "27d873544192e6394b18",
-"size": 532646,
-"raw": false,
-"parts": [
-"27d873544192e6394b18.00"
-]
-},
-{
-"path": "film/tv/t8.npz",
-"sha": "78168da49389f85ac478",
-"size": 532646,
-"raw": false,
-"parts": [
-"78168da49389f85ac478.00"
-]
-},
-{
-"path": "film/tv/wheel.npz",
-"sha": "bf07cdb9d5af957e51bd",
-"size": 532646,
-"raw": false,
-"parts": [
-"bf07cdb9d5af957e51bd.00"
 ]
 },
 {
@@ -371,11 +434,11 @@
 },
 {
 "path": "scene/kart/kart_rig.py",
-"sha": "e5115ba995a76ed025ae",
-"size": 9634,
+"sha": "09a6a28dccd50343e1f9",
+"size": 9927,
 "raw": false,
 "parts": [
-"e5115ba995a76ed025ae.00"
+"09a6a28dccd50343e1f9.00"
 ]
 },
 {
@@ -397,12 +460,21 @@
 ]
 },
 {
+"path": "scene/near/edges.py",
+"sha": "7483e2d94a91d54907d4",
+"size": 11050,
+"raw": false,
+"parts": [
+"7483e2d94a91d54907d4.00"
+]
+},
+{
 "path": "scene/near/gheight.npy",
-"sha": "59461490536b11eb30eb",
+"sha": "e20f3af0615060a8c66c",
 "size": 3247372,
 "raw": false,
 "parts": [
-"59461490536b11eb30eb.00"
+"e20f3af0615060a8c66c.00"
 ]
 },
 {
@@ -434,11 +506,11 @@
 },
 {
 "path": "scene/near/lawn.npy",
-"sha": "79182b8f6f0f91623ce8",
-"size": 695104,
+"sha": "94824c2d2d370d7b6261",
+"size": 510592,
 "raw": false,
 "parts": [
-"79182b8f6f0f91623ce8.00"
+"94824c2d2d370d7b6261.00"
 ]
 },
 {
@@ -452,20 +524,20 @@
 },
 {
 "path": "scene/near/near.blend",
-"sha": "8302baff02fa4fd617a2",
-"size": 78189682,
+"sha": "17f245690234f23aee0d",
+"size": 96832942,
 "raw": false,
 "parts": [
-"8302baff02fa4fd617a2.00"
+"17f245690234f23aee0d.00"
 ]
 },
 {
 "path": "scene/near/near_build.py",
-"sha": "3be7d19451376c3ead92",
-"size": 21610,
+"sha": "2ccf167682845cf0faab",
+"size": 24389,
 "raw": false,
 "parts": [
-"3be7d19451376c3ead92.00"
+"2ccf167682845cf0faab.00"
 ]
 },
 {
@@ -478,7 +550,25 @@
 ]
 },
 {
+"path": "scene/near/near_build_v3.bak.py",
+"sha": "3be7d19451376c3ead92",
+"size": 21610,
+"raw": false,
+"parts": [
+"3be7d19451376c3ead92.00"
+]
+},
+{
 "path": "scene/near/near_prep.py",
+"sha": "07c6b1020ea3fdc28ca9",
+"size": 6271,
+"raw": false,
+"parts": [
+"07c6b1020ea3fdc28ca9.00"
+]
+},
+{
+"path": "scene/near/near_prep_v3.bak.py",
 "sha": "07c6b1020ea3fdc28ca9",
 "size": 6271,
 "raw": false,
@@ -502,6 +592,15 @@
 "raw": false,
 "parts": [
 "9f4cfcfb4cc3f951e77a.00"
+]
+},
+{
+"path": "scene/near/pitshape.py",
+"sha": "44dec527e6d4fe3644f3",
+"size": 2818,
+"raw": false,
+"parts": [
+"44dec527e6d4fe3644f3.00"
 ]
 },
 {
@@ -529,6 +628,15 @@
 "raw": false,
 "parts": [
 "4266b0acb272ed8289e2.00"
+]
+},
+{
+"path": "scene/near/plants2_v3.bak.py",
+"sha": "11f114b345b9933d72ec",
+"size": 8724,
+"raw": false,
+"parts": [
+"11f114b345b9933d72ec.00"
 ]
 },
 {
@@ -632,20 +740,20 @@
 },
 {
 "path": "scene/near/tex/gclass.png",
-"sha": "bfd196320fa87d675fb3",
-"size": 1773277,
+"sha": "dc9d5ef698e51b702d68",
+"size": 1700278,
 "raw": false,
 "parts": [
-"bfd196320fa87d675fb3.00"
+"dc9d5ef698e51b702d68.00"
 ]
 },
 {
 "path": "scene/near/tex/ground.png",
-"sha": "90dc49cd7dc7bb3dd246",
-"size": 5625126,
+"sha": "91a43340a258173e0fe5",
+"size": 5673222,
 "raw": false,
 "parts": [
-"90dc49cd7dc7bb3dd246.00"
+"91a43340a258173e0fe5.00"
 ]
 },
 {
