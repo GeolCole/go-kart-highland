@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-ph1-9 224 s 11892064
+exit 0 seconds 224 cores 4
