@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-v6-tight 81 s 9986912
+exit 0 seconds 81 cores 4
