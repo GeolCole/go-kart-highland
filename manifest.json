@@ -28,6 +28,15 @@
 ]
 },
 {
+"path": "film/castrol_fix.py",
+"sha": "75fab3ebaeb8c778ff90",
+"size": 4158,
+"raw": false,
+"parts": [
+"75fab3ebaeb8c778ff90.00"
+]
+},
+{
 "path": "film/codec.py",
 "sha": "4a1968865619b70d5b0f",
 "size": 834,
@@ -137,11 +146,11 @@
 },
 {
 "path": "film/grade.py",
-"sha": "aa6e0b0ff8a04e76bf09",
-"size": 4985,
+"sha": "d64616a894c41bcd7b89",
+"size": 5561,
 "raw": false,
 "parts": [
-"aa6e0b0ff8a04e76bf09.00"
+"d64616a894c41bcd7b89.00"
 ]
 },
 {
@@ -164,11 +173,20 @@
 },
 {
 "path": "film/hud.py",
-"sha": "38a385d829d2c44f748c",
-"size": 31318,
+"sha": "ec942ea642ada12ce037",
+"size": 31724,
 "raw": false,
 "parts": [
-"38a385d829d2c44f748c.00"
+"ec942ea642ada12ce037.00"
+]
+},
+{
+"path": "film/hud/lib/LiberationSans-Bold.ttf",
+"sha": "3973aa5054fb467dd562",
+"size": 414568,
+"raw": false,
+"parts": [
+"3973aa5054fb467dd562.00"
 ]
 },
 {
@@ -344,11 +362,11 @@
 },
 {
 "path": "film/pack.py",
-"sha": "42f4d9ac1c1142c0b1bb",
-"size": 2643,
+"sha": "82bd27c07572390aa661",
+"size": 2681,
 "raw": false,
 "parts": [
-"42f4d9ac1c1142c0b1bb.00"
+"82bd27c07572390aa661.00"
 ]
 },
 {
@@ -376,6 +394,15 @@
 "raw": false,
 "parts": [
 "146a570ff5da277f9281.00"
+]
+},
+{
+"path": "film/render_lap2.py",
+"sha": "2712372c7c415aa22a2d",
+"size": 7930,
+"raw": false,
+"parts": [
+"2712372c7c415aa22a2d.00"
 ]
 },
 {
@@ -421,6 +448,15 @@
 "raw": false,
 "parts": [
 "45539747711964137ffa.00"
+]
+},
+{
+"path": "film/sound_open.py",
+"sha": "a7fc5af7d54f76ab2072",
+"size": 4903,
+"raw": false,
+"parts": [
+"a7fc5af7d54f76ab2072.00"
 ]
 },
 {
@@ -632,6 +668,15 @@
 ]
 },
 {
+"path": "scene/assets/podium_people.blend",
+"sha": "1197408c471673e0bbc9",
+"size": 43811285,
+"raw": true,
+"parts": [
+"1197408c471673e0bbc9.00"
+]
+},
+{
 "path": "scene/assets/podium_place.json",
 "sha": "144f4103650dc63919ec",
 "size": 101914,
@@ -659,12 +704,30 @@
 ]
 },
 {
+"path": "scene/flora/parts/tussock_far.blend",
+"sha": "de3e21a9b43fda348045",
+"size": 7260415,
+"raw": false,
+"parts": [
+"de3e21a9b43fda348045.00"
+]
+},
+{
 "path": "scene/kart/kart_rig.py",
 "sha": "14b47ee3ebb72df0c08a",
 "size": 12554,
 "raw": false,
 "parts": [
 "14b47ee3ebb72df0c08a.00"
+]
+},
+{
+"path": "scene/kart/podium_people.py",
+"sha": "7c021ca031cc74e11ab4",
+"size": 1337,
+"raw": false,
+"parts": [
+"7c021ca031cc74e11ab4.00"
 ]
 },
 {
