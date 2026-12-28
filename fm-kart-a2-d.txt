@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-a2-d 44 s 1871796
-exit 0 seconds 44 cores 4

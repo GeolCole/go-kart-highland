@@ -1,2 +1,0 @@
-frame 0 farm fm-net-m2-two300 208 s 27798
-exit 0 seconds 208 cores 4

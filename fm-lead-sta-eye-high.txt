@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-sta-eye-high 127 s 14010281
-exit 0 seconds 127 cores 4
