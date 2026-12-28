@@ -38,11 +38,11 @@
 },
 {
 "path": "film/comp.py",
-"sha": "f5651cbefa7fee64bdbb",
-"size": 4816,
+"sha": "69d61bc84addd600e843",
+"size": 4861,
 "raw": false,
 "parts": [
-"f5651cbefa7fee64bdbb.00"
+"69d61bc84addd600e843.00"
 ]
 },
 {
@@ -56,11 +56,11 @@
 },
 {
 "path": "film/eyefilm.npz",
-"sha": "dd40ac344b883bb61daf",
-"size": 466934,
+"sha": "3282fe18f13f5bb471d2",
+"size": 491798,
 "raw": false,
 "parts": [
-"dd40ac344b883bb61daf.00"
+"3282fe18f13f5bb471d2.00"
 ]
 },
 {
@@ -70,6 +70,15 @@
 "raw": false,
 "parts": [
 "685278ac23b41b1d269c.00"
+]
+},
+{
+"path": "film/fetchloop.py",
+"sha": "5debaa8eb784a0111b23",
+"size": 1347,
+"raw": false,
+"parts": [
+"5debaa8eb784a0111b23.00"
 ]
 },
 {
@@ -83,11 +92,11 @@
 },
 {
 "path": "film/hud.py",
-"sha": "c35c5abc0a7a57bfe359",
-"size": 25015,
+"sha": "773aa7de180fa0e232e2",
+"size": 25199,
 "raw": false,
 "parts": [
-"c35c5abc0a7a57bfe359.00"
+"773aa7de180fa0e232e2.00"
 ]
 },
 {
@@ -118,7 +127,25 @@
 ]
 },
 {
+"path": "film/jobs_p1.py",
+"sha": "d1dbe34aa324c70f87c8",
+"size": 555,
+"raw": false,
+"parts": [
+"d1dbe34aa324c70f87c8.00"
+]
+},
+{
 "path": "film/lapfilm.npz",
+"sha": "a465332a739b026f154a",
+"size": 575506,
+"raw": false,
+"parts": [
+"a465332a739b026f154a.00"
+]
+},
+{
+"path": "film/lapfilm_p1.npz",
 "sha": "68ef9a386f635fcace6e",
 "size": 575506,
 "raw": false,
@@ -128,11 +155,11 @@
 },
 {
 "path": "film/motion.py",
-"sha": "2d939fe4792f018c0c3e",
-"size": 7755,
+"sha": "61cc52f756fdd0b2b21c",
+"size": 8310,
 "raw": false,
 "parts": [
-"2d939fe4792f018c0c3e.00"
+"61cc52f756fdd0b2b21c.00"
 ]
 },
 {
@@ -151,6 +178,24 @@
 "raw": false,
 "parts": [
 "25a6a7c961511db47a3c.00"
+]
+},
+{
+"path": "film/refcam.npz",
+"sha": "1cf3b3f594e66fda4844",
+"size": 15830,
+"raw": false,
+"parts": [
+"1cf3b3f594e66fda4844.00"
+]
+},
+{
+"path": "film/refcam.py",
+"sha": "6e0667bb927a283549f5",
+"size": 987,
+"raw": false,
+"parts": [
+"6e0667bb927a283549f5.00"
 ]
 },
 {
@@ -173,11 +218,20 @@
 },
 {
 "path": "film/sound.py",
-"sha": "79e52f899ffd9462beda",
-"size": 33091,
+"sha": "a6e3581a4b21f36d2332",
+"size": 33392,
 "raw": false,
 "parts": [
-"79e52f899ffd9462beda.00"
+"a6e3581a4b21f36d2332.00"
+]
+},
+{
+"path": "film/sound_eye.py",
+"sha": "45539747711964137ffa",
+"size": 10772,
+"raw": false,
+"parts": [
+"45539747711964137ffa.00"
 ]
 },
 {
@@ -236,11 +290,11 @@
 },
 {
 "path": "scene/near/gheight.npy",
-"sha": "6710dd2201291db7f574",
+"sha": "59461490536b11eb30eb",
 "size": 3247372,
 "raw": false,
 "parts": [
-"6710dd2201291db7f574.00"
+"59461490536b11eb30eb.00"
 ]
 },
 {
@@ -290,11 +344,11 @@
 },
 {
 "path": "scene/near/near.blend",
-"sha": "4f3cb6a97f6531c8d301",
-"size": 78198097,
+"sha": "8302baff02fa4fd617a2",
+"size": 78189682,
 "raw": false,
 "parts": [
-"4f3cb6a97f6531c8d301.00"
+"8302baff02fa4fd617a2.00"
 ]
 },
 {
@@ -317,11 +371,11 @@
 },
 {
 "path": "scene/near/near_prep.py",
-"sha": "3c095452d15eb8d9c17d",
-"size": 6118,
+"sha": "07c6b1020ea3fdc28ca9",
+"size": 6271,
 "raw": false,
 "parts": [
-"3c095452d15eb8d9c17d.00"
+"07c6b1020ea3fdc28ca9.00"
 ]
 },
 {
@@ -569,11 +623,11 @@
 },
 {
 "path": "scene/assets/kart.blend",
-"sha": "162c8fb1f7831e373ceb",
-"size": 21675186,
+"sha": "129c06bdc6fca695fdd9",
+"size": 31569290,
 "raw": true,
 "parts": [
-"162c8fb1f7831e373ceb.00"
+"129c06bdc6fca695fdd9.00"
 ]
 },
 {
