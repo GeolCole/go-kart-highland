@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-h2-on-g6.g12.g6s.e6.e12.e6s-high 328 s 3636877
+exit 0 seconds 328 cores 4
