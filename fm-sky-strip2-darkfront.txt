@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip2-darkfront 114 s 420701
+exit 0 seconds 114 cores 4
