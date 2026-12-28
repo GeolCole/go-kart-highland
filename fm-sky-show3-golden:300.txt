@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-show3-golden:300 107 s 585055
+exit 0 seconds 107 cores 4
