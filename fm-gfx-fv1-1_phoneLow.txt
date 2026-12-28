@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-fv1-1_phoneLow 98 s 6175255
+exit 0 seconds 98 cores 4
