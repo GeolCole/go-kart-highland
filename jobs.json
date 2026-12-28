@@ -2599,7 +2599,7 @@
 1501
 ],
 "crf": "9",
-"w": 9
+"w": 11
 },
 {
 "id": "ef_1590_1605",
@@ -2665,7 +2665,7 @@
 1589
 ],
 "crf": "9",
-"w": 12
+"w": 2
 },
 {
 "id": "meg_1421_1436",
@@ -2777,11 +2777,11 @@
 },
 {
 "id": "meg_1486_1501",
-"w": 9,
+"w": 11,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1486_1501",
-"srcw": "9",
+"srcw": "11",
 "film": "eye",
 "shift": "0",
 "first": "1486",
@@ -2831,11 +2831,11 @@
 },
 {
 "id": "meg_1574_1589",
-"w": 12,
+"w": 2,
 "script": "comp_chunk.py",
 "args": {
 "src": "ef_1574_1589",
-"srcw": "12",
+"srcw": "2",
 "film": "eye",
 "shift": "0",
 "first": "1574",
@@ -2957,14 +2957,15 @@
 "view": "eye",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
 "rig": "kart_rig_final",
-"fix": "1"
+"fix": "1",
+"srcw": "10"
 },
 "enc": [
 297,
 312
 ],
 "crf": "9",
-"w": 8,
+"w": 10,
 "script": "render_lap2.py"
 },
 {
