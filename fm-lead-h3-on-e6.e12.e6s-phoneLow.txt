@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h3-on-e6.e12.e6s-phoneLow 51 s 2346308
-exit 0 seconds 51 cores 4

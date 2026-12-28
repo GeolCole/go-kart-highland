@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g3-phone_c200 92 s 21204511
-exit 0 seconds 92 cores 4
