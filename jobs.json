@@ -5616,7 +5616,7 @@
 "id": "tf_t6_0674_0712",
 "args": {
 "frames": "674-712",
-"spp": "10",
+"spp": "14",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -5624,7 +5624,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/t6.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 674,
@@ -5655,7 +5657,7 @@
 "id": "tf_t6_0713_0751",
 "args": {
 "frames": "713-751",
-"spp": "10",
+"spp": "14",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -5663,7 +5665,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/t6.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 713,
@@ -5928,7 +5932,7 @@
 "id": "tf_finish_1633_1668",
 "args": {
 "frames": "1633-1668",
-"spp": "10",
+"spp": "12",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -5936,7 +5940,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/finish.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 1633,
@@ -5967,7 +5973,7 @@
 "id": "tf_finish_1704_1739",
 "args": {
 "frames": "1704-1739",
-"spp": "10",
+"spp": "12",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -5975,7 +5981,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/finish.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 1704,
@@ -6006,7 +6014,7 @@
 "id": "tf_finish_1740_1775",
 "args": {
 "frames": "1740-1775",
-"spp": "10",
+"spp": "12",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -6014,7 +6022,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/finish.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 1740,
@@ -6045,7 +6055,7 @@
 "id": "tf_headon_0214_0248",
 "args": {
 "frames": "214-248",
-"spp": "10",
+"spp": "14",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -6053,7 +6063,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/headon.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 214,
@@ -6084,7 +6096,7 @@
 "id": "tf_headon_0249_0283",
 "args": {
 "frames": "249-283",
-"spp": "10",
+"spp": "14",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -6092,7 +6104,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/headon.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 249,
@@ -6162,7 +6176,7 @@
 "id": "tf_finish_1598_1632",
 "args": {
 "frames": "1598-1632",
-"spp": "10",
+"spp": "12",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -6170,7 +6184,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/finish.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 1598,
@@ -6201,7 +6217,7 @@
 "id": "tf_finish_1669_1703",
 "args": {
 "frames": "1669-1703",
-"spp": "10",
+"spp": "12",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -6209,7 +6225,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/finish.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 1669,
@@ -6240,7 +6258,7 @@
 "id": "tf_headon_0180_0213",
 "args": {
 "frames": "180-213",
-"spp": "10",
+"spp": "14",
 "w": "1920",
 "h": "1080",
 "fmt": "exr",
@@ -6248,7 +6266,9 @@
 "blur": ".3",
 "motion": "/tmp/claude-0/s/193920598711/scratchpad/film/tv/headon.npz",
 "kart": "/tmp/claude-0/s/193920598711/scratchpad/scene/assets/kart_final.blend",
-"rig": "kart_rig_final"
+"rig": "kart_rig_final",
+"dof": "1",
+"fstop": "2.8"
 },
 "enc": [
 180,
