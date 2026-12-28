@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-hi1-dawn 11 s 816392
+exit 0 seconds 11 cores 4
