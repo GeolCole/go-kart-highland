@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show1-heaps:100:chase 91 s 645269
-exit 0 seconds 91 cores 4
