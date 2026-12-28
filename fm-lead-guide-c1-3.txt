@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-c1-3 66 s 15592315
+exit 0 seconds 66 cores 4
