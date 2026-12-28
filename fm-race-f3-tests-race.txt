@@ -1,0 +1,2 @@
+frame 0 farm fm-race-f3-tests-race 88 s 9756
+exit 0 seconds 88 cores 4
