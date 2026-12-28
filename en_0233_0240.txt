@@ -1,0 +1,12 @@
+stage built in 4.2 s
+00:04.637  cycles           | WARNING CUEW initialization failed: Error opening the library
+posed 10 frames in 0.0 s
+frame 233 t 6.17 43.5 s
+frame 234 t 6.20 39.0 s
+frame 235 t 6.23 41.3 s
+frame 236 t 6.27 40.3 s
+frame 237 t 6.30 40.9 s
+frame 238 t 6.33 39.8 s
+frame 239 t 6.37 40.8 s
+frame 240 t 6.40 37.3 s
+exit 0 seconds 329 cores 4
