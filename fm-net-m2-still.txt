@@ -1,0 +1,2 @@
+frame 0 farm fm-net-m2-still 210 s 27286
+exit 0 seconds 210 cores 4
