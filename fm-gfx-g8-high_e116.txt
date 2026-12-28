@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g8-high_e116 204 s 27293800
+exit 0 seconds 204 cores 4
