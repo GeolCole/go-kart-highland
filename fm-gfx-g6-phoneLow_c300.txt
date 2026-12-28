@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g6-phoneLow_c300 42 s 19503280
+exit 0 seconds 42 cores 4
