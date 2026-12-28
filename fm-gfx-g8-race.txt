@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g8-race 103 s 57871785
+exit 0 seconds 103 cores 4
