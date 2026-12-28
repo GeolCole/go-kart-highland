@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-show2-mack:576 109 s 489578
+exit 0 seconds 109 cores 4
