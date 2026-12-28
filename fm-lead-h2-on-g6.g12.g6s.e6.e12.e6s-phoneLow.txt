@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-h2-on-g6.g12.g6s.e6.e12.e6s-phoneLow 89 s 5133419
+exit 0 seconds 89 cores 4
