@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g2p-on-cut.race-phone 87 s 4005735
+exit 0 seconds 87 cores 4
