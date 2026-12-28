@@ -1,0 +1,2 @@
+frame 0 farm fm-net-aid2-0 176 s 1054
+exit 0 seconds 176 cores 4
