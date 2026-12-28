@@ -1,0 +1,18 @@
+stage built in 4.1 s
+00:04.449  cycles           | WARNING CUEW initialization failed: Error opening the library
+posed 3 frames in 0.0 s
+frame 475 t 9.83 8.7 s
+BENCH base           22.0 s
+BENCH base2          21.7 s
+BENCH spp1           5.9 s
+BENCH diff1          27.3 s
+BENCH fastgi1        24.4 s
+BENCH noblur         20.2 s
+BENCH flatconc       21.8 s
+BENCH flatnear       17.9 s
+BENCH names ['ASPHALT', 'BELTS', 'BG', 'BOLT', 'BOLTS', 'BOULDER', 'BROADLEAF', 'CABBAGE', 'CONCRETE', 'CONIFER', 'FLAX', 'GROUND', 'GUM', 'JUNIPER', 'LAWN', 'LIT', 'LITTER', 'P', 'PAD', 'PINE', 'POSTS', 'SHRUB', 'STACK', 'STONE', 'TUSSOCK', 'TYRES', 'WEED', 'arch', 'awning', 'barrier', 'blue', 'board', 'boat', 'buggy', 'canopy', 'car', 'castrol', 'chevron', 'circuit', 'cloth', 'container', 'cow', 'display', 'drv', 'exit', 'fence', 'flag', 'flat', 'front', 'fuel', 'gantry', 'garden', 'gas', 'glazing', 'golf', 'green', 'interior', 'joinery', 'kart', 'lawn']
+BENCH nolawn         23.0 s
+BENCH scatters ['P_BOULDER', 'P_BROADLEAF_SMALL', 'P_CABBAGE', 'P_CONIFER_SMALL', 'P_FLAX', 'P_GUM', 'P_JUNIPER_LOW', 'P_LAWN', 'P_PINE', 'P_SHRUB_DARK', 'P_SHRUB_LOW', 'P_SHRUB_YELLOW', 'P_STONE', 'P_TUSSOCK', 'P_WEED']
+BENCH noplants       22.3 s
+BENCH noback         24.7 s
+exit 0 seconds 246 cores 4
