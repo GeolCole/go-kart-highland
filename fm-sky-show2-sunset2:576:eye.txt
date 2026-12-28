@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-show2-sunset2:576:eye 94 s 456890
+exit 0 seconds 94 cores 4
