@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-rd6-odd-halt8 62 s 3160
+exit 0 seconds 62 cores 4
