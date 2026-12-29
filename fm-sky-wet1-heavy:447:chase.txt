@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-wet1-heavy:447:chase 139 s 481800
+exit 0 seconds 139 cores 4
