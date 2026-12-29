@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p4-bad 408 s 1837
+exit 0 seconds 408 cores 4
