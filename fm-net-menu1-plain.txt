@@ -1,2 +1,0 @@
-frame 0 farm fm-net-menu1-plain 800 s 2047
-exit 0 seconds 800 cores 4
