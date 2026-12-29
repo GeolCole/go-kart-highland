@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-mv1b-p06_eye+dynamic.dynamic.62.11.1000+200 276 s 4628479
+exit 0 seconds 276 cores 4
