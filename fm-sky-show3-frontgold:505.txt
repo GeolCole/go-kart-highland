@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show3-frontgold:505 121 s 655566
-exit 0 seconds 121 cores 4

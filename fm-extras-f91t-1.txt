@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-f91t-1 21 s 3096
-exit 0 seconds 22 cores 4

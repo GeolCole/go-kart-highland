@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hd0-go 34 s 1037419
-exit 0 seconds 34 cores 4

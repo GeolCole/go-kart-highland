@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-h0-high_e430 192 s 28266648
-exit 0 seconds 192 cores 4

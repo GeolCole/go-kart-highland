@@ -1,2 +1,0 @@
-frame 0 farm fm-net-B1-C:family 1002 s 2129
-exit 0 seconds 1002 cores 4
