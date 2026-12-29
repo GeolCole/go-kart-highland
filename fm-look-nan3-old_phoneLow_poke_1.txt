@@ -1,0 +1,2 @@
+frame 0 farm fm-look-nan3-old_phoneLow_poke_1 54 s 1050600
+exit 0 seconds 55 cores 4
