@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-11cp-phoneLow 45 s 593
+exit 0 seconds 46 cores 4
