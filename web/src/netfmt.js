@@ -27,7 +27,8 @@ export const newCode = (rnd = Math.random) => { let s = ''; for (let i = 0; i < 
 // hit     [3][from][to][closing speed .1 m/s][race u16][step u32][length u16][push on `to`: dvx dvy mm/s, turn mrad/s, i16 each][place on `to` and on `from`, cm, 4 x i8]
 export const T_STATE = 1, T_TIME = 2, T_HIT = 3, HEAD = 8, REC = 23, HIT = 22;
 const TURN = 65536 / (2 * Math.PI), i16 = (x) => { x = Math.round(x); return x > 32767 ? 32767 : x < -32768 ? -32768 : x === x ? x : 0; }, u8 = (x) => { x = Math.round(x); return x > 255 ? 255 : x > 0 ? x : 0; };
-export const F = { done: 1, rev: 2, marshal: 4, absent: 8, cheer: 16, help: 5, walls: 7 };         // help, walls = the places of two bits each: driving help (0 to 3) and softer tyre walls (0 to 2) in use
+// ghost = my own kart cannot be touched yet (back again, but another one stands in the same place)
+export const F = { done: 1, rev: 2, marshal: 4, absent: 8, cheer: 16, help: 5, walls: 7, ghost: 1024, menu: 512 };         // help, walls = the places of two bits each: driving help (0 to 3) and softer tyre walls (0 to 2) in use; menu = his menu is open
 export function head(v, count, race, step) { v.setUint8(0, T_STATE); v.setUint8(1, count); v.setUint16(2, race, true); v.setUint32(4, step, true); }
 // z = x y heading u v yaw-rate wheel throttle brake (as in the physics), S = distance since the start line, c = what hands and feet want
 export function put(v, o, i, z, S, c, lock, f) {
