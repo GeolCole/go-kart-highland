@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip3-mack 89 s 682797
+exit 0 seconds 89 cores 4
