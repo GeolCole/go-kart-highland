@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sm1-ultra 255 s 1540477
+exit 0 seconds 255 cores 4
