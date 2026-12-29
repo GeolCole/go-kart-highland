@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-i1-ie 58 s 3004014
+exit 0 seconds 58 cores 4
