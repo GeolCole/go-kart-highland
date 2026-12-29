@@ -1,0 +1,2 @@
+frame 0 farm fm-race-t-t6-z3i-5 41 s 9088
+exit 0 seconds 41 cores 4
