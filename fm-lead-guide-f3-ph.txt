@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f3-ph 23 s 663
+exit 0 seconds 23 cores 4
