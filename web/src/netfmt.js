@@ -16,7 +16,7 @@ const clamp = (x, a, b) => x < a ? a : x > b ? b : x, whole = (x, a, b, d) => { 
 export const cleanName = (s) => String(s ?? '').normalize('NFKC').replace(/[^\p{L}\p{N} '\-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();     // the leaderboard's filter
 export const cleanLook = (s) => typeof s === 'string' && /^1[0-9a-z]{15,23}$/.test(s) ? s : '';                    // avatar.js encode()
 // The kart everybody has who has not chosen one: orange, number 48. In a room only one can look like that, the others get a colour and a number of their own (avatar.js: number, colour, second colour). STOCK = the end of encode(DEFAULT)
-export const LOOK0 = '105113c0140001480001', STOCK = LOOK0.slice(14), KARTS = [STOCK, ...['070901', '230401', '110601', '051101', '270201', '311001', '640801', '160501', '030104', '920701', '880301'].map(t => t.slice(0, 2) + (+t.slice(2, 4)).toString(36).padStart(2, '0') + t.slice(4))];
+export const LOOK0 = '105113c0110021480001', STOCK = LOOK0.slice(14), KARTS = [STOCK, ...['070901', '230401', '110601', '051101', '270201', '311001', '640801', '160501', '030104', '920701', '880301'].map(t => t.slice(0, 2) + (+t.slice(2, 4)).toString(36).padStart(2, '0') + t.slice(4))];
 export const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ';                      // no I, no O
 export const cleanCode = (s) => { const t = String(s ?? '').trim().toUpperCase(); return t.length === 4 && [...t].every(c => ABC.includes(c)) ? t : ''; };
 export const newCode = (rnd = Math.random) => { let s = ''; for (let i = 0; i < 4; i++) s += ABC[Math.floor(rnd() * 24) % 24]; return s; };
