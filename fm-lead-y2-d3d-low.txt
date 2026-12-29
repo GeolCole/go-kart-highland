@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-y2-d3d-low 58 s 774
+exit 0 seconds 58 cores 4
