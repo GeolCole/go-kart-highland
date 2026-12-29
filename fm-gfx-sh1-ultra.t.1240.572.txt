@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sh1-ultra.t.1240.572 147 s 1359391
+exit 0 seconds 147 cores 4
