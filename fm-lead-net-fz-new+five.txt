@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fz-new+five 250 s 296696
-exit 0 seconds 250 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-w4-node2 44 s 9083
-exit 0 seconds 45 cores 4

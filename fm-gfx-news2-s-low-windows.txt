@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-news2-s-low-windows 5 s 855
-exit 0 seconds 5 cores 4

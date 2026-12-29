@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-pf1-film 193 s 1517425
-exit 0 seconds 193 cores 4

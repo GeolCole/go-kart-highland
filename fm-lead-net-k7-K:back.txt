@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-k7-K:back 1312 s 10601
-exit 0 seconds 1312 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-y2-phone 102 s 2562686
-exit 0 seconds 103 cores 4

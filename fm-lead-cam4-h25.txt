@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam4-h25 253 s 15434304
-exit 0 seconds 253 cores 4

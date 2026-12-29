@@ -1,2 +1,0 @@
-frame 0 farm fm-net-g1-each-bye:2007:1 224 s 1953
-exit 0 seconds 224 cores 4

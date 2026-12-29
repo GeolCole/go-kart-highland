@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K8-K:lapped 881 s 1824
-exit 0 seconds 881 cores 4

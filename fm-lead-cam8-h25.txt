@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam8-h25 218 s 12446478
-exit 0 seconds 218 cores 4

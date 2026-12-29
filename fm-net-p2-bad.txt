@@ -1,2 +1,0 @@
-frame 0 farm fm-net-p2-bad 397 s 1240
-exit 0 seconds 397 cores 4
