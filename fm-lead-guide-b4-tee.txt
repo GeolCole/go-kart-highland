@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-b4-tee 84 s 12923656
+exit 0 seconds 84 cores 4
