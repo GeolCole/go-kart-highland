@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-g1-T300ps4 37 s 20256969
-exit 0 seconds 37 cores 4

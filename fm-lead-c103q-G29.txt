@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c103q-G29 39 s 21645127
-exit 0 seconds 39 cores 4

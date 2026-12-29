@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-veg-swp-phoneLow_sw 65 s 4362053
-exit 0 seconds 65 cores 4

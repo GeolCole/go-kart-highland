@@ -1,2 +1,0 @@
-frame 0 farm fm-net-M2-K:back 990 s 10099
-exit 0 seconds 990 cores 4

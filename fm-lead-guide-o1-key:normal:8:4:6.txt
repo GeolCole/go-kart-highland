@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-o1-key:normal:8:4:6 31 s 300
-exit 0 seconds 31 cores 4

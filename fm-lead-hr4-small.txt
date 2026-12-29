@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hr4-small 59 s 791004
-exit 0 seconds 59 cores 4

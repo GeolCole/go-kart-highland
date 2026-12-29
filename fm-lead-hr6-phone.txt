@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hr6-phone 74 s 2350199
-exit 0 seconds 74 cores 4

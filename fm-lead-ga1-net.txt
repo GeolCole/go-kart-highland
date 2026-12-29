@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-ga1-net 205 s 1742
-exit 0 seconds 205 cores 4

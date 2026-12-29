@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K6-K:linestuck 379 s 3092
-exit 0 seconds 379 cores 4

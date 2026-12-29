@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-a103q-TX 38 s 21644236
-exit 0 seconds 39 cores 4

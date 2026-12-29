@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz1-net 199 s 1715
-exit 0 seconds 199 cores 4

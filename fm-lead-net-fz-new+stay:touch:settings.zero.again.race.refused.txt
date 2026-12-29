@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fz-new+stay:touch:settings.zero.again.race.refused 492 s 5318250
-exit 0 seconds 492 cores 4

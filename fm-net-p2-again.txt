@@ -1,2 +1,0 @@
-frame 0 farm fm-net-p2-again 1034 s 1825
-exit 0 seconds 1034 cores 4
