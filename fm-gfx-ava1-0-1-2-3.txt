@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-ava1-0-1-2-3 293 s 20166174
+exit 0 seconds 293 cores 4
