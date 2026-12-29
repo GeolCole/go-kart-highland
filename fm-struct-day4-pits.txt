@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-day4-pits 196 s 6253133
+exit 0 seconds 196 cores 4
