@@ -1,0 +1,2 @@
+frame 0 farm fm-sound-ser1-d_rainout+d_snow+d_snowout+d_melt+d_night 71 s 7416141
+exit 0 seconds 71 cores 4
