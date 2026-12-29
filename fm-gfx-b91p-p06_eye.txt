@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-b91p-p06_eye 48 s 8037509
+exit 0 seconds 48 cores 4
