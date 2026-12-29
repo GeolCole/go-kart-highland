@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-y1-walls 71 s 1040
+exit 0 seconds 71 cores 4
