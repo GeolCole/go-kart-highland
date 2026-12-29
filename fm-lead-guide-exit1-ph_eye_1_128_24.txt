@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-exit1-ph_eye_1_128_24 52 s 4420920
+exit 0 seconds 52 cores 4
