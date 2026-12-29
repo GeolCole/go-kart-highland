@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-cast-phoneLow 19 s 618
+exit 0 seconds 19 cores 4
