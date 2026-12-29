@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-fin6-dusk2:576 95 s 474303
+exit 0 seconds 95 cores 4
