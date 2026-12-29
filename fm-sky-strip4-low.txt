@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip4-low 29 s 312897
+exit 0 seconds 29 cores 4
