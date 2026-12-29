@@ -1,0 +1,2 @@
+frame 0 farm fm-net-g2-wild6:3181:1::E 173 s 1494
+exit 0 seconds 173 cores 4
