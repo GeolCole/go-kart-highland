@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-s3-exitph 128 s 3310980
+exit 0 seconds 128 cores 4
