@@ -1,7 +1,7 @@
 // Automatic picture quality. Twice a second it gets the number of pictures per second and where the driver is, and decides about the level and the size of the picture. Only the decisions, runs in node for the tests (test/tune.test.mjs).
 // Everywhere: when the pictures come slowly, a much smaller picture for two seconds shows whether the graphics card is the reason. A television with 50 pictures a second, a laptop that saves its battery or a phone in low power mode gains nothing from a worse picture: then everything stays as it is.
 // Phones have levels of their own. The level changes only in the pits, on the way only the size of the picture. A quarter of the time stays free, because phones get slower when they are warm: a larger picture for two seconds, in the pits and while the game drives the kart out, shows whether there is room. The result is kept on the device. One step up per start, in the pits.
-export const PHONE_LEVELS = ['phoneLow', 'phoneMed', 'phone'], SIZES = [1, .87, .76, .66], RULES = 1;
+export const PHONE_LEVELS = ['phoneLow', 'phoneMed', 'phone'], SIZES = [1, .87, .76, .66], RULES = 2;
 const NAMES = { phoneLow: 'Low', phoneMed: 'Medium', phone: 'High', low: 'Low', medium: 'Medium', high: 'High', ultra: 'Ultra' }, LAST = SIZES.length - 1, MORE = 1.15, MUCH = 1.34, FULL = .955;
 export const levelName = (n) => NAMES[n] || n;
 // what a person can choose -> level of the graphics. A phone never gets a level of the computers, also not from an old setting
