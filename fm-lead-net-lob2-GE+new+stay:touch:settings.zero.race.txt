@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-lob2-GE+new+stay:touch:settings.zero.race 454 s 4943937
+exit 0 seconds 454 cores 4
