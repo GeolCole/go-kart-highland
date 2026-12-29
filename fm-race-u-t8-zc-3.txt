@@ -1,0 +1,2 @@
+frame 0 farm fm-race-u-t8-zc-3 63 s 9655
+exit 0 seconds 63 cores 4
