@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-k7-K:pocket 388 s 2260
+exit 0 seconds 388 cores 4
