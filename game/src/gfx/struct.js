@@ -10,8 +10,10 @@ export function makeStruct(W){
   const FS=(see)=>HEAD+LIGHT+W.near.BUMP+`uniform sampler2D tC1,tC2; in vec3 vP,vN; in vec4 vC; in vec3 vR; flat in int vK;
 void main(){ vec3 Ng=normalize(vN); vec3 Vd=cameraPosition-vP; if(dot(Ng,Vd)<0.) Ng=-Ng; vec3 c=vC.rgb,N=Ng; float ao=vK==8?max(vC.a,.72):max(vC.a,.14),fw=length(fwidth(vP)),nr=1.-smoothstep(.004,.03,fw); Surf s=surf0(vP,N); s.rough=clamp(vR.r,.05,1.); s.metal=vR.g; float em=vR.b*2.; float n=n3o(vP,5.),n2=n3o(vP,24.);
 #ifdef SEE
-  { // woven wire: near as a diamond pattern, far as a veil
-    vec3 t=normalize(cross(Ng,vec3(0.,1.,0.)+Ng*.01)); vec2 u=vec2(dot(vP,t),vP.y)/.058; vec2 q=abs(fract(vec2(u.x+u.y,u.x-u.y)*.5)-.5); float w=max(length(fwidth(u))*.5,.001),d=.5-max(q.x,q.y); float a=(1.-smoothstep(.022,.022+w,d))*min(1.,.05/(.022+w*.5))+.02; a=mix(a,.16,smoothstep(.22,.75,w)); s.alb=c; s.metal=.6; s.rough=.5; s.vis=sunStill(vP,Ng,.02,ign(gl_FragCoord.xy)*6.283); vec3 o=shade(s,ambient(vP,N,.9)); vec4 z=outc(o,1.); oC=vec4(z.rgb,saturate(a)); 
+  { // chain link: dull galvanised wire of 2.6 mm, meshes of 50 mm. Near a pattern of diamonds, far a veil that covers exactly as much as the wire does (a tenth), lit as round wire and not as a wall that faces the sun
+    vec3 t=normalize(cross(Ng,vec3(0.,1.,0.)+Ng*.01)); vec2 u=vec2(dot(vP,t),vP.y)/.0354; vec2 q=abs(fract(vec2(u.x+u.y,u.x-u.y)*.5)-.5); float w=max(length(fwidth(u))*.5,.001),d=.5-max(q.x,q.y); float a=(1.-smoothstep(.026,.026+w,d))*.026/(.026+w*.5); a=mix(a,.10,smoothstep(.20,.55,w));
+    vec3 up=vec3(0.,1.,0.),F=vec3(0.); for(int i=0;i<2;i++){ vec3 x=normalize(i==0?up-t:up+t),l=uSunDir-x*dot(uSunDir,x),v=s.V-x*dot(s.V,x); float e=length(l),c=clamp(dot(l,v)/max(e*length(v),1e-4),-1.,1.),f=acos(c); F[i]=e*.25*(sin(f)+(PI-f)*c); }      // mean light on the part of a round wire that one sees
+    float f=mix(q.x>q.y?F.x:F.y,.5*(F.x+F.y),smoothstep(.05,.2,w)); vec3 o=c*mix(.46,.22,smoothstep(.03,.22,w))*(uSunE*f*sunStill(vP,Ng,.02,ign(gl_FragCoord.xy)*6.283)+ambient(vP,normalize(s.V*vec3(1.,.2,1.)),.9)); vec4 z=outc(o,1.); oC=vec4(z.rgb,saturate(a)); 
 #ifdef SEEZ
     if(w>.45||a<.30) discard;
 #endif

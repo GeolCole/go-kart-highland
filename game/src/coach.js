@@ -41,7 +41,7 @@ function analyse(R, S, q, a, b, thr) {
   if (ref) {
     const half = ref.kind === 'half', lim = half ? .8 : .55, p = (s) => planAt(plan.thr, s), pl = cross(p, ref.lift - 6, ref.full, lim, -1), po = cross(p, ref.lift + 4, ref.full + 4, lim, 1); let l = null, from = ref.lift - 26; l = cross(thr, Math.max(a, from), ref.full + 6, lim, -1); let on = l === null ? null : cross(thr, l + .5, Math.min(b - 1, ref.full + 24), lim, 1);
     q.lift = l; q.on = on; const extra = miss - ref.miss;
-    if (half) { if (extra > .22) add(.05 + .16 * extra, l !== null && pl - l > 5 ? `lifted ${m1(pl - l)} m early and too long` : `lifted for too long: half throttle for two thirds of a second is enough`); else if (l === null || miss < .1) { if (Math.abs(wide) > .8) add(.12, `stayed flat and ran ${Math.abs(wide).toFixed(1)} m wide`); } else if (l - pl > 3) add(.02 + .01 * (l - pl), `lifted ${m1(l - pl)} m late`); }
+    if (half) { if (extra > .22) add(.05 + .16 * extra, l !== null && pl - l > 5 ? `lifted ${m1(pl - l)} m early and too long` : 'lifted for too long: a third of a second off the throttle is enough'); else if (l === null || miss < .1) { if (Math.abs(wide) > .8) add(.12, `stayed flat and ran ${Math.abs(wide).toFixed(1)} m wide`); } else if (l - pl > 3) add(.02 + .01 * (l - pl), `lifted ${m1(l - pl)} m late`); }
     else if (l === null) add(.3, `did not lift${Math.abs(wide) > .8 ? `, ran ${Math.abs(wide).toFixed(1)} m wide` : ''}`);
     else {
       const d = l - pl; if (d < -2) add(.006 * -d + .0011 * d * d, `lifted ${m1(d)} m early`); if (d > 1.5) add(.02 + .013 * d * d, `lifted ${m1(d)} m late${Math.abs(wide) > .8 ? ` and ran ${Math.abs(wide).toFixed(1)} m wide` : ''}`);
@@ -59,7 +59,7 @@ export function section(R, i, s0 = 0, end = 1e9) {
   const q = { id: S.id, name: S.name, loss: raw + carry, raw, t: R.timeAt(b), dv: dv * 3.6, why: '', causes: [] }; analyse(R, S, q, a, b, (s) => R.at(F.thr, s)); return q;
 }
 // one thing to know, for the loading page and the pits; the numbers come from the plan and from the physics (work/phys4)
-export const TIPS = ['Press the throttle at the apex, the innermost point of the bend. Waiting costs 0.7 to 0.8 s a lap.', 'Turn 1 needs only half a lift: half throttle for two thirds of a second.', 'Two brake taps in the whole lap, before turn 6 and before turn 8. 20% is enough.', 'Turns 3, 4 and 9 to 15: full throttle all the way.', 'A sliding kart is slow. Turn the wheel less and wait.'];
+export const TIPS = ['Press the throttle at the apex, the innermost point of the bend. Waiting costs 0.7 to 0.8 s a lap.', 'Turn 1 needs only a short lift: a third of a second, or two thirds at half throttle.', 'Two brake taps in the whole lap, before turn 6 and before turn 8. 20% is enough.', 'Turns 3, 4 and 9 to 15: full throttle all the way.', 'A sliding kart is slow. Turn the wheel less and wait.'];
 export const line = (q) => `${q.name}: ${q.why}, ${q.loss.toFixed(2)} s`;
 export function verdict(T, best, plan0 = LAP) { return T <= plan0 + .15 ? 'As good as the perfect lap.' : T <= 49.65 ? 'Faster than an experienced driver’s best.' : T <= 50.5 ? 'A good lap.' : T <= 52 ? 'A decent lap.' : T < 60 ? 'Keep going, it gets faster.' : 'Every lap helps.'; }
 export { centre, N };

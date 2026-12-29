@@ -1,18 +1,14 @@
-// The real weather of Cromwell at this minute, for the choice "Live, as at the track now" (WEATHER.md, section 12). Pure JS, no DOM, no network in here: the server asks (LIVE.url, at most every ten minutes) and hands the answer on.
+// For the choice "Live": where the sun really stands over Cromwell at this moment (sunOf), and the reader for the numbers of season.js. The weather itself is invented (season.js). Pure JS, no DOM, no network: nobody is ever asked.
 //
-//   const w = new Weather({ weather: 'live', start })        start = seconds since 1970 at t = 0 (in a room: the same for everybody)
-//   w.put(answer)                                            answer = what the service said, or { at, data } with at = seconds since 1970 when it was asked. Later answers glide in within 90 s. Returns false if it cannot be read: then play Changing
-//   w.at(t)                                                  the same fields as always; the sun stands where it really stands
-//
-// For the server: ask at most once in every ten minutes and let these begin at full tens (at = 600 * Math.floor(now / 600)), so that everybody gets the same answer with the same `at`. The players ask 5 to 25 s after a full ten; the change begins 30 s after it on every screen (LIVE.lag).
+//   const w = new Weather({ weather: 'live', seed, start })        start = seconds since 1970 at t = 0; in a room seed and start are the same for everybody (net.sky)
+//   w.at(t)                                                         the same fields as always
 //
 const RAD = Math.PI / 180;
-// Weather data by Open-Meteo.com (CC BY 4.0, free for private use): name them in About. Nothing about the player is sent, only the place of the track.
 // sine and arc sine in degrees, for weather.js too (Math.sin differs between browsers in the last digit, these do not)
 export const sn = (d) => { d -= 360 * Math.floor(d / 360 + .5); if (d > 90) d = 180 - d; else if (d < -90) d = -180 - d; const x = d * RAD, q = x * x; return x * (1 - q / 6 * (1 - q / 20 * (1 - q / 42 * (1 - q / 72 * (1 - q / 110 * (1 - q / 156 * (1 - q / 210))))))); }, cs = (d) => sn(90 - d);
 export const asn = (x) => { let y = x * (1 + x * x / 6) / RAD; for (let i = 0; i < 6; i++) { const c = cs(y); y -= (sn(y) - x) / ((c > .02 ? c : .02) * RAD); } return y; };
-const PLACE = { lat: -45.04, lon: 169.2 }, FIELDS = ['temperature_2m', 'is_day', 'precipitation', 'rain', 'snowfall', 'weather_code', 'cloud_cover', 'cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m', 'visibility', 'snow_depth'];
-export const LIVE = { every: 600, lag: 30, url: `https://api.open-meteo.com/v1/forecast?latitude=${PLACE.lat}&longitude=${PLACE.lon}&current=${FIELDS.join(',')}&wind_speed_unit=ms&timeformat=unixtime&timezone=GMT`, credit: 'Weather data by Open-Meteo.com' };
+const PLACE = { lat: -45.04, lon: 169.2 };
+export const LIVE = { lag: 30 };                                    // s: the change to the next ten minutes begins so much later
 
 // ================================================================ reader. Forgiving: missing numbers are guessed from the others, other units are understood, nonsense is refused (null)
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u, sst = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);

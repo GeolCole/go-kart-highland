@@ -3,12 +3,13 @@ export const NAMES = {
   xbox: { A: 'A', B: 'B', X: 'X', Y: 'Y', LB: 'LB', RB: 'RB', LT: 'LT', RT: 'RT', VIEW: 'View', MENU: 'Menu', LS: 'Left stick', RS: 'Right stick', DP: 'D-pad' },
   ps: { A: 'Cross', B: 'Circle', X: 'Square', Y: 'Triangle', LB: 'L1', RB: 'R1', LT: 'L2', RT: 'R2', VIEW: 'Create', MENU: 'Options', LS: 'Left stick', RS: 'Right stick', DP: 'D-pad' },
   key: { A: 'Enter', B: 'G', X: 'L', Y: 'C', LB: 'Q', RB: 'E', LT: '↓', RT: '↑', VIEW: 'R', MENU: 'Esc', LS: '← →', RS: '', DP: '' },
+  wheel: { A: 'Start', B: 'Pause', X: 'Line', Y: 'Camera', LB: '◄', RB: '►', LT: 'Brake', RT: 'Throttle', VIEW: 'Restart', MENU: 'Pause', LS: 'Wheel', RS: '', DP: 'D-pad' },      // nobody knows what is printed on the buttons of a wheel: they are called what they were chosen for
 };
 const XC = { A: '#5fb544', B: '#e0403c', X: '#3f8ee6', Y: '#f2b324' }, PC = { A: '#8fb4ea', B: '#f0716c', X: '#e89ac4', Y: '#5fcfae' };
 export function shapeSVG(a, w = 2.6, col = null) { const c = col || PC[a]; return a === 'A' ? `<path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>` : a === 'B' ? `<circle cx="12" cy="12" r="6.6" stroke="${c}" stroke-width="${w}" fill="none"/>` : a === 'X' ? `<rect x="6" y="6" width="12" height="12" rx=".6" stroke="${c}" stroke-width="${w}" fill="none"/>` : `<path d="M12 5 19 17.2H5Z" stroke="${c}" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`; }
 export function sym(a, fam) {
   if (fam === 'touch') return `<i class="k0" data-k="${a}"></i>`;      // nothing to see: the text itself is the button (ui.js, foot)
-  if (fam === 'key') return `<kbd>${NAMES.key[a] || a}</kbd>`; if ('ABXY'.includes(a) && a.length === 1) return fam === 'ps' ? `<i class="fb ps"><svg viewBox="0 0 24 24">${shapeSVG(a)}</svg></i>` : `<i class="fb" style="color:${XC[a]}">${a}</i>`;
+  if (fam === 'key') return `<kbd>${NAMES.key[a] || a}</kbd>`; if (fam === 'wheel') return `<i class="pl">${NAMES.wheel[a] || a}</i>`; if ('ABXY'.includes(a) && a.length === 1) return fam === 'ps' ? `<i class="fb ps"><svg viewBox="0 0 24 24">${shapeSVG(a)}</svg></i>` : `<i class="fb" style="color:${XC[a]}">${a}</i>`;
   if (a === 'MENU' && fam === 'xbox') return '<i class="fb sm"><svg viewBox="0 0 24 24"><path d="M6.5 8h11M6.5 12h11M6.5 16h11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></i>'; if (a === 'VIEW' && fam === 'xbox') return '<i class="fb sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5.5" y="6" width="8.5" height="7.5" rx="1"/><path d="M10 16.5v1.5h8.5v-7.5H17"/></svg></i>';
   return `<i class="pl">${NAMES[fam][a]}</i>`;
 }

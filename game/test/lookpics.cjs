@@ -1,0 +1,15 @@
+// Own kart and hands after every change a player can make while he drives: node test/lookpics.cjs html outfolder [level]
+// Camera there and back, gloves -> bare hands -> T-shirt -> gloves, picture level there and back. Pictures to look at; the test itself only finds errors and a camera or level that does not come back
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'); (async () => {
+  const [html, out, lv = 'phone'] = process.argv.slice(2), PH = /^phone/.test(lv); fs.mkdirSync(out, { recursive: true });
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: PH ? { width: 932, height: 430 } : { width: 960, height: 540 } }), err = []; let bad = 0; const ok = (c, t) => { console.log(`${c ? '  ok ' : ' FAIL'}  ${t}`); if (!c) bad++; };
+  p.on('pageerror', e => err.push(e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error' || /GL_|WebGL/.test(m.text()) && !/Performance/.test(m.text())) err.push(m.text().slice(0, 200)); });
+  await p.goto('file://' + path.resolve(html) + `?test=1&nonet=1&q=${lv}${PH ? '&phone=1' : ''}`); await p.waitForFunction('window.__ready||window.__bootError', null, { timeout: 300000 }); const E = (s) => p.evaluate(s);
+  await E("G=()=>window.__game;fr=(n)=>{for(let i=0;i<n;i++)G().frame(1/60)};sk=(n)=>{const w=G().world,r=w.render;w.render=()=>{};fr(n);w.render=r};G().board.setPlayer('Test');G().cfg.mode='free';G().ui.close();G().hooks.go();sk(20);G().hooks.skip();G().game.demoStart();sk(330);null");
+  const see = async () => JSON.parse(await E('JSON.stringify({view:G().cams.view,level:G().tune.level,tri:G().world.stats().triangles})')), shot = async (n) => { await p.screenshot({ path: path.join(out, `${lv}_${n}.png`) }); const s = await see(); console.log('   ', n.padEnd(16), JSON.stringify(s)); return s; };
+  await E("G().setView('eye');fr(6);null"); const a = await shot('1_eye'); await E("G().setView('chase');fr(1);null"); await shot('2_cut_to_chase'); await E('fr(6);null'); const c = await shot('3_chase'); await E("G().setView('eye');fr(1);null"); await shot('4_cut_to_eye'); await E('fr(6);null'); const d = await shot('5_eye_again');
+  ok(a.view === 'eye' && c.view === 'chase' && d.view === 'eye', 'camera there and back');
+  const { DEFAULT } = await import('../src/avatar.js'); for (const [n, o] of [['bare', { hands: 'bare' }], ['tee', { hands: 'bare', outfit: 'tee', oc1: 5 }], ['gloves', {}]]) { await E(`G().world.kart.setLook(${JSON.stringify({ ...DEFAULT, ...o })});fr(7);null`); await shot('6_' + n); }
+  const other = lv === 'phone' ? 'phoneMed' : PH ? 'phone' : lv === 'high' ? 'medium' : 'high'; await E(`G().world.setQuality('${other}');G().size();fr(6);null`); await shot('7_as_' + other); await E(`G().world.setQuality('${lv}');G().size();fr(8);null`); await shot('8_back');
+  ok(!err.length, 'no errors ' + [...new Set(err)].slice(0, 4).join(' | ')); console.log(bad ? bad + ' FAILED' : 'all passed'); await b.close(); process.exit(bad ? 1 : 0);
+})();

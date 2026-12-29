@@ -8,6 +8,8 @@ export const DYE = ['#14171f', '#343d57', '#768297', '#f1f2f0', '#011a56', '#055
 export const SKIN_DYE = ['#c0a09f', '#aa8781', '#886d69', '#695757', '#51444b', '#382f37'];
 export const SKIN = ['#e9c8b6', '#d9b09a', '#bf937b', '#98705a', '#735244', '#4b352d'], HEIGHTS = Array.from({ length: 17 }, (_, i) => +(1.15 + .05 * i).toFixed(2));
 export const HELMETS = ['Plain', 'Stripe', 'Two stripes', 'Halves', 'Flame', 'Star', 'Chequered', 'Bands'], VISORS = ['dark', 'mirror', 'clear'], OUTFITS = ['suit', 'hoodie', 'tee'], HANDS = ['gloves', 'bare'];
+// Bare hands are put away until better ones are built: nobody can choose them, and whoever has them in a stored or received look drives with gloves, in the glove colour of that look. The look itself keeps "bare" (stored, sent and received as before), so with BARE = true they are back by themselves
+export const BARE = false, gloves = (a) => !BARE || a.hands !== 'bare';
 // In the text code the sizes of grown-ups come first (0 = 1.55 m to 8 = 1.95 m), children follow downwards (9 = 1.50 m to 16 = 1.15 m): so all codes of before mean the same, and a game older than 0.10 shows a child as 1.80 m
 const SIZE = HEIGHTS.slice(8).concat(HEIGHTS.slice(0, 8).reverse()), sizeOf = (h) => { const i = Math.round((h - 1.15) / .05); return !(h > 1) ? -1 : i >= 8 ? Math.min(i - 8, 8) : i >= 0 ? 16 - i : 16; };
 // field, number of choices
@@ -19,6 +21,6 @@ export function decode(t) { const o = { ...DEFAULT }; if (typeof t !== 'string' 
 // a believable look: colours that go together, not one of each
 export function random(rnd = Math.random) {
   const pick = (a) => a[Math.floor(rnd() * a.length) % a.length], dark = [0, 1, 4, 8, 14, 18, 19, 20], loud = [5, 7, 9, 10, 11, 12, 13, 15, 16, 6], calm = [2, 3, 17, 21, 22], main = pick(loud), out = pick(['suit', 'suit', 'hoodie', 'tee', 'tee']), second = () => { const q = rnd(), s = q < .7 ? main : pick(calm); return out === 'suit' ? s : [20, 0, 1, 20, 4, 18, 17][Math.floor(q * 7)]; };      // stripes of the race suit, or trousers
-  return { build: rnd() < .4 ? 'f' : 'm', height: 0, skin: Math.floor(rnd() * 6), helmet: Math.floor(rnd() * 8), hc1: rnd() < .55 ? pick(calm) : pick(dark), hc2: main, visor: pick(['dark', 'dark', 'mirror', 'clear']), outfit: out, oc1: rnd() < .3 ? main : pick(rnd() < .7 ? dark : calm), oc2: second(), hands: rnd() < (out === 'suit' ? .9 : .35) ? 'gloves' : 'bare', gc: rnd() < .6 ? 0 : main, shoe: pick([0, 1, 3, 2, main]), number: 1 + Math.floor(rnd() * 99), ...randomKart(rnd) };
+  return { build: rnd() < .4 ? 'f' : 'm', height: 0, skin: Math.floor(rnd() * 6), helmet: Math.floor(rnd() * 8), hc1: rnd() < .55 ? pick(calm) : pick(dark), hc2: main, visor: pick(['dark', 'dark', 'mirror', 'clear']), outfit: out, oc1: rnd() < .3 ? main : pick(rnd() < .7 ? dark : calm), oc2: second(), hands: rnd() < (out === 'suit' ? .9 : .35) || !BARE ? 'gloves' : 'bare', gc: rnd() < .6 ? 0 : main, shoe: pick([0, 1, 3, 2, main]), number: 1 + Math.floor(rnd() * 99), ...randomKart(rnd) };
 }
 export function randomDriver(rnd = Math.random) { const a = random(rnd), g = (rnd() + rnd() + rnd() - 1.5) * .16; a.height = Math.min(1.95, Math.max(1.55, Math.round(((a.build === 'f' ? 1.67 : 1.79) + g) / .05) * .05)); return a; }

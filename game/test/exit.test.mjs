@@ -1,0 +1,13 @@
+// Flights out of the pits: never a body without its head. Outside the camera keeps its distance to the helmet, the change into or out of the first person happens in the dark.
+import { Cams, first } from '../src/cams.js'; import { Game } from '../src/game.js'; import { Input } from '../src/input.js'; import { SHOTS } from '../src/pit.js';
+class V3 { set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; } } let bad = 0; const ok = (c, t) => { console.log(`${c ? '  ok ' : ' FAIL'}  ${t}`); if (!c) bad++; };
+const cam = () => ({ position: new V3(), up: new V3(), aspect: 1.78, fov: 50, lookAt() {}, rotateZ() {}, updateProjectionMatrix() {} });
+for (const view of ['eye', 'bare', 'chase', 'low']) for (let shot = 0; shot < SHOTS.length; shot++) for (const fps of [60, 30]) {
+  const g = new Game({ input: new Input({ getGamepads: () => [] }) }), S = { fovEye: 78.6, fovChase: 44, eyePitch: 20, lookIn: 1, head: 1, chaseD: 3.55 }, c = new Cams({ Vector3: V3 }, S), k = cam(), dt = 1 / fps; c.view = 'pit'; g.park && g.park(); c.next(shot); c.jump = false; let st = g.frame(dt); for (let i = 0; i < fps; i++) { st = g.frame(dt); c.update(dt, st, 0, 0, k); }
+  const eyeShot = !!SHOTS[shot].eye; let was = c.model === 'eye'; g.leave('free', 600); c.view = view; c.cut(); c.glide(st); let near = 9, dark = 1, changes = 0, headless = 0, step = 0, q = null, over = 0, t = 0, cuts = 0;
+  for (let i = 0; i < fps * 4; i++) {
+    st = g.frame(dt); t += dt; const j0 = c.jump; void j0; c.update(dt, st, 0, 0, k); const p = c.p, C = Math.cos(st.h), Q = Math.sin(st.h), dx = p.x - st.x, dy = p.y - st.y, x = C * dx + Q * dy, y = -Q * dx + C * dy, d = Math.hypot(x + .15, y - .02, p.z - .85); const eye = c.model === 'eye'; if (eye !== was) { changes++; dark = Math.min(dark, c.dip); was = eye; }
+    if (c.model === 'pit' || c.model === 'chase') near = Math.min(near, d); else if (d > .35) headless++; if (c.jump) { c.jump = false; cuts++; q = null; if (c.dip < 1) dark = Math.min(dark, c.dip); } if (q) step = Math.max(step, Math.hypot(x - q[0], y - q[1], p.z - q[2]) / dt); q = [x, y, p.z]; if (c.dip > 0) over += dt;
+  } const none = eyeShot === first(view); ok(headless === 0 && near > 1.1 && dark === 1 && changes === (none ? 0 : 1) && step < 9 && (none ? over === 0 : over > .06 && over < .21), `${view} from pit camera ${shot}${eyeShot ? ' (helmet)' : ''} at ${fps}/s: outside never nearer to the helmet than ${near.toFixed(2)} m, change in the dark ${dark}, dark for ${(over * 1000).toFixed(0)} ms, fastest ${step.toFixed(1)} m/s, cuts ${cuts}`);
+}
+console.log(bad ? `${bad} FAILED` : 'all passed'); process.exitCode = +!!bad;

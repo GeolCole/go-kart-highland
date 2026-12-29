@@ -1,7 +1,7 @@
 // Sound of the kart simulator. Everything is synthesised; there is no recorded audio in here.
 //   const snd = await createSound(ctx, assets)      ctx: AudioContext (or OfflineAudioContext); assets: { arrayBuffer(name), text(name) }
 //   snd.update(state, dt)    once per frame; state as in CONTRACT.md. Extras used when present: lawn, lock (0..1), hitY (m, + left), side (+1 left, -1 right). No update for .7 s: fades out
-//   snd.setView(view)        'eye' = inside the helmet, 'chase' = outside behind the kart, 'bumper' = on the kart in the open air, 'high' = outside, further away. Unknown names: helmet
+//   snd.setView(view)        'eye', 'bare' = inside the helmet, 'chase', 'low' = outside behind the kart, 'bumper' = on the kart in the open air, 'high' = outside, further away. Unknown names: helmet
 //   snd.setMaster(0..1)      volume;  snd.beep(kind): lift brake full count go lap best sector warn menu select back click;  snd.stop()
 //   In the pits: state.mode 'pit' | 'out' | 'drive' | 'in' and state.pit 0..1 bring up the yard (neighbours idling, a kart passing on the track, far voices, tools, air line, birds). snd.traffic() = karts heard on the track
 //   just now [{ id, x, y, h, v, thr }], snd.idlers = [[x, y], ...] places of the parked karts whose engines run, so that the picture can show the same.
@@ -10,7 +10,7 @@
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, sst = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, db = (x) => Math.pow(10, x / 20);
 const P = { rpm: 0, thr: 1, v: 2, slipF: 3, slipR: 4, ay: 5, brk: 6, scrape: 7, wallL: 8, wallR: 9, view: 10, run: 11, rough: 12, side: 13, air: 14, sFL: 15, sFR: 16, sRL: 17, sRR: 18, wFL: 19, wFR: 20, wRL: 21, wRR: 22, vsF: 23, vsR: 24, lock: 25, bog: 26, N: 27 }, EV = { joint: 1, stone: 3, clack: 4, jolt: 5 }, HK = { kart: 0, wall: 1, steel: 2 };
 // view: [outside? , share of the outside mix inside the audio thread, level]
-const PHG = .30; const viewOf = (v) => { const n = String(v); return /high|far|tv|drone|orbit/i.test(n) ? [1, 1, .72] : /bumper|hood|nose/i.test(n) ? [1, .55, 1] : v === 1 || /chase|out|replay|behind|^pit|yard/i.test(n) ? [1, 1, 1.18] : [0, 0, 1]; };
+const PHG = .30; const viewOf = (v) => { const n = String(v); return /high|far|tv|drone|orbit/i.test(n) ? [1, 1, .72] : /bumper|hood|nose/i.test(n) ? [1, .55, 1] : v === 1 || /chase|low|out|replay|behind|^pit|yard/i.test(n) ? [1, 1, 1.18] : [0, 0, 1]; };
 
 // ---------------------------------------------------------------- small sounds of a pit lane. Each is worked out when it is needed and used once, so nothing repeats.
 const TAU = 2 * Math.PI, RPM_PER_MS = 3.6 / .6328 * 60;

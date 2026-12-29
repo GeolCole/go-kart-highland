@@ -8,10 +8,11 @@
 //   days      every day has its own character, drawn from the seed: nor'wester, still and hot, cool and washed clean, ... with its haze, colour of the sunset, warmth, wind, direction, mist at sunrise and rare clouds. It glides into the next one while it is dark
 //   spells    a chain of skies drawn from the seed. Rain and snow are planned as whole events: in every seven days two with rain (one in five of them a thunderstorm), in every ten one with snow, two out of three end while the sun is low in the evening
 //   ground    water, puddles, soaked concrete, snow and slush are summed up in steps of 0.25 s and kept every 60 s, so any t is reached at once
-//   live      new Weather({ weather: 'live', start }) and w.put(answer): the real weather and the real sun of this minute, see src/live.js
+//   live      new Weather({ weather: 'live', seed, start }): the real sun of this minute over the track (live.js), the weather is invented so that it fits season and hour (season.js). Nobody is asked, nothing leaves the page. start = seconds since 1970 at t = 0
 //
 // Everything that is summed up uses only + - * / and whole-number hashes: the same seed and t give the same numbers on every device, however they were reached.
 import { LIVE, readLive, sunOf, sn, cs, asn } from './live.js';
+import { guess } from './season.js';
 export const STAGE = 11;                                                              // raised with every release: 0.11, 0.12, 0.13, 0.14
 
 // ================================================================ exact helpers
@@ -78,8 +79,8 @@ const NS = 8, SOAK = 0, FILM = 1, POOL = 2, SNG = 3, SNT = 4, SLUSH = 5, STEAM =
 const isSnow = (k) => k === 'flurries' || k === 'thick', wash = (rain, row) => rain > 0 ? clamp(rain / 2, 0, 1) : 0;
 
 export class Weather {
-  constructor({ seed = 1, weather = 'dynamic', time = 'dynamic', stage = STAGE, start = 0 } = {}) {
-    this.seed = seed | 0; this.stage = stage; this.weather = !WEATHERS.includes(weather) ? 'dynamic' : FROM[weather] > stage ? 'cloudy' : weather; this.time = !TIMES.includes(time) ? 'dynamic' : FROM[time] > stage ? 'dusk' : time; this.fix = LOCKT[this.time] || null; this.ck = clockOf(stage); this.len = this.ck.DAY; this.live = this.weather === 'live'; this.epoch = start; this.nr = 0;
+  constructor({ seed = 1, weather = 'dynamic', time = 'dynamic', stage = STAGE, start = 0, self = true } = {}) {
+    this.seed = seed | 0; this.stage = stage; this.weather = !WEATHERS.includes(weather) ? 'dynamic' : FROM[weather] > stage ? 'cloudy' : weather; this.time = !TIMES.includes(time) ? 'dynamic' : FROM[time] > stage ? 'dusk' : time; this.fix = LOCKT[this.time] || null; this.ck = clockOf(stage); this.len = this.ck.DAY; this.live = this.weather === 'live'; this.self = self; this.epoch = start; this.nr = 0;
     this.keys = []; this.ev = []; this.bolts = []; this.ice = []; this.days = []; this.lv = []; this.T = 0; this.q = 1; this.k = 1; this.ki = 0; this.ei = 0; this.wi = 0; this.bi = 0; this.tb = -99; this.first = 0; this.now = 0; this.row = new Float64Array(CH); this.row2 = new Float64Array(CH); this.m1 = {}; this.m2 = {};                // chain: keys = [t, nine numbers], ev = { s, e, kind, gold, dry }
     this.wa = 248 + 36 * (this.rnd() - .5); const D = this.day(0); this.wt = [[0, D.vx, D.vy, 0, 0]]; this.vx = D.vx; this.vy = D.vy; this.px = this.py = 0;
     this.begin(); this.A = Float64Array.from(this.S0); this.B = Float64Array.from(this.S0); this.n = 0; this.kept = new Map([[0, Float64Array.from(this.S0)]]); this.adv(this.B, 0);
@@ -238,7 +239,7 @@ export class Weather {
 
   // ---------------------------------------------------------------- everything at time t
   at(t, o = this.o) {
-    t = t > 0 ? +t : 0; const c0 = this.ck, f = this.fix, q = t + c0.T0, k = Math.floor(q / c0.DAY), u0 = q - k * c0.DAY, u = f ? f[2] : u0, r = this.row, sd = this.seed, W = this.weather, deep = this.stage >= 14, L = this.live && !f ? sunOf(this.epoch + t) : null, H = f || L ? 0 : c0.hourAt(u); o.t = t; if (this.live && t > this.now) this.now = t;
+    if (this.live && this.self) this.feed(t); t = t > 0 ? +t : 0; const c0 = this.ck, f = this.fix, q = t + c0.T0, k = Math.floor(q / c0.DAY), u0 = q - k * c0.DAY, u = f ? f[2] : u0, r = this.row, sd = this.seed, W = this.weather, deep = this.stage >= 14, L = this.live && !f ? sunOf(this.epoch + t) : null, H = f || L ? 0 : c0.hourAt(u); o.t = t; if (this.live && t > this.now) this.now = t;
     o.az = f ? f[0] : L ? L.az : azOf(H); const el = f ? f[1] : L ? L.el : c0.up(H); o.el = deep ? el : shallow(el); o.day = L ? L.day : u / c0.DAY;
     this.know(t); this.ki = this.sky(t, r, this.ki); const wave = W === 'sunny' ? 0 : 1, K = this.keys[this.ki], K1 = this.keys[Math.min(this.ki + 1, this.keys.length - 1)], m = this.mood(t, this.m1); let sky = t - K[0] < .5 * (K1[0] - K[0]) ? K.sky : K1.sky;
     o.cover = clamp(r[0] + wave * .05 * noise(sd, 21, t / 23) * (1 - .7 * sst((r[0] - .6) / .3)), 0, 1); o.dens = r[1]; o.type = r[2]; o.high = clamp(r[3] + wave * .06 * noise(sd, 22, t / 41), 0, 1); o.base = r[4]; o.open = r[5];
@@ -280,7 +281,9 @@ export class Weather {
   // wet events up to time t: [{ s, e, kind: drizzle | rain | heavy | storm | flurries | thick, gold }], s = first drop, e = last
   events(t) { if (this.live) return []; while (this.keys[this.keys.length - 1][0] <= t) this.grow(); return this.ev.filter(E => E.s <= t && !E.dry); }
 
-  // ---------------------------------------------------------------- live: an answer of the weather service (src/live.js), { at, data }, or an invented one of the same form, { at, data, made: 1 } (season.js): a measured one takes the place of an invented one of the same ten minutes. Returns false if it cannot be read. Everything glides over within 90 s, beginning half a minute after the answer was asked for (or now, if it comes later): whoever has the same answers in time sees the same
+  // ---------------------------------------------------------------- live: the invented weather of the season (season.js), one piece for every ten minutes since the beginning. Nobody is asked. Same seed and same start = same weather, also for somebody who comes later. new Weather({ ..., self: false }) leaves it out: only what put() brings, for tests
+  feed(t) { const E = 600; this.fed ??= E * Math.floor(this.epoch / E); while (this.fed <= this.epoch + (t > 0 ? t : 0)) { this.put({ at: this.fed, data: guess(this.fed, this.seed), made: 1 }); this.fed += E; } }
+  // ---------------------------------------------------------------- ten minutes of weather in the form of season.js, { at, data }. Returns false if it cannot be read. Everything glides over within 90 s, beginning half a minute after `at` (or now, if it comes later)
   put(answer, at = 0) {
     if (!this.live) return false; const a = readLive(answer, at); if (!a) return false; const N = this.lv, last = N[N.length - 1], G = 90; let t = last ? Math.max(a.at + LIVE.lag - this.epoch, last.t + 1, this.now) : Math.max(0, a.at - this.epoch - G); a.made = !!(answer && answer.made); if (last && (a.at < last.at || a.at === last.at && (a.made || !last.made))) return true; const st = this.stage; if (st < 12) a.rain = a.storm = 0; if (st < 13) a.snow = 0;
     const r = new Float64Array(CH + 1), K = this.keys, now = new Float64Array(CH + 1); this.sky(t, this.row2, 0); now.set(this.row2, 1); now[0] = t; now.sky = K[0].sky; for (const x of K) if (x[0] <= t) now.sky = x.sky; [t + G, a.cover, a.dens, a.type, a.high, a.base, a.open, a.gust, a.rain, a.snow].forEach((x, i) => { r[i] = x; }); r.sky = a.sky;

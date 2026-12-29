@@ -1,14 +1,7 @@
 {
- "note": "Written by hand from the documentation of api.open-meteo.com/v1/forecast (current values), not recorded: the service cannot be reached from here. Used by weather.test.mjs. The last two must be refused.",
+ "note": "Written by hand: ten minutes of weather in the form in which season.js gives them, some of them with mistakes on purpose. Used by weather.test.mjs. The last two must be refused.",
  "answers": {
   "fine": {
-   "latitude": -45.0,
-   "longitude": 169.25,
-   "generationtime_ms": 0.12,
-   "utc_offset_seconds": 0,
-   "timezone": "GMT",
-   "timezone_abbreviation": "GMT",
-   "elevation": 214.0,
    "current_units": {
     "time": "unixtime",
     "interval": "seconds",
@@ -49,13 +42,6 @@
    }
   },
   "norwester": {
-   "latitude": -45.0,
-   "longitude": 169.25,
-   "generationtime_ms": 0.12,
-   "utc_offset_seconds": 0,
-   "timezone": "GMT",
-   "timezone_abbreviation": "GMT",
-   "elevation": 214.0,
    "current_units": {
     "time": "unixtime",
     "interval": "seconds",
@@ -96,13 +82,6 @@
    }
   },
   "rain": {
-   "latitude": -45.0,
-   "longitude": 169.25,
-   "generationtime_ms": 0.12,
-   "utc_offset_seconds": 0,
-   "timezone": "GMT",
-   "timezone_abbreviation": "GMT",
-   "elevation": 214.0,
    "current_units": {
     "time": "unixtime",
     "interval": "seconds",
@@ -143,13 +122,6 @@
    }
   },
   "snow": {
-   "latitude": -45.0,
-   "longitude": 169.25,
-   "generationtime_ms": 0.12,
-   "utc_offset_seconds": 0,
-   "timezone": "GMT",
-   "timezone_abbreviation": "GMT",
-   "elevation": 214.0,
    "current_units": {
     "time": "unixtime",
     "interval": "seconds",
@@ -190,13 +162,6 @@
    }
   },
   "storm": {
-   "latitude": -45.0,
-   "longitude": 169.25,
-   "generationtime_ms": 0.12,
-   "utc_offset_seconds": 0,
-   "timezone": "GMT",
-   "timezone_abbreviation": "GMT",
-   "elevation": 214.0,
    "current_units": {
     "time": "unixtime",
     "interval": "seconds",
@@ -237,13 +202,6 @@
    }
   },
   "fog": {
-   "latitude": -45.0,
-   "longitude": 169.25,
-   "generationtime_ms": 0.12,
-   "utc_offset_seconds": 0,
-   "timezone": "GMT",
-   "timezone_abbreviation": "GMT",
-   "elevation": 214.0,
    "current_units": {
     "time": "unixtime",
     "interval": "seconds",

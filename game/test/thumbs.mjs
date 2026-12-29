@@ -13,6 +13,8 @@ class Person extends Human {
     const f = Math.sqrt(dt); this.gn += -this.gn * dt / .35 + this.miss * Math.sqrt(2 / .35) * f * this.gauss(); this.jn += -this.jn * dt / .08 + this.jitter / 2 * Math.sqrt(2 / .08) * f * this.gauss(); this.dn += -this.dn * dt / 2 + this.drift * f * this.gauss();
     const want = clamp((this.know * inv(w, this.sens, this.curve) + (1 - this.know) * this.B * w) * (1 + this.gn), -150, 150), d = want - this.P; if (Math.abs(d) > this.stick) this.go = true; if (this.go) { const m = this.speed * dt; this.P += clamp(d * (1 - Math.exp(-dt / .035)), -m, m); if (Math.abs(d) < 1) this.go = false; } return -(this.P + this.jn * (this.go ? 1 : .6) + this.dn);
   }
+  // snap: his throttle knows only on and off, so the half lift of turn 1 becomes a shorter whole one (as KeyHuman does it, keyboard.test.mjs)
+  aim(l) { const o = this.lap; super.aim(l); if (this.snap && o !== this.lap) for (const m of this.marks) if (m.q !== undefined) { const c = (m.a + m.f) / 2, w = (m.f - m.a) * .3; m.a = c - w; m.f = c + w; delete m.q; } }
   // lift and brake as Human does them, written as what the other thumb wants: 't', 'b' or nothing, and how much throttle
   foot(k) { const s = k.loc.s, v = k.z[3]; this.aim(Math.floor((k.loc.S + 5) / LEN)); let th = 1, br = 0; for (const m of this.marks) { if (s > m.a && s < m.f) th = m.q !== undefined ? m.q : 0; if (m.on !== undefined && s > m.on && s < m.off) br = 1; } if (s < 6 || v < 6) th = 1; if (v < 5) br = 0; return [th, br]; }
 }

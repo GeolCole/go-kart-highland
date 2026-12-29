@@ -22,6 +22,6 @@ export class Clock {
     const E = this.end, a = g.laps, z = a.length && a[a.length - 1].kind !== 'race' ? a[a.length - 1] : null, last = o.last !== undefined ? o.last : c ? this.runs.length ? this.runs[this.runs.length - 1] : null : z ? z.t : null, best = o.best !== undefined ? o.best : c ? this.runs.length ? Math.min(...this.runs) : null : g.best;
     const why = E ? E.bad : o.why !== undefined ? o.why : c || t === null ? '' : g.clean.why || '', d = why ? null : E ? E.d : this.gap; v.t = E ? fmt(E.t) : t === null ? '0.0' : tenth(t); v.grey = !!why || !E && t === null; v.gap = d === null || d === undefined ? '' : sgn(d); v.tone = d === null || d === undefined ? 0 : tone(d); v.why = why || (!E && !c && t === null ? 'starts at the line' : '');
     v.rows.length = 0; if (last !== null && last !== undefined) v.rows.push(['Last', fmt(last), !!(o.last === undefined && !c && z && z.bad)]); if (best !== null && best !== undefined) v.rows.push(['Best', fmt(best), false]);
-    v.key = `${v.t}|${v.gap}|${v.why}|${v.grey}`; for (const r of v.rows) v.key += `|${r[1]}${r[2]}`; return v;
+    v.big = !!E; v.key = `${v.t}|${v.gap}|${v.why}|${v.grey}|${v.big}`; for (const r of v.rows) v.key += `|${r[1]}${r[2]}`; return v;
   }
 }

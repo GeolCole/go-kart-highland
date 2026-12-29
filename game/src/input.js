@@ -1,21 +1,23 @@
 // Controllers and keyboard: detection (Xbox, PlayStation, others), mapping tables, filtering, steering law, rumble.
 // Runs in node too: pass { getGamepads } for tests.
 import { DT, PEAK, a as LF, b as LR, gripAngle, clamp, sst } from './phys.js';
+import { Wheel, isWheel, keyOf, partsOf, fits } from './wheel.js';
 
 export const HELPBRK = .6;      // with driving help a fully pulled brake trigger is 60 % of the pedal; without help it is the whole pedal, which locks the rear axle like the real one
-export const DEFAULTS = { sens: 1, dead: .06, lin: .45, aid: true, rumble: .8, ticks: true, trig: .04, invert: false, names: 'auto', brakeMax: 1 };
+export const DEFAULTS = { sens: 1, dead: .06, lin: .45, aid: true, rumble: .8, ticks: true, trig: .04, invert: false, names: 'auto', brakeMax: 1, turn: 1, ease: false };
 export const ACTIONS = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'VIEW', 'MENU', 'LS', 'RS', 'UP', 'DOWN', 'LEFT', 'RIGHT', 'HOME'];
 
 // ------------------------------------------------------------------ which pad is it?
+export function vendorOf(t) { const v = /vendor:\s*([0-9a-f]{3,4})\s*product:\s*([0-9a-f]{2,4})/.exec(t) || /^([0-9a-f]{2,4})-([0-9a-f]{2,4})-/.exec(t); return v ? [v[1].padStart(4, '0'), v[2].padStart(4, '0')] : ['', '']; }
 export function padKind(id = '') {
-  const t = id.toLowerCase(), v = /vendor:\s*([0-9a-f]{3,4})\s*product:\s*([0-9a-f]{2,4})/.exec(t) || /^([0-9a-f]{2,4})-([0-9a-f]{2,4})-/.exec(t), ven = v ? v[1].padStart(4, '0') : '', pro = v ? v[2].padStart(4, '0') : '';
+  const t = id.toLowerCase(), [ven, pro] = vendorOf(t);
   if (/dualsense/.test(t) || (ven === '054c' && (pro === '0ce6' || pro === '0df2'))) return 'ps5';
   if (/dualshock|playstation/.test(t) || ven === '054c') return 'ps4';
   if (/xbox|xinput/.test(t) || ven === '045e') return 'xbox';
   return 'other';
 }
-export const family = (kind) => kind === 'ps5' || kind === 'ps4' ? 'ps' : kind === 'key' ? 'key' : 'xbox';
-export const PADNAME = { ps5: 'PS5 DualSense controller', ps4: 'PlayStation controller', xbox: 'Xbox controller', other: 'Controller', key: 'Keyboard' };
+export const family = (kind) => kind === 'ps5' || kind === 'ps4' ? 'ps' : kind === 'key' || kind === 'wheel' ? kind : 'xbox';
+export const PADNAME = { ps5: 'PS5 DualSense controller', ps4: 'PlayStation controller', xbox: 'Xbox controller', other: 'Controller', key: 'Keyboard', wheel: 'Steering wheel' };
 
 // ------------------------------------------------------------------ mapping. A control is ['b', index] or ['a', index, rest, full]
 const std = () => { const m = { lx: ['a', 0, 0, 1], ly: ['a', 1, 0, 1], rx: ['a', 2, 0, 1], ry: ['a', 3, 0, 1] }; ACTIONS.forEach((k, i) => { m[k] = ['b', i]; }); return m; };
@@ -34,6 +36,7 @@ export function osName(nav) { const t = ((nav && ((nav.userAgentData && nav.user
 export function mappingFor(gp, os = 'win', custom = null) {
   if (custom) return { map: custom, how: 'custom' };
   if (gp.mapping === 'standard') return { map: STD, how: 'standard' };
+  if (isWheel(gp.id)) return { map: null, how: 'unknown' };      // the tables below are for gamepads: "G920 ... for Xbox One" has other axes
   const k = padKind(gp.id), na = gp.axes.length, nb = gp.buttons.length;
   if ((k === 'ps5' || k === 'ps4') && na >= 6 && nb >= 12) return { map: PSRAW[os] || PSRAW.win, how: 'table' };
   if (k === 'xbox' && na >= 6 && nb >= 10) return { map: XBRAW, how: 'table' };
@@ -42,7 +45,7 @@ export function mappingFor(gp, os = 'win', custom = null) {
 }
 const HATS = [[-1, 'UP'], [-.7143, 'UP', 'RIGHT'], [-.4286, 'RIGHT'], [-.1429, 'RIGHT', 'DOWN'], [.1429, 'DOWN'], [.4286, 'DOWN', 'LEFT'], [.7143, 'LEFT'], [1, 'LEFT', 'UP']];
 
-class Pad {
+export class Pad {
   constructor(index) { this.index = index; this.id = ''; this.v = {}; for (const k of [...ACTIONS, 'lx', 'ly', 'rx', 'ry']) this.v[k] = 0; this.map = null; this.how = ''; this.kind = 'other'; this.gp = null; this.moved = new Uint8Array(32); this.first = new Float64Array(32); this.act = 0; this.busy = 0; this.custom = null; this.hatLive = 0; }
   bind(gp, os, custom) { this.gp = gp; if (gp.id !== this.id || custom !== this.custom || !this.how) { this.id = gp.id; this.custom = custom; this.kind = padKind(gp.id); const m = mappingFor(gp, os, custom); this.map = m.map; this.how = m.how; this.moved.fill(0); for (let i = 0; i < Math.min(32, gp.axes.length); i++) this.first[i] = gp.axes[i]; } }
   one(c) {
@@ -76,7 +79,8 @@ export function shape(x, y, s) { const r = Math.hypot(x, y * .35), d = s.dead; i
 
 // ------------------------------------------------------------------ steering law, called once per physics step
 // Full stick = 18 % beyond the wheel angle of peak grip at this speed. The hands turn the wheel at up to 400 deg/s, back at up to 650.
-export const WHEEL = 4.0, RATE_IN = 400 / 57.2958 / WHEEL, RATE_OUT = 650 / 57.2958 / WHEEL, FULL = 1.18;
+const JOIN = Math.exp(-DT / .1);
+export const WHEEL = 4.0, HANDS = .5 * 57.2958 * WHEEL, RATE_IN = 400 / 57.2958 / WHEEL, RATE_OUT = 650 / 57.2958 / WHEEL, FULL = 1.18;
 export class SteerLaw {
   constructor() { this.reset(); }
   reset(d = 0) { this.d = d; this.x = 0; this.easing = 0; }
@@ -99,7 +103,7 @@ export class Input {
     this.nav = o.navigator || (typeof navigator !== 'undefined' ? navigator : null); this.get = o.getGamepads || (() => (this.nav && this.nav.getGamepads ? this.nav.getGamepads() : [])); this.os = o.os || osName(this.nav);
     this.s = Object.assign({}, DEFAULTS, o.settings || {}); for (const k in DEFAULTS) if (typeof DEFAULTS[k] === 'number' && !(this.s[k] >= 0 && this.s[k] <= 2)) this.s[k] = DEFAULTS[k]; this.custom = o.custom || {}; this.pads = new Map(); this.active = null; this.device = 'none'; this.kind = 'xbox'; this.t = 0;
     this.x = 0; this.thr = 0; this.brk = 0; this.lookX = 0; this.lookY = 0; this.raw = { lx: 0, thr: 0, brk: 0 }; this.held = {}; this.edge = []; this.keys = {}; this.kx = 0; this.kthr = 0; this.kbrk = 0; this.kbt = 0; this.isKey = false;
-    this.euro = new Euro(); this.law = new SteerLaw(); this.onchange = null; this.lost = null; this.everPad = false; this.unknown = null; this.keyEdge = []; this.keyUsed = 0; this.guess = false; this.err = null; this.touch = { x: 0, thr: 0, brk: 0 }; this.touchUsed = 0; this.rumble = new Rumble(this);
+    this.euro = new Euro(); this.law = new SteerLaw(); this.onchange = null; this.lost = null; this.everPad = false; this.unknown = null; this.keyEdge = []; this.keyUsed = 0; this.guess = this.snap = false; this.err = null; this.touch = { x: 0, thr: 0, brk: 0, slide: 0 }; this.touchUsed = 0; this.hand = null; this.fresh = null; this.pick = -1; this.off = 0; this.joined = this.lk = false; this.rumble = new Rumble(this);
   }
   attach(win) {
     win.addEventListener('keydown', (e) => {
@@ -120,32 +124,41 @@ export class Input {
   setDevice(d, kind) { if (this.device === d && this.kind === kind) return; this.device = d; this.kind = kind; if (this.onchange) this.onchange(this); }
   // call once per frame, as late as possible before the physics
   poll(now, dt) {
-    this.edge.length = 0; let list; try { list = this.get() || []; } catch (e) { list = []; this.err = e; } const seen = new Set(); let best = null; this.unknown = null;
+    this.edge.length = 0; let list; try { list = this.get() || []; } catch (e) { list = []; this.err = e; } const seen = new Set(), W = this.custom.wheels || null, far = W ? partsOf(W) : null; let best = null; this.unknown = this.fresh = null;
     for (let i = 0; i < list.length; i++) {
-      const gp = list[i]; if (!gp || gp.connected === false || (!gp.buttons.length && !gp.axes.length)) continue; let p = this.pads.get(gp.index); if (!p) { p = new Pad(gp.index); this.pads.set(gp.index, p); } p.bind(gp, this.os, this.custom[gp.id] || null); seen.add(gp.index); this.everPad = true;
-      const b = p.read(); p.rise = b && !p.busy; p.busy = b; if (p.how === 'unknown' && !this.unknown) this.unknown = p; if (b) p.act = now;
+      const gp = list[i]; if (!gp || gp.connected === false || (!gp.buttons.length && !gp.axes.length)) continue; const key = W && keyOf(gp.id), set = W && W[key], hub = !!set && fits(set, gp) && !(set.at >= 0 && set.at !== gp.index && list[set.at] && list[set.at].connected !== false && keyOf(list[set.at].id) === key); if (hub && set.at >= 0) set.at = gp.index; let p = this.pads.get(gp.index); if (!p || !!p.hub !== hub) { const q = hub ? new Wheel(gp.index) : new Pad(gp.index); if (p && p === this.active) this.active = q; p = q; this.pads.set(gp.index, p); } seen.add(gp.index); this.everPad = true;
+      if (hub) p.bind(gp, this.os, set, list, () => this.nav && this.nav.getGamepads ? this.nav.getGamepads() : []); else { p.bind(gp, this.os, this.custom[gp.id] || null); if (far && far.has(keyOf(gp.id))) { p.busy = p.rise = 0; continue; } if (!this.fresh && !(set && set.ask) && isWheel(gp.id)) this.fresh = gp; }      // pedals with a plug of their own belong to their wheel; a wheel without a set-up is offered one
+      const b = p.read(); p.rise = b && !p.busy; p.busy = b; if (p.rise) p.from = now; if (p.how === 'unknown' && (!this.unknown || p.act > this.unknown.act)) { this.unknown = p; p.wheel = isWheel(gp.id); } if (b) p.act = now;
+      if (p.rise && p.how === 'unknown' && !this.fresh && isWheel(gp.id) && ![...this.pads.values()].some(q => q.hub)) this.fresh = gp;      // the set-up of this wheel was put off: without it nothing on it works, so its next press offers it again
     }
     for (const [i, p] of this.pads) if (!seen.has(i)) { this.pads.delete(i); if (this.active === p) { this.lost = p; this.active = null; } }
-    best = this.active; if (!this.lock || !best || now - best.act > 4) for (const p of this.pads.values()) if (p.rise) best = p;      // another controller takes over with a new press, never one that lies on its trigger, and never while somebody is driving (lock)
+    best = this.active; { const a = best, idle = a ? now - a.act : 99; for (const p of this.pads.values()) if (p !== a && p.how !== 'unknown' && (p.rise && (!this.lock || idle > 4) || a && !!p.hub !== !!a.hub && p.busy && p.from > a.act && idle > .8)) best = p; }      // another controller takes over with a new press, never one that lies on its trigger, never while somebody is driving (lock), and never one whose layout nobody knows yet: nothing on it would work. From the wheel to the gamepad and back it is the same person: 0.8 s after the last use of the one, the other may drive
+    if (this.pick >= 0 && this.pads.has(this.pick)) { best = this.pads.get(this.pick); this.guess = true; this.pick = -1; }
     if (!best) best = this.active || (this.device === 'key' && !this.guess || this.lost ? null : [...this.pads.values()].find(p => p.map) || null);
-    if (best && best !== this.active) { this.active = best; this.euro.reset(best.v.lx); this.lost = null; }
+    if (best && best !== this.active) { this.active = best; this.euro.reset(best.v.lx || 0); this.lost = null; }
     const p = this.active; if (p && (this.device === 'pad' || this.device === 'none' || this.guess || p.busy && (this.device !== 'touch' || p.act === now))) { this.guess = false; this.setDevice('pad', p.kind); } if (this.keyUsed) { this.keyUsed = 0; if (!p || !p.busy) { this.guess = false; this.setDevice('key', 'key'); } } if (this.touchUsed) { this.touchUsed = 0; if (!p || now - p.act > 1.5) this.setDevice('touch', 'touch'); }
-    const s = this.s; let x = 0, th = 0, br = 0;
+    const s = this.s; let x = 0, th = 0, br = 0; this.hand = null; if (!!this.lock !== this.lk) { this.lk = !!this.lock; this.joined = false; }
     if (this.device === 'touch') { for (let i = 0; i < ACTIONS.length; i++) delete this.held[ACTIONS[i]]; const T = this.touch; x = T.step ? T.step(dt) / s.sens * (s.invert ? -1 : 1) : 0; this.lookX = this.lookY = 0; }
     else if (p && p.map) {
       const v = p.v; for (let i = 0; i < ACTIONS.length; i++) { const k = ACTIONS[i], on = v[k] > (this.held[k] ? .35 : .55); if (on && !this.held[k]) this.edge.push(k); if (on) this.held[k] = 1; else delete this.held[k]; }
-      x = shape(this.euro.step(v.lx, dt), v.ly, s) * (s.invert ? -1 : 1); const tr = (q) => q <= s.trig ? 0 : Math.min(1, q / .965); th = tr(v.RT); br = tr(v.LT); this.raw.lx = v.lx; this.raw.thr = v.RT; this.raw.brk = v.LT; const dz = (q) => Math.abs(q) < .14 ? 0 : (q - Math.sign(q) * .14) / .86; this.lookX = dz(v.rx); this.lookY = dz(v.ry);
+      if (p.hub) { th = p.thr; br = p.brk; this.lookX = this.lookY = 0; if (this.device === 'pad') { this.hand = p.deg * s.turn; x = clamp(this.hand / HANDS, -1, 1); } this.raw.lx = x; this.raw.thr = th; this.raw.brk = br; } else {
+      x = shape(this.euro.step(v.lx, dt), v.ly, s) * (s.invert ? -1 : 1); const tr = (q) => q <= s.trig ? 0 : Math.min(1, q / .965); th = tr(v.RT); br = tr(v.LT); this.raw.lx = v.lx; this.raw.thr = v.RT; this.raw.brk = v.LT; const dz = (q) => Math.abs(q) < .14 ? 0 : (q - Math.sign(q) * .14) / .86; this.lookX = dz(v.rx); this.lookY = dz(v.ry); }
     } else { for (let i = 0; i < ACTIONS.length; i++) delete this.held[ACTIONS[i]]; this.lookX = this.lookY = 0; this.raw.lx = this.raw.thr = this.raw.brk = 0; }
-    // keyboard: smoothed, so that a key press is a quick movement and not a jump
+    // keyboard: the steering is smoothed, so that a key press is a quick movement and not a jump. The throttle is on or off, for keys and for the finger on the screen; gradual only if somebody has chosen that (ease, for the finger the slider). snap = whoever drives now has a throttle that knows only on and off
     let l = 0, r = 0, u = 0, d = 0; for (const k in this.keys) { const q = this.keys[k]; if (q === 'l') l = 1; else if (q === 'r') r = 1; else if (q === 'u') u = 1; else d = 1; } const kt = r - l; this.kx = this.keyStep(this.kx, kt, dt);
-    const TH = this.device === 'touch'; if (TH && this.touch.brk) d = 1; const ut = TH ? Math.max(u, this.touch.thr) : u; this.kthr += clamp(ut - this.kthr, -dt / .06, dt / .12); if (d) { this.kbt += dt; const t = this.kbt < .55 ? .2 : .2 + (this.kbt - .55) * 1.1; this.kbrk = Math.min(1, this.kbrk + clamp(t - this.kbrk, 0, dt / .3)); } else { this.kbt = 0; this.kbrk = 0; }   // a held brake key gives the 20 % tap first, more only after half a second
-    const byKey = Math.abs(this.kx) > Math.abs(x); this.isKey = byKey; this.x = -(byKey ? this.kx : x);                      // stick right = turn right = negative angle
+    const TH = this.device === 'touch'; if (TH && this.touch.brk) d = 1; const ut = TH ? Math.max(u, this.touch.thr) : u; const snap = TH ? !this.touch.slide : !s.ease; this.snap = snap && (TH || this.device === 'key'); if (snap) this.kthr = ut; else this.kthr += clamp(ut - this.kthr, -dt / .06, dt / .12); if (d) { this.kbt += dt; const t = this.kbt < .55 ? .2 : .2 + (this.kbt - .55) * 1.1; this.kbrk = Math.min(1, this.kbrk + clamp(t - this.kbrk, 0, dt / .3)); } else { this.kbt = 0; this.kbrk = 0; }   // a held brake key gives the 20 % tap first, more only after half a second
+    const byKey = this.hand === null && Math.abs(this.kx) > Math.abs(x); this.isKey = byKey; this.x = -(byKey ? this.kx : x);                      // stick right = turn right = negative angle
     const cap = this.help && this.help.cap !== 0 ? HELPBRK : s.brakeMax; this.thr = Math.max(th, this.kthr); this.brk = Math.max(br * cap, Math.min(this.kbrk, cap)); for (const k of this.keyEdge) this.edge.push(k); this.keyEdge.length = 0; this.t = now; return this;
   }
   holds(a) { return !!(this.held[a] || this.held['k' + a]); }
   get family() { return this.kind === 'touch' || this.kind === 'key' ? this.kind : this.s.names === 'xbox' ? 'xbox' : this.s.names === 'ps' ? 'ps' : family(this.kind); }
   help = null;      // driving help (assist.js): changes the command after the driver has given it, null = nobody has asked for it
-  command(k) { const c = k.cmd; c.thr = this.thr; c.brk = this.brk; c.steer = this.law.step(k, this.x, this.s, this.isKey); if (this.help) this.help(k, this); }                 // called before every physics step
+  // where the hands take over from the gamepad or after a pause, the kart's wheel comes to them within 0.3 s and does not jump
+  // a steering wheel goes straight to the front wheels, 4 : 1 as in the kart: no curve, no limit on the hands, no steady steering, a third of the usual delay (.03 s are the arms that a real driver has himself). x is only what the driving help wants to know: how much of the grip he asks for
+  command(k) {
+    const c = k.cmd, W = this.hand !== null; c.thr = this.thr; c.brk = this.brk; k.steerLag = W ? .010 : .03; k.steerRate = W ? 8 : 4;
+    if (W) { const t = clamp(-this.hand / 57.2958 / WHEEL, -.5, .5); this.off = this.joined ? Math.abs(this.off) < 1e-6 ? 0 : this.off * JOIN : c.steer - t; c.steer = clamp(t + this.off, -.5, .5); this.law.reset(c.steer); this.x = clamp(c.steer / (gripAngle(k.z[3], k.grip) * FULL), -1, 1); } else c.steer = this.law.step(k, this.x, this.s, this.isKey); this.joined = W; if (this.help) this.help(k, this);
+  }                 // called before every physics step
 }
 
 // ------------------------------------------------------------------ rumble

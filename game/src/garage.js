@@ -1,5 +1,5 @@
 // Page "Kart and look": four drivers to start with, size, helmet, clothes, kart colours and number, live on the parked kart, which turns slowly. Every driver name keeps its own look.
-import { PALETTE, SKIN, HEIGHTS, HELMETS, VISORS, OUTFITS, HANDS, DEFAULT, encode, decode, random } from './avatar.js';
+import { PALETTE, SKIN, HEIGHTS, HELMETS, VISORS, OUTFITS, HANDS, DEFAULT, BARE, gloves, encode, decode, random } from './avatar.js';
 import { around, EDGE } from './kartcam.js';
 import { KART_COLOURS, STOCK, kartHex, kartItems, kartLook, randomKart, swatch, isOwn } from './kartlook.js';
 import { FACES } from './faces.js';
@@ -16,7 +16,7 @@ export const DRIVERS = [
   ['Man', look(DEFAULT)],
   ['Woman', { build: 'f', height: 1.65, helmet: 2, hc1: 3, hc2: 7, visor: 'dark', outfit: 'suit', oc1: 7, oc2: 3, hands: 'gloves', gc: 2, shoe: 0 }],
   ['Boy', { build: 'm', height: 1.40, helmet: 4, hc1: 0, hc2: 9, visor: 'dark', outfit: 'hoodie', oc1: 9, oc2: 20, hands: 'gloves', gc: 0, shoe: 3 }],
-  ['Girl', { build: 'f', height: 1.30, helmet: 5, hc1: 16, hc2: 3, visor: 'dark', outfit: 'tee', oc1: 16, oc2: 20, hands: 'bare', gc: 2, shoe: 3 }]];
+  ['Girl', { build: 'f', height: 1.30, helmet: 5, hc1: 16, hc2: 3, visor: 'dark', outfit: 'tee', oc1: 16, oc2: 20, hands: BARE ? 'bare' : 'gloves', gc: 2, shoe: 3 }]];
 export const which = (a) => (a.height < 1.53 ? 2 : 0) + (a.build === 'f' ? 1 : 0);
 
 // one look per name. Pure functions over the stored settings { look, looks }, tested in node
@@ -54,7 +54,7 @@ export class Garage {
     const luck = { t: 'Surprise me', d: ['A whole new driver with a kart to go with it.', 'Any helmet.', 'Any clothes.', 'Two colours that go together, and any number.'][this.tab], on: () => { S(surprise(this.a, this.tab)); g.ui.list(); } };
     if (this.tab === 3) { const L = kartItems(a, S); L[0].pal = 'kc1'; for (const q of L) if (q.t === 'Second colour') q.pal = 'kc2'; return [...L, luck, { t: 'The real kart', d: 'Orange and black, number 48.', on: () => { S({ ...STOCK, number: DEFAULT.number }); g.ui.list(); } }]; }
     if (this.tab === 1) return [{ t: 'Design', v: () => HELMETS[a().helmet], lr: (n) => S({ helmet: mod(a().helmet + n, HELMETS.length) }), d: '' }, col('hc1', 'Colour'), ...(a().helmet ? [col('hc2', 'Pattern colour')] : []), pick('visor', 'Visor', VISORS, v => VIS[v]), luck];
-    if (this.tab === 2) return [pick('outfit', 'Clothes', OUTFITS, v => OUT[v]), col('oc1', { suit: 'Suit colour', hoodie: 'Hoodie colour', tee: 'T-shirt colour' }[a().outfit]), col('oc2', a().outfit === 'suit' ? 'Stripes' : 'Trousers'), { t: 'Gloves', v: () => a().hands === 'gloves' ? 'On' : 'Off', sw: () => a().hands === 'gloves', lr: () => S({ hands: a().hands === 'gloves' ? 'bare' : 'gloves' }), on: () => { S({ hands: a().hands === 'gloves' ? 'bare' : 'gloves' }); g.ui.list(); }, d: '' }, ...(a().hands === 'gloves' ? [col('gc', 'Glove colour')] : []), col('shoe', 'Shoes'), luck];
+    if (this.tab === 2) return [pick('outfit', 'Clothes', OUTFITS, v => OUT[v]), col('oc1', { suit: 'Suit colour', hoodie: 'Hoodie colour', tee: 'T-shirt colour' }[a().outfit]), col('oc2', a().outfit === 'suit' ? 'Stripes' : 'Trousers'), ...(BARE ? [{ t: 'Gloves', v: () => a().hands === 'gloves' ? 'On' : 'Off', sw: () => a().hands === 'gloves', lr: () => S({ hands: a().hands === 'gloves' ? 'bare' : 'gloves' }), on: () => { S({ hands: a().hands === 'gloves' ? 'bare' : 'gloves' }); g.ui.list(); }, d: '' }] : []), ...(gloves(a()) ? [col('gc', BARE ? 'Glove colour' : 'Gloves')] : []), col('shoe', 'Shoes'), luck];
     return [{ t: 'Driver', html: this.cards(), d: 'Size, helmet and clothes. Change what you like afterwards.', lr: (n) => this.take(n >= 10 ? n - 10 : mod(which(a()) + n, DRIVERS.length)) },
       { t: 'Height', v: () => a().height.toFixed(2) + ' m', bar: () => (a().height - HEIGHTS[0]) / (HEIGHTS[HEIGHTS.length - 1] - HEIGHTS[0]), lr: (n) => S({ height: HEIGHTS[clamp(Math.round((a().height - HEIGHTS[0]) / .05) + n, 0, HEIGHTS.length - 1)] }), d: 'For the looks only. Everybody drives the same kart.' }, { t: 'Skin', pal: 'skin', v: () => swatch(SKIN[a().skin]) + `${a().skin + 1} of ${SKIN.length}`, lr: (n) => S({ skin: mod(a().skin + n, SKIN.length) }), d: '' }, { t: 'Name', plain: 1, v: () => esc(g.board.player()) || 'No name', d: 'Every name keeps its own look.', on: () => g.ui.open('name') }, luck];
   }
@@ -63,7 +63,7 @@ export class Garage {
   // with a controller the line at the bottom also names the right stick, nobody would find it otherwise. Everything else: the usual line of ui.js
   foot() { const u = this.g.ui, q = u.its && u.its[u.sel], P = typeof document !== 'undefined' && document.body.classList.contains('phone'); if (u.fam !== 'xbox' && u.fam !== 'ps' || !q) return ''; return `${P ? '' : `<span>${q.lr ? '<i class="pl">◄ ►</i> Change' : `${u.s('A')} Choose`}</span>`}${P && this.strip(q).length > 8 ? '' : `<span>${u.s('RS')} Look around</span>`}<span class="back">${u.s('B')} Back</span>`; }
   // tabs under the title
-  head() { const u = this.g.ui; return `<div class="tabs">${u.s('LB')}${TABS.map((t, i) => `<a data-gt="${i}" class="${i === this.tab ? 's' : ''}">${t}</a>`).join('')}${u.s('RB')}</div>`; }
+  head() { const u = this.g.ui; const W = u.fam === 'wheel'; return `<div class="tabs">${W ? '' : u.s('LB')}${TABS.map((t, i) => `<a data-gt="${i}" class="${i === this.tab ? 's' : ''}">${t}</a>`).join('')}${u.s(W ? 'Y' : 'RB')}</div>`; }
   // everything the selected line can be, as dots: [background, chosen, choose()]. For the number the ten digits
   strip(q = this.g.ui.its && this.g.ui.its[this.g.ui.sel]) {
     if (!q) return []; if (q.dots) return q.dots(); if (q.num) return ['xbox', 'ps'].includes(this.g.ui.fam) ? [] : Array.from({ length: 10 }, (_, i) => [null, false, () => this.digit(i), i]); const k = q.pal; if (!k) return []; const a = this.a, kart = k === 'kc1' || k === 'kc2', own = kart && isOwn(a[k]), L = (k === 'skin' ? SKIN : (kart ? KART_COLOURS : PALETTE).map(c => c[1])).map((c, j) => [c, a[k] === j, () => this.set({ [k]: j })]);
@@ -79,7 +79,7 @@ export class Garage {
   // with fingers or the mouse the first colour is selected at once: page, tab, dot are three taps
   turn(n) { this.tab = mod(this.tab + n, TABS.length); this.az = this.el = this.ph = this.go = this.hand = 0; const u = this.g.ui, L = this.lines(), f = u.fam === 'touch' || u.mouse ? L.findIndex(q => q.pal) : 0; u.sel = f > 0 && this.tab ? f : 0; if (u.i) u.i[u.page] = u.sel; u.draw(); this.key = ''; this.g.hooks.beep('menu'); }
   tick(dt) {
-    const g = this.g, u = g.ui, e = g.input.edge; if (!this.on) return; this.clock = (this.clock || 0) + dt; for (const a of e) { if (a === 'LB') this.turn(-1); else if (a === 'RB') this.turn(1); }
+    const g = this.g, u = g.ui, e = g.input.edge; if (!this.on) return; this.clock = (this.clock || 0) + dt; for (const a of e) { if (a === 'LB') this.turn(-1); else if (a === 'RB' || a === 'Y' && u.fam === 'wheel') this.turn(1); }
     const p = u.pg.querySelector('.gpal'), q = u.its && u.its[u.sel], k = `${this.tab}|${u.sel}|${q ? q.t : ''}|${q && (q.pal || q.dots || q.num) ? encode(this.a) : ''}`; if (p && (k !== this.key || p !== this.pe)) { this.key = k; this.pe = p; this.paint(p, u); } this.camera(dt);
   }
   paint(p, u) {

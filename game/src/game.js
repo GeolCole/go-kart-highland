@@ -67,7 +67,7 @@ export class Game {
     const k = this.k; if (this.kind === 'pit') { if (this.dc === 0) { const q = this.dr.rest(k); this.idleT = q.thr; this.idleW = q.wheel; } k.carry(PARK.x, PARK.y, PARK.h, 0, 0, (this.idleW || 0) / 4, 0, this.idleT || 0, 0); } else this.rail.step(k, dt); if (++this.dc >= 8) { this.dc = 0; this.dr.step(k, this.kind === 'pit' ? this.idleT || 0 : k.z[7], k.z[8], 0, 0, 0); }
     const R = this.rail; if (R && R.done) { if (this.kind === 'out') this.handover(); else if (this.kind === 'in') { this.park(); this.ev.push({ k: 'parked' }); } }
   }
-  demoStart() { this.auto = true; this.kind = 'demo'; this.sess = null; this.cor = null; this.k.reset(30); this.begin(30); this.lapN = -1; }
+  demoStart() { this.auto = true; this.k.steerLag = .03; this.k.steerRate = 4; this.kind = 'demo'; this.sess = null; this.cor = null; this.k.reset(30); this.begin(30); this.lapN = -1; }
   rolling() { this.auto = false; this.kind = 'free'; this.sess = null; this.cor = null; const k = this.k, R = RESTART; k.reset(R.s, R.v, R.off); k.z[2] = roadH(R.s) + R.turn; k.after(); this.begin(R.s - L); this.paused = false; }
   standing() { this.auto = false; this.kind = 'free'; this.sess = null; this.cor = null; this.k.place(PIT.x, PIT.y, PIT.h, 0); this.begin(this.k.loc.s - L); this.paused = false; }
   session(sec = 600) { this.leave('session', sec); }

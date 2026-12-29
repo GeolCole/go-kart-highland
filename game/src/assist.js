@@ -12,8 +12,8 @@ export const STEPS = ['Off', 'Light', 'Medium', 'Strong'];
 export const WALLS = ['Real', 'Soft', 'Bumpers'], aided = (r) => { const h = r && STEPS[r.help || 0], a = r && r.help ? h : '', w = ['', 'Soft walls', 'Bumpers'][r && r.walls || 0] || ''; return a && w ? `${a}, ${w.toLowerCase()}` : a || w; };
 export const OFF = { steer: 0, brake: 0, slide: 0 };
 export const SETS = [OFF, { steer: 0, brake: 1, slide: 1 }, { steer: 2, brake: 2, slide: 1 }, { steer: 3, brake: 3, slide: 1 }];       // the simple choice: one word for everything
-export const SETTEXT = ['You do everything yourself. The full brake trigger locks the rear wheels, like the real pedal.', 'Catches slides and brakes when you are much too fast.', 'You steer, the kart brakes for the corners and stays off the tyres.', 'Just hold the throttle, the kart finds its way. You can still steer.'];
-export const BRAKETEXT = 'The brake trigger stops at 60 %, so the wheels do not lock.';          // for every level except Off, also for an own mix. The limit itself is in input.js (input.help set = 60 %)
+export const SETTEXT = ['You do everything yourself. Full brake locks the rear wheels, like in the real kart.', 'Catches slides and brakes when you are much too fast.', 'You steer, the kart brakes for the corners and stays off the tyres.', 'Just hold the throttle, the kart finds its way. You can still steer.'];
+export const BRAKETEXT = 'The brake stops at 60 %, so the wheels do not lock.';          // for every level except Off, also for an own mix. The limit itself is in input.js (input.help set = 60 %)
 const lv = (x, n) => Number.isInteger(x) && x > 0 ? Math.min(x, n) : 0;
 export const clean = (h) => ({ steer: lv(h && h.steer, 3), brake: lv(h && h.brake, 3), slide: lv(h && h.slide, 1) });
 export const level = (h) => h ? Math.max(h.steer, h.brake, h.slide) : 0;              // 0 = none; goes into the lap as `help`

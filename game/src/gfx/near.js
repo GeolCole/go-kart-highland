@@ -1,5 +1,6 @@
 // Track surface, ground, tyre walls, belts, bolts, posts
 import {VHEAD,HEAD,LIGHT} from './glsl.js';
+import {GND,GMAIN} from './gnd.js';
 import {NS,NZ,DS} from '../guide.js';
 const BUMP=`
 vec3 bump(vec3 P,vec3 N,float h,float k){ vec3 sx=dFdx(P),sy=dFdy(P); vec3 r1=cross(sy,N),r2=cross(N,sx); float det=dot(sx,r1); vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*k; return normalize(abs(det)*N-g); }
@@ -35,15 +36,16 @@ void main(){
   float u=ju+jn*.20/jw,cell=floor(u); vec2 cc=vec2(cell,step(.15,jn)); float sl=hash2(cc+7.3); vec2 off=vec2(hash2(cc+1.7),hash2(cc*1.37+9.1));
   vec2 t1=p.xy/13.+off, g1x=dFdx(p.xy)/13.,g1y=dFdy(p.xy)/13.; vec3 c1=textureGrad(tC1,t1,g1x,g1y).rgb; float dark=textureGrad(tC1a,t1,g1x,g1y).r; vec3 c2=texture(tC2,p.xy/2.6).rgb,c3=texture(tC3,p.xy/70.).rgb,c4=texture(tC4,vec2(ln/8.,ls/100.)).rgb;
   float cloud=c1.r,stain=c1.g,mid=c1.b,fine=c2.r,grit=c2.g,dn2=c2.b,big=c3.r,pale=c3.g,st1=c4.r,st2=c4.g,st0=c4.b;
-  vec3 c=mix(vec3(.318,.278,.219),vec3(.448,.398,.322),rng(big,.30,.70,0.,1.)); c*=rng(cloud,.30,.70,.84,1.14)*rng(mid,.3,.7,.93,1.06)*tone;
+  vec3 c=mix(vec3(.318,.278,.219),vec3(.448,.398,.322),rng(big,.30,.70,0.,1.)); c*=rng(cloud,.30,.70,.90,1.09)*rng(mid,.3,.7,.92,1.07)*tone;
   c=mix(c,vec3(.215,.187,.148),srng(stain,.55,.72,0.,1.)*.34); c=mix(c,vec3(.52,.475,.40),srng(pale,.57,.72,0.,1.)*.30); c*=rng(sl,0.,1.,.915,1.06);
   float fr=abs(fract(u)-.5),d1=(.5-fr)*jw,d2=abs(jn-.15)+step(.55,fract(js/41.))*9.,dj=min(d1,d2); float fw=max(length(fwidth(p.xy))*.5,1e-4); dj+=(dn2-.5)*.010*(1.-smoothstep(.003,.010,fw));
   float j=srng(dj,.0035-min(fw,.003),.0085+fw,1.,0.)*min(1.,.012/(.004+fw)),halo=srng(dj,0.,.11,1.,0.)*rng(mid,.35,.65,.15,.9); c=mix(c,vec3(.185,.165,.135),halo*.34); c=mix(c,vec3(.042,.037,.031),j*.9); c=mix(c,vec3(.072,.063,.052),dark*.66);
-  float st=rng(st1,.34,.66,.12,1.10)*rng(st2,.30,.70,.55,1.2)*rng(st0,.35,.65,.75,1.2),rub=min(pow(film,.85)*st,1.); c=mix(c,vec3(.098,.090,.081),rub*.50); c=mix(c,vec3(.036,.035,.034),skid*rng(fine,.3,.7,.30,.76));
+  float st=rng(st1,.34,.66,.12,1.10)*rng(st2,.30,.70,.55,1.2)*rng(st0,.35,.65,.75,1.2),rub=min(pow(film,.85)*st,1.); c=mix(c,vec3(.092,.085,.077),rub*.62); c=mix(c,vec3(.036,.035,.034),skid*rng(fine,.3,.7,.30,.76));
   float dust=srng(ed+(cloud-.5)*1.9,-.05,.78,1.,0.)*rng(dn2,.25,.7,.45,.86); c=mix(c,vec3(.395,.318,.222),dust); c=mix(c,vec3(.075,.063,.050),srng(ed+(dn2-.5)*.09,0.,.11,1.,0.)*.62);
-  c*=rng(grit,.25,.75,.87,1.13)*rng(fine,.3,.7,.94,1.06);
-  c*=vec3(.90,.92,.98); float r=rng(cloud,.30,.70,.47,.62)-rub*.15+dust*.30+j*.3+rng(mid,.3,.7,-.05,.05)+rng(fine,.3,.7,-.05,.05);
-  float h=fine*.6+grit*.45+stain*2.2+mid*1.1-j*6.*(1.-smoothstep(.0008,.0026,fw))-dark*2.; vec3 N0=vec3(0.,1.,0.),N=bump(vP,N0,h,.00098);
+  float sand=srng(ed+(dn2-.5)*.24+(mid-.5)*.45,.02,.30,1.,0.)*srng(big+(cloud-.5)*.7,.40,.62,0.,1.); c=mix(c,vec3(.350,.278,.190)*rng(fine,.3,.7,.70,1.30),sand*.78);
+  c*=rng(grit,.28,.72,.84,1.16)*rng(fine,.30,.70,.87,1.12)*rng(dn2,.25,.75,.94,1.06);
+  c*=vec3(.90,.92,.98); float r=rng(cloud,.30,.70,.47,.62)-rub*.15+max(dust,sand)*.30+j*.3+rng(mid,.3,.7,-.05,.05)+rng(fine,.3,.7,-.05,.05);
+  float h=fine*(.6+1.6*sand)+grit*.45+stain*2.2+mid*1.1-j*6.*(1.-smoothstep(.0008,.0026,fw))-dark*2.; vec3 N0=vec3(0.,1.,0.),N=bump(vP,N0,h,.00098);
   Surf s=surf0(vP,N); s.Ng=N0; s.alb=c; s.rough=clamp(r,.2,1.); s.f0=.0336; s.vis=sunGround(vP,N0); vec3 col=shade(s,ambGround(vP,N)); float kK=sunKart(vP,N0,.002,0.),kA=kartAO(vP);
 #ifdef LINE
   // ds = metres ahead of the kart. uSeg: offset of the painted line from the driving line, one cubic piece per metre (guide.js), 0 on the driving line. uAct: lift, full throttle, brake on, brake off, as distances ahead (-50 = not there). Against the sun the paint darkens the road (yr = brightness of the road, yp = what is left of it under the paint), otherwise it would drown in the glare
@@ -69,9 +71,7 @@ void main(){
   // ---------------------------------------------------------------- ground
   { const p=pk.f('gr_pos'),n=p.length/3,q=new Float32Array(n*3); for(let i=0;i<n;i++){ q[i*3]=p[i*3]; q[i*3+1]=p[i*3+2]; q[i*3+2]=-p[i*3+1]; } const g=new THREE.BufferGeometry(); g.setAttribute('position',t3(q)); g.setAttribute('nrm',new THREE.BufferAttribute(pk.a.gr_nrm,2,true)); g.setIndex(new THREE.BufferAttribute(pk.a.gr_idx,1));
     const m=new THREE.Mesh(g,mat({vs:VHEAD+`in vec3 position; in vec2 nrm; out vec3 vP,vN; void main(){ vP=position; vN=up3(unoct(nrm)); gl_Position=proj(vP); gl_Position.z+=1.1e-6*gl_Position.w; }`,
-      fs:HEAD+GDEF+LIGHT+GROUNDLIGHT+BUMP+RELIEF+`uniform sampler2D tG,tK,tGd,tC1,tC2; uniform float uGl; in vec3 vP,vN; void main(){ vec3 p=D(vP); vec2 uv=vec2((p.x+125.)/300.,1.-(p.y+118.)/243.); vec3 a=texture(tG,uv).rgb,k=texture(tK,uv).rgb; a=pow(a,vec3(2.2)); float fw=length(fwidth(p.xy)),stone=k.g,mulch=k.b; vec3 d1=texture(tGd,p.xy*.5).rgb; float n1=texture(tC1,p.xy/13.).r,n2=texture(tC2,p.xy/4.).b,n3_=texture(tC2,p.xy/2.6).r,lawn=smoothstep(-.012-fw*.6,.012+fw*.6,(k.r*255.-128.)/254.+(n3_-.5)*.03);
-      vec3 c=a*mix(.72,1.25,n2); vec3 chip=a*mix(vec3(.55,.52,.50),vec3(1.45,1.38,1.28),d1.r); c=mix(c,chip,mulch*.8); c=mix(c,mix(vec3(.13,.125,.118),vec3(.42,.405,.38),d1.g),stone*.75); float gn=n3_; vec3 gc=mix(vec3(.0185,.042,.0105),vec3(.057,.108,.0295),rng(gn,.25,.75,0.,1.)); gc=mix(gc,vec3(.095,.108,.047),rng(n1,.35,.7,0.,.10)); if(uGl>.5){ float g1=texture(tC2,p.xy*.83,-1.).r,g2=texture(tC2,vec2(p.x*7.3+p.y*2.1,p.y*2.9),-1.6).b,g3=texture(tC2,p.xy*vec2(15.,6.5),-1.8).r,g4=texture(tC2,p.xy*.17).g,g5=texture(tC2,p.xy*.043+.3).r; float bl=rng(g2*.42+g3*.58,.34,.66,0.,1.); vec3 lc=mix(vec3(.0400,.0660,.0345),vec3(.0640,.0800,.0430),rng(g4*.6+g5*.4,.44,.60,0.,1.)); c=mix(c,lc*(.60+2.1*bl*bl)*(.74+.46*rng(g1*.5+g4*.5,.38,.62,0.,1.)),lawn); } else c=mix(c,gc,lawn*.62)*mix(1.08,.86,lawn);
-      vec3 N0=normalize(vN); float h=n2*.5+n3_*.3; vec3 N=bump(vP,N0,h,.0198*(1.-.6*stone)); if(stone>.05){ vec3 q=reliefN(tGd,p.xy*.5,.5,fw,.020*stone); N=normalize(N+vec3(q.x,0.,q.z)); } if(uGl>.5) N=normalize(mix(N,vec3(0.,1.,0.)+uSunDir*.28,lawn*.85)); Surf s=surf0(vP,N); s.Ng=N0; s.alb=c; s.rough=.92; s.f0=uGl>.5?.02*(1.-lawn):.02; s.vis=sunGround(vP,N0); s.spao=.6; shade(s,ambGround(vP,N)); oC=outK(sunKart(vP,N0,.004,0.),kartAO(vP)); }`,u:{uGl:{get value(){ return W.q.lawn===0?1:0; }},tG:tex('ground',{}),tK:tex('gclass',{}),tGd:au.tGd,tC1:cu.tC1,tC2:cu.tC2,tKSh:W.U.tKSG},def:{KGND:1,GMEAN:'vec4(.10,.10,.06,.92)'}})); m.renderOrder=23; m.name='ground'; G.add(m); }
+      fs:HEAD+GDEF+LIGHT+GROUNDLIGHT+BUMP+GND+GMAIN,u:{uGl:{get value(){ return W.q.lawn===0?1:0; }},tG:tex('ground',{}),tK:tex('gclass',{}),tGn:tex('gnd',{}),tC2:cu.tC2,tKSh:W.U.tKSG},def:{KGND:1,GMEAN:'vec4(.10,.10,.06,.92)',...(W.q.veg>.3?{G2:1}:{})}})); m.renderOrder=23; m.name='ground'; G.add(m); }
   // ---------------------------------------------------------------- belts
   { const kk=pk.meta.belt_ring,p=pk.f('be_pos'),n=p.length/3,q=new Float32Array(n*3),uv=new Float32Array(n*2),s=pk.a.be_s; for(let i=0;i<n;i++){ q[i*3]=p[i*3]; q[i*3+1]=p[i*3+2]; q[i*3+2]=-p[i*3+1]; uv[i*2]=s[(i/kk)|0]; uv[i*2+1]=p[i*3+2]; }
     const ix=[]; let r=0; for(const m of pk.a.be_piece){ for(let i=0;i<m-1;i++) for(let k=0;k<kk-1;k++){ const a=(r+i)*kk+k,b=a+kk; ix.push(a,b,b+1,a,b+1,a+1); } for(const e of [0,m-1]) for(let k=0;k<(kk>>1)-1;k++){ const a=(r+e)*kk; ix.push(a+k,a+k+1,a+kk-2-k,a+k,a+kk-2-k,a+kk-1-k); } r+=m; }
