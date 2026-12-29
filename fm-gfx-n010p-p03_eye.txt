@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n010p-p03_eye 47 s 8268637
+exit 0 seconds 47 cores 4
