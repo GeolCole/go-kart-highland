@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-e1-1 17 s 906
+exit 0 seconds 17 cores 4
