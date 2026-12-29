@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-news2-s-phoneLow-phone 5 s 811
+exit 0 seconds 5 cores 4
