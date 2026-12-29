@@ -1,0 +1,2 @@
+frame 0 farm fm-h6p-hC 22 s 419929
+exit 0 seconds 22 cores 4
