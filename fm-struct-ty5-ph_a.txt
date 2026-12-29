@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty5-ph_a 110 s 7928435
-exit 0 seconds 110 cores 4

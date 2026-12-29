@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hr4-smoke 191 s 3221363
-exit 0 seconds 191 cores 4

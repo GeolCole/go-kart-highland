@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-d3d1-old_phone_chase 45 s 9277763
-exit 0 seconds 45 cores 4

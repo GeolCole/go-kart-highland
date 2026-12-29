@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-veg-shg-high 25 s 67955
-exit 0 seconds 25 cores 4

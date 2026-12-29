@@ -1,2 +1,0 @@
-frame 0 farm fm-race-v-place-new_now-20 120 s 2062
-exit 0 seconds 120 cores 4
