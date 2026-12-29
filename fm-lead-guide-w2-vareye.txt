@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w2-vareye 338 s 9487723
+exit 0 seconds 338 cores 4
