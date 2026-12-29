@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-p6-race-pad 184 s 3758367
+exit 0 seconds 184 cores 4
