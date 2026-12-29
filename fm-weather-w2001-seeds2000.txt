@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-w2001-seeds2000 15 s 2306
+exit 0 seconds 15 cores 4
