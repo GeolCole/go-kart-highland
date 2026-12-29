@@ -1,0 +1,2 @@
+frame 0 farm fm-race-u-t7-zb-0 42 s 9665
+exit 0 seconds 42 cores 4
