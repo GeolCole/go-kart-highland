@@ -1,0 +1,2 @@
+frame 0 farm fm-sound-day6-2 230 s 20986655
+exit 0 seconds 230 cores 4
