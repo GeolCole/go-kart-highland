@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sm5-phone 184 s 5273256
+exit 0 seconds 184 cores 4
