@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-fz2-new+stay:touch:again.refused 66 s 627740
+exit 0 seconds 66 cores 4
