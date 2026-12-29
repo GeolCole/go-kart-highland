@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-a103v-phoneLow 117 s 3650930
+exit 0 seconds 117 cores 4
