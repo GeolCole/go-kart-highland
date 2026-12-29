@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-fz2q-G920 38 s 19525164
+exit 0 seconds 38 cores 4
