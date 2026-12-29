@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-s3-runph 69 s 15321007
+exit 0 seconds 69 cores 4
