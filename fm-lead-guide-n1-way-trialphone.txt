@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-n1-way-trialphone 43 s 860123
+exit 0 seconds 43 cores 4
