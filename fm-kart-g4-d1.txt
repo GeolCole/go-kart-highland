@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-g4-d1 61 s 3382339
+exit 0 seconds 61 cores 4
