@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f2-left 63 s 32896543
+exit 0 seconds 63 cores 4
