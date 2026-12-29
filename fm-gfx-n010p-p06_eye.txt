@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n010p-p06_eye 58 s 8025706
+exit 0 seconds 58 cores 4
