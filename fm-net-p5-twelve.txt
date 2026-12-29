@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p5-twelve 500 s 7698
+exit 0 seconds 500 cores 4
