@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-day2-day1 603 s 17902871
+exit 0 seconds 604 cores 4
