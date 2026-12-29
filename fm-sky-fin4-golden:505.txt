@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-fin4-golden:505 154 s 571223
+exit 0 seconds 154 cores 4
