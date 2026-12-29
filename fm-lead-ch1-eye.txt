@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ch1-eye 39 s 2343063
+exit 0 seconds 39 cores 4
