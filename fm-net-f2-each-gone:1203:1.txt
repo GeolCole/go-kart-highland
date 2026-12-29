@@ -1,0 +1,2 @@
+frame 0 farm fm-net-f2-each-gone:1203:1 190 s 1800
+exit 0 seconds 190 cores 4
