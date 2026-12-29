@@ -1,0 +1,2 @@
+frame 0 farm fm-look-wait1-phoneLow 258 s 12050138
+exit 0 seconds 258 cores 4
