@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-wheel2-T300RS 57 s 27567107
+exit 0 seconds 57 cores 4
