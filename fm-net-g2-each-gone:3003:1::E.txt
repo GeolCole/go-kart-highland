@@ -1,0 +1,2 @@
+frame 0 farm fm-net-g2-each-gone:3003:1::E 213 s 1939
+exit 0 seconds 213 cores 4
