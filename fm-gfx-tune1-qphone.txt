@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-tune1-qphone 10 s 661
+exit 0 seconds 10 cores 4
