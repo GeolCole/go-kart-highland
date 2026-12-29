@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-t7-race-close+race-contact+race-day-rules+race-lines 24 s 3716
+exit 0 seconds 24 cores 4
