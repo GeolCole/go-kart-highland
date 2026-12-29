@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-pccount2-high 339 s 1624
+exit 0 seconds 340 cores 4
