@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-rd3-over 67 s 686630
+exit 0 seconds 68 cores 4
