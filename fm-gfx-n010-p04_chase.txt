@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n010-p04_chase 92 s 13227508
+exit 0 seconds 92 cores 4
