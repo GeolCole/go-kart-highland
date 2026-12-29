@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-cam1-3 121 s 7572750
+exit 0 seconds 121 cores 4
