@@ -1,0 +1,2 @@
+frame 0 farm fm-net-next4-next:wild 1000 s 2183
+exit 0 seconds 1000 cores 4
