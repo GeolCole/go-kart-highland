@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or3-low 267 s 1757259
+exit 0 seconds 267 cores 4
