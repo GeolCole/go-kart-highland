@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-t3-race-close 16 s 585
+exit 0 seconds 16 cores 4
