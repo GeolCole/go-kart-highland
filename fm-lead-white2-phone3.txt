@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-white2-phone3 962 s 53879
+exit 0 seconds 962 cores 4
