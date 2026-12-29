@@ -1,2 +1,0 @@
-frame 0 farm fm-race-f2-tests-net 117 s 5127
-exit 0 seconds 117 cores 4

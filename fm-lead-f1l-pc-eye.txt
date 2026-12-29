@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-f1l-pc-eye 97 s 3140846
-exit 0 seconds 97 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-m3-phone 59 s 611
-exit 0 seconds 59 cores 4

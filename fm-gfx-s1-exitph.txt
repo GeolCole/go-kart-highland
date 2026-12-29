@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-s1-exitph 0 s 575
-exit 0 seconds 0 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-k2-p09_eye 82 s 12777114
-exit 0 seconds 82 cores 4

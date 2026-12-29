@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g5-phone_c200 89 s 21194628
-exit 0 seconds 90 cores 4

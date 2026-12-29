@@ -1,2 +1,0 @@
-frame 0 farm fm-race-z3g-cool-0 103 s 557
-exit 0 seconds 103 cores 4

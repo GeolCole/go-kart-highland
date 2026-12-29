@@ -1,2 +1,0 @@
-frame 0 farm fm-net-m6-mixed 199 s 70299
-exit 0 seconds 199 cores 4

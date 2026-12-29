@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g10-high_e366 197 s 29053606
-exit 0 seconds 197 cores 4
