@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f6-net-help 30 s 651
+exit 0 seconds 30 cores 4
