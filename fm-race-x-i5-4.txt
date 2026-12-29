@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-i5-4 115 s 4160
+exit 0 seconds 115 cores 4
