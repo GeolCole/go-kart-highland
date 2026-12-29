@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-ev11c-p06_eye 192 s 24973460
+exit 0 seconds 192 cores 4
