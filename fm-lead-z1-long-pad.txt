@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z1-long-pad 63 s 92975
+exit 0 seconds 63 cores 4
