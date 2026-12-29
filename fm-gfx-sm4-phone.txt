@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sm4-phone 137 s 5274562
+exit 0 seconds 137 cores 4
