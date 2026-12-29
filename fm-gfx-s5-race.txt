@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-s5-race 222 s 8048775
+exit 0 seconds 222 cores 4
