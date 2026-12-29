@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ty6-act_b 223 s 3943810
+exit 0 seconds 223 cores 4
