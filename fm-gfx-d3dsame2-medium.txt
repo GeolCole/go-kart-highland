@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d3dsame2-medium 142 s 473
+exit 0 seconds 142 cores 4
