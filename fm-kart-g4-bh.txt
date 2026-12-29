@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-g4-bh 35 s 1640282
-exit 0 seconds 35 cores 4

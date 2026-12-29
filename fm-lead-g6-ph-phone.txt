@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g6-ph-phone 81 s 2962505
-exit 0 seconds 81 cores 4

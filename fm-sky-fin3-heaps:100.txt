@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-fin3-heaps:100 101 s 577151
-exit 0 seconds 101 cores 4

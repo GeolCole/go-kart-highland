@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g5-high_e200 192 s 27595494
-exit 0 seconds 192 cores 4

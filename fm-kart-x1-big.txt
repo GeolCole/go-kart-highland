@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-x1-big 42 s 2218740
-exit 0 seconds 42 cores 4
