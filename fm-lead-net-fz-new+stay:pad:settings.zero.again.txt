@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-fz-new+stay:pad:settings.zero.again 216 s 9532213
+exit 0 seconds 216 cores 4
