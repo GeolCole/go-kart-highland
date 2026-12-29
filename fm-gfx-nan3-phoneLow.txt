@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-nan3-phoneLow 57 s 555713
+exit 0 seconds 57 cores 4
