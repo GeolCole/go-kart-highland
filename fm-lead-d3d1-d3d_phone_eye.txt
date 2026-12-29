@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-d3d1-d3d_phone_eye 44 s 8338693
+exit 0 seconds 44 cores 4
