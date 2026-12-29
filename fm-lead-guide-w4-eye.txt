@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w4-eye 282 s 4006936
+exit 0 seconds 282 cores 4
