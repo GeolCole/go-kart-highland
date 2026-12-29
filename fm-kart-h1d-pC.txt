@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-h1d-pC 45 s 1205691
+exit 0 seconds 45 cores 4
