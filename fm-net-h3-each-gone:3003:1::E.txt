@@ -1,0 +1,2 @@
+frame 0 farm fm-net-h3-each-gone:3003:1::E 204 s 2472
+exit 0 seconds 204 cores 4
