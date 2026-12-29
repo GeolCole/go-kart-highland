@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-w2-keys 92 s 1381008
+exit 0 seconds 92 cores 4
