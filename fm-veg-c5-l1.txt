@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-c5-l1 34 s 805629
+exit 0 seconds 34 cores 4
