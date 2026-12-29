@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ch3-eye-1920-1080 358 s 8285423
+exit 0 seconds 358 cores 4
