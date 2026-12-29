@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-n010-p01_eye 102 s 12620525
-exit 0 seconds 102 cores 4

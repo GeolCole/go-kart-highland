@@ -1,2 +1,0 @@
-frame 0 farm fm-net-p2-evening3 1706 s 3803
-exit 0 seconds 1706 cores 4

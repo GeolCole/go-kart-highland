@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz1q-G29 39 s 19524100
-exit 0 seconds 39 cores 4

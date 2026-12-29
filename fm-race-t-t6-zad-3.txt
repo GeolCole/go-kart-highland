@@ -1,2 +1,0 @@
-frame 0 farm fm-race-t-t6-zad-3 62 s 9319
-exit 0 seconds 62 cores 4

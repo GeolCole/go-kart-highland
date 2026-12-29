@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-y3-node2 85 s 9461
-exit 0 seconds 85 cores 4

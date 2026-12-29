@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-sky1-phone 1 s 502
-exit 0 seconds 1 cores 4

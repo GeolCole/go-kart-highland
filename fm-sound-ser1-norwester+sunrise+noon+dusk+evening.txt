@@ -1,2 +1,0 @@
-frame 0 farm fm-sound-ser1-norwester+sunrise+noon+dusk+evening 101 s 13451838
-exit 0 seconds 101 cores 4

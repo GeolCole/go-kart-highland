@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-a103-net 218 s 1709
-exit 0 seconds 218 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-net-f1-each-doze:1105:1 299 s 1807
-exit 0 seconds 299 cores 4

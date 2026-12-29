@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fz-new+film 467 s 336041
-exit 0 seconds 467 cores 4

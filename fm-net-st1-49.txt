@@ -1,2 +1,0 @@
-frame 0 farm fm-net-st1-49 174 s 5720
-exit 0 seconds 174 cores 4

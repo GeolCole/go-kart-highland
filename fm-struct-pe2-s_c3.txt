@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-pe2-s_c3 578 s 7792789
-exit 0 seconds 578 cores 4

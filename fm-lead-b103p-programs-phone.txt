@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-b103p-programs-phone 78 s 754
-exit 0 seconds 78 cores 4
