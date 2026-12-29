@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G3-GR:all 1001 s 2170
+exit 0 seconds 1001 cores 4
