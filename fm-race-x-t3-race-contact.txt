@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-t3-race-contact 10 s 1741
+exit 0 seconds 10 cores 4
