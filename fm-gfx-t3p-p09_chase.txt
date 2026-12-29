@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-t3p-p09_chase 48 s 8787831
+exit 0 seconds 48 cores 4
