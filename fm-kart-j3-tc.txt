@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-j3-tc 47 s 2062793
+exit 0 seconds 48 cores 4
