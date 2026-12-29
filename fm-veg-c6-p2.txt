@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-c6-p2 82 s 2076496
+exit 0 seconds 82 cores 4
