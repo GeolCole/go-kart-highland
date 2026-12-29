@@ -1,0 +1,2 @@
+frame 0 farm fm-net-K3-KG:marshal 1066 s 2879
+exit 0 seconds 1066 cores 4
