@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-film2-ey0529 60 s 1963494
+exit 0 seconds 60 cores 4
