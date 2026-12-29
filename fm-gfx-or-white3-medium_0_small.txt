@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white3-medium_0_small 429 s 82226
+exit 0 seconds 429 cores 4
