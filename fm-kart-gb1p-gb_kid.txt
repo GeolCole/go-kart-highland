@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-gb1p-gb_kid 28 s 1235206
+exit 0 seconds 28 cores 4
