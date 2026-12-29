@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-fz1v-phoneLow 122 s 3642823
+exit 0 seconds 122 cores 4
