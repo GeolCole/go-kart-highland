@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-six1-G29 37 s 19949709
+exit 0 seconds 37 cores 4
