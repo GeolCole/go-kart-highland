@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or5n-phoneLow-phone 8 s 1126
+exit 0 seconds 8 cores 4
