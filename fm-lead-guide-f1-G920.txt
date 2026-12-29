@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f1-G920 40 s 20281922
+exit 0 seconds 40 cores 4
