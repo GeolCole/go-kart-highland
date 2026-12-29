@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sm3-medium 203 s 3128560
+exit 0 seconds 203 cores 4
