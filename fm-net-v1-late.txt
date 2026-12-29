@@ -1,0 +1,2 @@
+frame 0 farm fm-net-v1-late 768 s 2460
+exit 0 seconds 768 cores 4
