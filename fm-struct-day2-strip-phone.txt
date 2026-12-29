@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-day2-strip-phone 265 s 7131212
+exit 0 seconds 266 cores 4
