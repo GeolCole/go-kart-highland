@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-ld2-high 144 s 950
+exit 0 seconds 144 cores 4
