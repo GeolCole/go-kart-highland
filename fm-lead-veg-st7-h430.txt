@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-st7-h430 219 s 3630432
+exit 0 seconds 219 cores 4
