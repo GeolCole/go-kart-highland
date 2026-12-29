@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh4-phoneLow.chase_way+chase_thru+eye_box 49 s 801106
+exit 0 seconds 49 cores 4
