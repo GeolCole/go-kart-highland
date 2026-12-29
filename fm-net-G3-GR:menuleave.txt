@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G3-GR:menuleave 444 s 1692
+exit 0 seconds 444 cores 4
