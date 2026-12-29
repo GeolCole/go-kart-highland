@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-d103-film 192 s 1497620
+exit 0 seconds 192 cores 4
