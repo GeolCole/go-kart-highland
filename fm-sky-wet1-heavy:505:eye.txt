@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-wet1-heavy:505:eye 145 s 455825
+exit 0 seconds 145 cores 4
