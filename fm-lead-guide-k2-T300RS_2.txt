@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-k2-T300RS_2 28 s 9340010
+exit 0 seconds 28 cores 4
