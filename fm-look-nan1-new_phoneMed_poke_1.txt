@@ -1,0 +1,2 @@
+frame 0 farm fm-look-nan1-new_phoneMed_poke_1 60 s 676606
+exit 0 seconds 60 cores 4
