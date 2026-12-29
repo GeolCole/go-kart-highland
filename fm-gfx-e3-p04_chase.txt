@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-e3-p04_chase 89 s 13226673
+exit 0 seconds 89 cores 4
