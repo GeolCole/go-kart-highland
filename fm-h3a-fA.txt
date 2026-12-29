@@ -1,0 +1,2 @@
+frame 0 farm fm-h3a-fA 44 s 1419183
+exit 0 seconds 44 cores 4
