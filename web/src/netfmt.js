@@ -76,7 +76,7 @@ export class Room {
   view() { const s = this.s; return { k: 'room', now: this.now, code: s.code, ph: s.ph, t0: s.t0, t1: s.t1, set: s.set, host: this.host(), sim: this.sim(), ppl: s.ppl.map(q => ({ p: q.p, name: q.name, look: wear(q), ready: q.ready, ...(q.auto ? { auto: 1 } : {}), on: q.on, abs: q.abs, slot: q.slot, best: q.best, help: q.help || 0, walls: q.walls || 0 })), ses: s.ses, last: s.last }; }
   push() { this.all(this.view()); this.io.save(this.s.ppl.length ? this.s : null); this.plan(); }
   // the next moment something happens without anybody sending a message
-  plan() { const s = this.s; let at = Infinity; if (s.ph !== 'lobby') at = s.t1; if (s.ses && s.ses.te) at = Math.min(at, s.ses.te); for (const q of s.ppl) if (q.abs && q.gone) at = Math.min(at, q.gone + q.keep); for (const [, k] of this.link) if (!k.p) at = Math.min(at, k.at + RULES.hello); if (at === Infinity) at = 0; if (at) at = Math.max(Math.ceil(at), this.now + 5); if (at !== this.al) { this.al = at; this.io.alarm(at); } }
+  plan() { const s = this.s; let at = Infinity; if (s.ph !== 'lobby') at = s.t1; if (s.ses && s.ses.te && s.ph !== 'result') at = Math.min(at, s.ses.te); for (const q of s.ppl) if (q.abs && q.gone) at = Math.min(at, q.gone + q.keep); for (const [, k] of this.link) if (!k.p) at = Math.min(at, k.at + RULES.hello); if (at === Infinity) at = 0; if (at) at = Math.max(Math.ceil(at), this.now + 5); if (at !== this.al) { this.al = at; this.io.alarm(at); } }
 
   // ---------------------------------------------------------------- messages
   msg(l, d) {
