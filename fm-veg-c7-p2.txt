@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-c7-p2 70 s 1871273
+exit 0 seconds 70 cores 4
