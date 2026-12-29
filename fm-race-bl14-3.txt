@@ -1,0 +1,2 @@
+frame 0 farm fm-race-bl14-3 146 s 2216
+exit 0 seconds 146 cores 4
