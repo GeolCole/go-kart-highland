@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ok1-onkart-pc-1024x768 60 s 1336
+exit 0 seconds 60 cores 4
