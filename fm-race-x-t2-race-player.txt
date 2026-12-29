@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-t2-race-player 66 s 604
+exit 0 seconds 66 cores 4
