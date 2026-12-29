@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p3-quick 189 s 1034
+exit 0 seconds 189 cores 4
