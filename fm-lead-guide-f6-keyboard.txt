@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f6-keyboard 33 s 1023
+exit 0 seconds 33 cores 4
