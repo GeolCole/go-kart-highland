@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p3-again 933 s 2116
+exit 0 seconds 933 cores 4
