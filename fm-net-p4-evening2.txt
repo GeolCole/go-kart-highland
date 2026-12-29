@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p4-evening2 1367 s 3444
+exit 0 seconds 1368 cores 4
