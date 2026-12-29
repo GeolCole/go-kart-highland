@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n1-high 220 s 3168026
+exit 0 seconds 220 cores 4
