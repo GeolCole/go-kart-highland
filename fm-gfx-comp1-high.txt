@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-comp1-high 27 s 110487
+exit 0 seconds 27 cores 4
