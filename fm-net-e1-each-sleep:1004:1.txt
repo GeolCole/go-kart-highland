@@ -1,2 +1,0 @@
-frame 0 farm fm-net-e1-each-sleep:1004:1 253 s 1750
-exit 0 seconds 253 cores 4

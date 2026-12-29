@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K8-K:pocket 615 s 2269
-exit 0 seconds 615 cores 4

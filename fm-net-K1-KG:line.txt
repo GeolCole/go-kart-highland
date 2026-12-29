@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K1-KG:line 434 s 2495
-exit 0 seconds 434 cores 4

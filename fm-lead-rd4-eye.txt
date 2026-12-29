@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-rd4-eye 571 s 4410627
-exit 0 seconds 572 cores 4

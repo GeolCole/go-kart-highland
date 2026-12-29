@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-pg1-ph 32 s 500629
-exit 0 seconds 32 cores 4

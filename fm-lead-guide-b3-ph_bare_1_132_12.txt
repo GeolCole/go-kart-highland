@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-b3-ph_bare_1_132_12 39 s 2025602
-exit 0 seconds 39 cores 4

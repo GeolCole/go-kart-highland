@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty5-lod_high_eyeR+eye2 1700 s 104930327
-exit 0 seconds 1700 cores 4

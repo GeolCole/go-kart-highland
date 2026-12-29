@@ -1,2 +1,0 @@
-frame 0 farm fm-net-P1-P:lapped4 774 s 2331
-exit 0 seconds 774 cores 4

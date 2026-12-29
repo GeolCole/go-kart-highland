@@ -1,2 +1,0 @@
-frame 0 farm fm-net-d1-full:81:2:4 167 s 1430
-exit 0 seconds 167 cores 4

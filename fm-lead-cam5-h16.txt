@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam5-h16 238 s 15578225
-exit 0 seconds 238 cores 4
