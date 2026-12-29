@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh3-high.chase_way 165 s 1745709
+exit 0 seconds 165 cores 4
