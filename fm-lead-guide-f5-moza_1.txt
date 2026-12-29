@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f5-moza_1 28 s 9178399
+exit 0 seconds 28 cores 4
