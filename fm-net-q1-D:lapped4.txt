@@ -1,0 +1,2 @@
+frame 0 farm fm-net-q1-D:lapped4 986 s 1651
+exit 0 seconds 987 cores 4
