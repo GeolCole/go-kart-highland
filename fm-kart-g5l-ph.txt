@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-g5l-ph 24 s 1067446
+exit 0 seconds 24 cores 4
