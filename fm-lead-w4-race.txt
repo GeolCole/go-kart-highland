@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-w4-race 57 s 1558
+exit 0 seconds 57 cores 4
