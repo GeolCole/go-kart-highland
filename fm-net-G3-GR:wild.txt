@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G3-GR:wild 805 s 2597
+exit 0 seconds 805 cores 4
