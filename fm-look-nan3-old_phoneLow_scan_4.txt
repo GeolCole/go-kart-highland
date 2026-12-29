@@ -1,0 +1,2 @@
+frame 0 farm fm-look-nan3-old_phoneLow_scan_4 563 s 250
+exit 0 seconds 563 cores 4
