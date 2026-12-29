@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-cast-high 21 s 617
+exit 0 seconds 22 cores 4
