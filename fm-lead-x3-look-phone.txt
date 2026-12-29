@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-x3-look-phone 71 s 926787
+exit 0 seconds 71 cores 4
