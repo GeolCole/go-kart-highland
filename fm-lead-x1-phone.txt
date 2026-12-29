@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-x1-phone 75 s 2383585
+exit 0 seconds 75 cores 4
