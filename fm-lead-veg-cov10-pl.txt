@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cov10-pl 24 s 1841
+exit 0 seconds 24 cores 4
