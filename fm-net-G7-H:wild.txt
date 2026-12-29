@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G7-H:wild 930 s 2690
+exit 0 seconds 930 cores 4
