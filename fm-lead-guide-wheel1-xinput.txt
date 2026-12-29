@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-wheel1-xinput 44 s 19991861
+exit 0 seconds 44 cores 4
