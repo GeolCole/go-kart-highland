@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-c6-h1 142 s 1344531
+exit 0 seconds 142 cores 4
