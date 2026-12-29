@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w5-strong 229 s 4869384
+exit 0 seconds 229 cores 4
