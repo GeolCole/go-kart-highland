@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-day5-best-phone 178 s 3137822
+exit 0 seconds 178 cores 4
