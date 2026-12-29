@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-blurv1-p04_chase 107 s 8955758
+exit 0 seconds 107 cores 4
