@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w2-each2-host:5005:1 370 s 2039
+exit 0 seconds 370 cores 4
