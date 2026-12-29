@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-11b-race 50 s 1551
+exit 0 seconds 50 cores 4
