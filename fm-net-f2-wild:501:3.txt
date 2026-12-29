@@ -1,0 +1,2 @@
+frame 0 farm fm-net-f2-wild:501:3 226 s 1820
+exit 0 seconds 226 cores 4
