@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-k1a-5 192 s 15543
+exit 0 seconds 192 cores 4
