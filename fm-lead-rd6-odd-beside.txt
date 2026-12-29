@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-rd6-odd-beside 61 s 693066
+exit 0 seconds 61 cores 4
