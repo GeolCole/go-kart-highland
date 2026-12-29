@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-mid1-frontgoldm:152:658:300:16:11 35 s 220756
+exit 0 seconds 35 cores 4
