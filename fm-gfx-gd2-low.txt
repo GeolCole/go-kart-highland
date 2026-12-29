@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gd2-low 219 s 4237715
+exit 0 seconds 219 cores 4
