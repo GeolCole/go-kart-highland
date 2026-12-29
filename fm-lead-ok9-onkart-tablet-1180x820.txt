@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ok9-onkart-tablet-1180x820 90 s 787
+exit 0 seconds 90 cores 4
