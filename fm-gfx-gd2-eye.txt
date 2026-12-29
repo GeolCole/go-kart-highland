@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gd2-eye 410 s 3537888
+exit 0 seconds 410 cores 4
