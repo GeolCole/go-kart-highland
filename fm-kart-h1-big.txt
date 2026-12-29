@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-h1-big 49 s 2237447
+exit 0 seconds 49 cores 4
