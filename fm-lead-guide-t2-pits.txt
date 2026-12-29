@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-t2-pits 15 s 1340
+exit 0 seconds 15 cores 4
