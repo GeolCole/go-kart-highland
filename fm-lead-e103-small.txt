@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-e103-small 87 s 843892
+exit 0 seconds 87 cores 4
