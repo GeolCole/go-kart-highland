@@ -1,0 +1,2 @@
+frame 0 farm fm-race-f3-wild1b-0 145 s 4698
+exit 0 seconds 145 cores 4
