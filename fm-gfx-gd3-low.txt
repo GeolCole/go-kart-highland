@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gd3-low 247 s 4169283
+exit 0 seconds 247 cores 4
