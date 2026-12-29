@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-lab1-q2:572:chase 217 s 1574941
+exit 0 seconds 217 cores 4
