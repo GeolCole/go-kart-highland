@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gal1c-p10_chase+sunny.noon.161.11.0 115 s 13609713
+exit 0 seconds 115 cores 4
