@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-n7-N+mix+mixed 423 s 303470
+exit 0 seconds 423 cores 4
