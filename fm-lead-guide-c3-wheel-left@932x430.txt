@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-c3-wheel-left@932x430 43 s 10550784
+exit 0 seconds 43 cores 4
