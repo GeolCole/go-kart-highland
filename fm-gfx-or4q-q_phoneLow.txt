@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or4q-q_phoneLow 97 s 2797
+exit 0 seconds 98 cores 4
