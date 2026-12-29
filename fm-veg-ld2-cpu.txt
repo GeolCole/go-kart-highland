@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-ld2-cpu 684 s 658
+exit 0 seconds 684 cores 4
