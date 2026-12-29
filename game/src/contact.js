@@ -9,6 +9,8 @@ import { DT, clamp } from './phys.js';
 // N/m; m (bottoming out on the frame); damper: share of the spring force at slow speed (s/m) and the speed where it levels off (m/s); friction bumper on bumper; extra tyre on tyre; m (half diagonal)
 export const CONTACT = { k: 170e3, d0: .060, damp: 3.2, vd: 1.0, mu: .30, muTyre: .38, reach: 1.165 };
 
+const DEEP = .30, APART = 1.4;                                    // m; m/s
+
 // ---------------------------------------------------------------- outline (kart frame, metres from the centre of gravity, x forward, y left), anticlockwise
 const RAD = .20, HV = [[.792, 0], [.779, .192], [.737, .329], [.662, .432], [.585, .485], [-.46, .485], [-.765, .475]];
 const VXa = [], VYa = []; for (const [x, y] of HV) { VXa.push(x); VYa.push(y); } for (let i = HV.length - 1; i > 0; i--) { VXa.push(HV[i][0]); VYa.push(-HV[i][1]); }
@@ -37,7 +39,7 @@ export class Contacts {
   // karts: array of physics Karts. own[i] = 0: this kart is moved by somebody else (remote), it pushes but is not pushed here
   constructor(karts, o = {}) { this.p = { ...CONTACT, ...o }; this.set(karts); }
   set(karts) {
-    const n = karts.length, m = n * (n - 1) / 2; this.k = karts; this.n = n; this.own = new Uint8Array(n).fill(1); this.off = new Uint8Array(n); this.next = new Float64Array(m); this.on = new Uint8Array(m); this.last = new Float64Array(m).fill(-9); this.t0 = new Float64Array(m); this.vIn = new Float64Array(m); this.jSum = new Float64Array(m); this.step_ = 0;
+    const n = karts.length, m = n * (n - 1) / 2; this.k = karts; this.n = n; this.own = new Uint8Array(n).fill(1); this.off = new Uint8Array(n); this.next = new Float64Array(m); this.on = new Uint8Array(m); this.last = new Float64Array(m).fill(-9); this.t0 = new Float64Array(m); this.vIn = new Float64Array(m); this.jSum = new Float64Array(m); this.sep = new Uint8Array(m); this.step_ = 0;
     this.px = new Float64Array(m); this.py = new Float64Array(m); this.A = new Int8Array(m); this.B = new Int8Array(m); let q = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { this.A[q] = i; this.B[q] = j; q++; } this.m = m; this.ev = []; this.touch = new Uint8Array(n); this.fn = new Float64Array(n); this.count = 0; this.dmax = 0;
   }
   wake() { this.next.fill(0); }                              // after a kart has been put somewhere else
@@ -58,8 +60,8 @@ export class Contacts {
     for (let k = 0; k < NP; k++) { const px = ox + PX[k] * cr - PY[k] * sr; if (px > mx1 || px < mx0) continue; const py = oy + PX[k] * sr + PY[k] * cr; if (py > my1 || py < -my1) continue; const d = sdf(px, py); if (d >= 0) continue; const rx = PX[k] * ca - PY[k] * sa, ry = PX[k] * sa + PY[k] * ca; cAx[n] = rx; cAy[n] = ry; cBx[n] = rx - dx; cBy[n] = ry - dy; cnx[n] = GR[0] * cb - GR[1] * sb; cny[n] = GR[0] * sb + GR[1] * cb; cd[n] = -d; cmu[n] = P.mu + P.muTyre * wheelAt(PX[k]) * wheelAt(px); const e = d * d; s4 += e * e; n++; }
     const qx = dx * ca + dy * sa, qy = -dx * sa + dy * ca;
     for (let k = 0; k < NP; k++) { const px = qx + PX[k] * cr + PY[k] * sr; if (px > mx1 || px < mx0) continue; const py = qy - PX[k] * sr + PY[k] * cr; if (py > my1 || py < -my1) continue; const d = sdf(px, py); if (d >= 0) continue; const rx = PX[k] * cb - PY[k] * sb, ry = PX[k] * sb + PY[k] * cb; cBx[n] = rx; cBy[n] = ry; cAx[n] = rx + dx; cAy[n] = ry + dy; cnx[n] = -(GR[0] * ca - GR[1] * sa); cny[n] = -(GR[0] * sa + GR[1] * ca); cd[n] = -d; cmu[n] = P.mu + P.muTyre * wheelAt(PX[k]) * wheelAt(px); const e = d * d; s4 += e * e; n++; }
-    if (!n) { if (this.on[q] && KA.t - this.last[q] > .12) this.end(q, KA.t); return; }
-    const D = Math.sqrt(Math.sqrt(s4)), F = P.k * D * (1 + (D / P.d0) * (D / P.d0)), mA = KA.m || 219, mB = KB.m || 219, IA = KA.Iz || 26, IB = KB.Iz || 26, vax = a[3] * ca - a[4] * sa, vay = a[3] * sa + a[4] * ca, vbx = b[3] * cb - b[4] * sb, vby = b[3] * sb + b[4] * cb, wa = a[5], wb = b[5]; if (D > this.dmax) this.dmax = D;
+    const inside = dx * dx + dy * dy < 1; if (!n && !inside) { this.sep[q] = 0; if (this.on[q] && KA.t - this.last[q] > .12) this.end(q, KA.t); return; }
+    const D = Math.sqrt(Math.sqrt(s4)), F = P.k * D * (1 + (D / P.d0) * (D / P.d0)), mA = KA.m || 219, mB = KB.m || 219, IA = KA.Iz || 26, IB = KB.Iz || 26, vax = a[3] * ca - a[4] * sa, vay = a[3] * sa + a[4] * ca, vbx = b[3] * cb - b[4] * sb, vby = b[3] * sb + b[4] * cb, wa = a[5], wb = b[5]; if (D > this.dmax) this.dmax = D; if (inside || D > DEEP || this.sep[q]) { this.sep[q] = inside || D > .03 ? 1 : 0; this.part(q, i, j, KA, KB, dx, dy, ca, sa, cb, sb, vax, vay, vbx, vby, mA, mB, dt); return; }
     let sum = 0; for (let k = 0; k < n; k++) sum += cd[k] * cd[k] * cd[k]; let Jx = 0, Jy = 0, TA = 0, TB = 0, Jn = 0, vin = 0, cxS = 0, cyS = 0, slide = 0, mS = 0, wS = 0;
     for (let k = 0; k < n; k++) {
       const u = cd[k] / D, nx = cnx[k], ny = cny[k], rvx = vax - wa * cAy[k] - vbx + wb * cBy[k], rvy = vay + wa * cAx[k] - vby - wb * cBx[k], vn = rvx * nx + rvy * ny; if (-vn > vin) vin = -vn; const na = cAx[k] * ny - cAy[k] * nx, nb = cBx[k] * ny - cBy[k] * nx, mn = 1 / (1 / mA + 1 / mB + na * na / IA + nb * nb / IB), sh = cd[k] * cd[k] * cd[k] / sum, fe = F * u * u * u * dt, la = P.damp / (1 + (vn < 0 ? -vn : vn) / P.vd);
@@ -73,6 +75,12 @@ export class Contacts {
     if (!this.on[q]) { this.on[q] = 1; if (t - this.last[q] > .15) { this.t0[q] = t; this.vIn[q] = 0; this.jSum[q] = 0; } } this.last[q] = t; this.jSum[q] += Jn;
     if (vin > this.vIn[q] + (this.vIn[q] > 0 ? .35 : 0) && t - this.t0[q] < .6 || this.vIn[q] === 0) { const first = this.vIn[q] === 0; this.vIn[q] = Math.max(vin, 1e-6); if (vin > .15) this.report(q, i, j, KA, KB, rx, ry, dx, dy, vin, first, ca, sa, cb, sb, 1.3 * me * vin / Math.min(mA, mB), slide, wh); }
     const sc = clamp(slide / 5, 0, 1) * clamp(Jn / dt / 500, .1, 1); if (sc > (KA.rub || 0)) { KA.rub = sc; KA.rubV = slide; KA.rubY = -rx * sa + ry * ca > 0 ? 1 : -1; } if (sc > (KB.rub || 0)) { KB.rub = sc; KB.rubV = slide; KB.rubY = -(rx - dx) * sb + (ry - dy) * cb > 0 ? 1 : -1; }
+  }
+  // Two karts in each other much deeper than any crash can press them (22 cm at 27 m/s): somebody has put one there, the marshal or the network. The spring would throw them away; and exactly on top of each other every
+  // point lies on the other outline, depth 0, no force at all: they would drive on as one for ever (hence also: middles closer than 1 m). Instead they slide apart on the shortest way at walking pace, equal and opposite, until they are free
+  part(q, i, j, KA, KB, dx, dy, ca, sa, cb, sb, vax, vay, vbx, vby, mA, mB, dt) {
+    const x = dx * ca + dy * sa, y = -dx * sa + dy * ca, side = 2 * my1 - Math.abs(y) < mx1 - mx0 - Math.abs(x), g = side ? (y < 0 ? -1 : 1) : x < 0 ? -1 : 1, nx = side ? -sa * g : ca * g, ny = side ? ca * g : sa * g, vn = (vbx - vax) * nx + (vby - vay) * ny; let dv = APART - vn; dv = dv < 0 ? 0 : dv > 40 * dt ? 40 * dt : dv; const J = dv / (1 / mA + 1 / mB);
+    if (this.own[i]) this.push(KA, -J * nx / mA, -J * ny / mA, 0, ca, sa); if (this.own[j]) this.push(KB, J * nx / mB, J * ny / mB, 0, cb, sb); this.touch[i] = this.touch[j] = 1; this.count++; this.on[q] = 1; this.last[q] = KA.t; if (this.vIn[q] === 0) this.vIn[q] = 1e-6;
   }
   report(q, i, j, KA, KB, rx, ry, dx, dy, v, first, ca, sa, cb, sb, dv, vt, wheel) {
     const ax = rx * ca + ry * sa, ay = -rx * sa + ry * ca, ex = rx - dx, ey = ry - dy, bx = ex * cb + ey * sb, by = -ex * sb + ey * cb; if (v > KA.hitN) { KA.hitN = v; KA.hitX = ax; KA.hitY = ay; } if (v > KB.hitN) { KB.hitN = v; KB.hitX = bx; KB.hitY = by; }

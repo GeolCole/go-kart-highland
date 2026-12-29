@@ -32,7 +32,8 @@ const TAB = 118, PADX = 34, BAR = 20, BH = 172, TS = 58, CS = 36, MH = 232, CALL
 
 // what can be shown; each one has its own switch in the settings
 export const SHOW0 = { line: true, map: true, speed: true, place: true, laps: true, time: true, delta: false, pedals: false, calls: false, ghost: false, notes: false, fps: false };
-const shade = (c, on = true) => { c.shadowColor = on ? 'rgba(8,10,12,.62)' : 'transparent'; c.shadowBlur = on ? 14 : 0; c.shadowOffsetY = on ? 1 : 0; };
+let DEEP = false;      // on a phone the figures stand in the sky with only a thin veil behind them: a stronger shadow of their own
+const shade = (c, on = true) => { c.shadowColor = on ? DEEP ? 'rgba(8,10,12,.92)' : 'rgba(8,10,12,.62)' : 'transparent'; c.shadowBlur = on ? DEEP ? 18 : 14 : 0; c.shadowOffsetY = on ? 1 : 0; };
 
 export class Hud {
   constructor(root) {
@@ -42,13 +43,13 @@ export class Hud {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of [leftRaw, rightRaw]) for (let i = 0; i < q.n; i++) { x0 = Math.min(x0, q.x[i]); x1 = Math.max(x1, q.x[i]); y0 = Math.min(y0, q.y[i]); y1 = Math.max(y1, q.y[i]); } this.box = [x0, y0, x1, y1]; this.ms = MH / (y1 - y0); this.map.w = (x1 - x0) * this.ms + this.pad * 2; this.mapImg = null; this.mapCol = null; this.all = [this.speed, this.ped, this.time, this.delta, this.call, this.map, this.info, this.pop, this.place, this.lapL];
   }
   // ins = safe areas of a phone [top, right, bottom, left]; with touch buttons on the screen map and speed stand at the top left, away from the buttons. row = where the row of buttons at the top right begins (pixels from the left)
-  setTouch(on, row = 0) { if (!!this.tch !== on || on && row !== this.row) { this.tch = on; this.row = row; this.speed.key = null; if (this.args) this.resize(...this.args); } }
+  setTouch(on, row = 0) { if (!!this.tch !== on || on && row !== this.row) { this.tch = DEEP = on; this.row = row; this.speed.key = null; if (this.args) this.resize(...this.args); } }
   resize(w, h, dpr, user = 1, ins = [0, 0, 0, 0]) {
     const k = this.k = Math.min(w / 1920, h / 1080) * user, g = Math.round(50 * k), q = CALLK, [iT, iR, iB, iL] = ins, gl = g + iL, tc = this.tch, tb = tc ? this.row ? w - iR - this.row + 14 : 184 : 0; this.w = w; this.h = h; for (const l of this.all) l.size(l === this.call ? k * q : k, dpr); const P = (l, s) => { for (const e of ['left', 'right', 'top', 'bottom']) l.el.style[e] = ''; Object.assign(l.el.style, s); };
     const mw = tc ? this.map.w * k * .8 : 0; if (tc) { this.map.size(k * .8, dpr); P(this.map, { left: gl - this.pad * k + 'px', top: iT + g - this.pad * k + 'px' }); P(this.speed, { left: gl + 'px', top: iT + g + (MH * .8 - 14) * k + 'px' }); P(this.ped, { right: iR + tb + 14 + 'px', top: iT + g - 16 * k + 'px' }); } else { P(this.map, { left: gl - this.pad * k + 'px', bottom: iB * .6 + g - this.pad * k + 'px' }); P(this.speed, { right: .62 * g + iR + 'px', bottom: iB * .6 + .5 * g - 14 * k + 'px' }); P(this.ped, { right: .62 * g + iR + 'px', bottom: iB * .6 + .5 * g + 128 * k + 'px' }); }
     const x = gl + mw, y = iT + g; P(this.place, { left: x + 'px', top: y - 16 * k + 'px' }); P(this.lapL, { left: x + 'px', top: y + 92 * k + 'px' }); P(this.time, { left: x + 'px', top: y + 'px' }); P(this.delta, { left: x + 'px', top: y + (this.race ? 182 : 150) * k + 'px' }); this.args = [w, h, dpr, user, ins]; P(this.call, { left: (w - 846 * k * q) / 2 + 'px', top: (tc && this.row && (w + 846 * k * q) / 2 > this.row - 8 ? iT + 66 : g) + 'px' });      // the coach call goes under the row of buttons when it is too wide
     P(this.info, { right: g + iR + tb + 'px', top: iT + g + (tc ? 70 * k : 0) + 'px' }); P(this.pop, { left: (w - 720 * k) / 2 + 'px', top: g + 'px' });
-    this.root.style.setProperty('--k', k.toFixed(4)); this.mapImg = null; this.dpr = dpr;
+    this.root.style.setProperty('--k', k.toFixed(4)); this.root.style.setProperty('--tow', Math.round(w - 2 * (gl + 272 * k)) + 'px'); this.mapImg = null; this.dpr = dpr;      // --tow: so wide may a message be next to the speed at the top left of a phone
   }
   sx(x) { return this.pad + (x - this.box[0]) * this.ms; } sy(y) { return this.pad + MH - (y - this.box[1]) * this.ms; }
   drawMap(col) {                                            // quiet white ribbon; with coach calls on, the marks are coloured
@@ -59,17 +60,20 @@ export class Hud {
   }
   setRace(on) { if (this.race !== on) { this.race = on; if (this.args) this.resize(...this.args); } }
   // five red lamps; n = how many are lit, -1 = put the lights away
-  lights(n, go) { const e = this.lampEl; e.classList.toggle('on', n >= 0); e.classList.toggle('grn', !!go); [...e.children].forEach((q, i) => q.classList.toggle('r', i < n)); }
-  toast(t, ms = 2200) { this.toastEl.innerHTML = /^<span class="sy"/.test(t) ? t : `<span>${t}</span>`; this.toastEl.classList.add('on'); this.tOn = true; clearTimeout(this.tt); if (ms) this.tt = setTimeout(() => this.untoast(), ms); } untoast() { this.toastEl.classList.remove('on'); this.tOn = false; clearTimeout(this.tt); }
+  lights(n, go) { const e = this.lampEl; e.classList.toggle('on', this.lampOn = n >= 0); this.lower(); e.classList.toggle('grn', !!go); [...e.children].forEach((q, i) => q.classList.toggle('r', i < n)); }
+  // a line of text stands at the top in the sky, never across the hands or the kart; it moves down when a lap time, a call or the starting lights are there, and stays down until it has gone
+  lower() { const lo = this.popT > 0 || !!this.cOn || !!this.lampOn || !!this.tOn && !!this.tLo; if (lo !== this.tLo) { this.tLo = lo; this.toastEl.classList.toggle('lo', lo); } }
+  toast(t, ms = 2200) { this.lower(); this.toastEl.innerHTML = /^<span class="sy"/.test(t) ? t : `<span>${t}</span>`; this.toastEl.classList.add('on'); this.tOn = true; clearTimeout(this.tt); if (ms) this.tt = setTimeout(() => this.untoast(), ms); } untoast() { this.toastEl.classList.remove('on'); this.tOn = false; clearTimeout(this.tt); }
   review(html) { if (html) { this.revEl.innerHTML = html; this.revEl.classList.add('on'); } else this.revEl.classList.remove('on'); }
-  lap(t, sub, tone, secs = 4.2) { this.popV = { t, sub, tone }; this.popT = secs; } unpop() { this.popT = 0; }
+  lap(t, sub, tone, secs = 4.2) { this.popV = { t, sub, tone }; this.popT = secs; this.lower(); } unpop() { this.popT = 0; }
 
   // m: what the game knows this frame, m.show: the switches
   update(m, dt) {
     const v = m.show, none = m.hidden; this.root.style.opacity = none ? 0 : 1; if (none) return; if (this.speed.show(v.speed)) this.drawSpeed(m); if (this.ped.show(v.pedals)) this.drawPedals(m, v.speed); if (this.map.show(v.map)) this.drawKartMap(m, v.calls); if (this.time.show(v.time)) this.drawTime(m); if (this.delta.show(v.delta && (m.gaps ? m.gaps.length > 0 : m.dRef !== null || m.dBest !== null))) this.drawDelta(m); if (this.info.show(!!m.infoA)) this.drawInfo(m); if (this.place.show(!!v.place)) this.drawPlace(m); if (this.lapL.show(!!v.laps)) this.drawLaps(m); this.drawCall(m, v.calls);
     if (this.popT > 0) this.popT -= dt; if (this.pop.show(this.popT > 0)) this.drawPop();
+    this.lower(); const veil = !!this.tch && !!(v.map || v.speed || v.time || v.place || v.laps); if (veil !== this.tVeil) { /* on a phone map and times lie on a soft dark veil */ this.tVeil = veil; this.root.classList.toggle('veil', veil); }
   }
-  drawSpeed(m) { this.kmh = Math.abs(m.kmh - this.kmh) < .55 ? this.kmh : Math.round(m.kmh); const c = this.speed.begin(this.kmh); if (!c) return; shade(c); const y = 118, u = wid(c, 'km/h', 26, 600); if (this.tch) { const x = 144; txt(c, x, y, String(this.kmh), 112, 800, WHITE, 'right', true, -.03); txt(c, x + 12, y, 'km/h', 26, 600, 'rgba(255,255,255,.86)'); return; } txt(c, 330 - u, y, 'km/h', 26, 600, 'rgba(255,255,255,.86)'); txt(c, 330 - u - 14, y, String(this.kmh), 112, 800, WHITE, 'right', true, -.03); }
+  drawSpeed(m) { this.kmh = Math.abs(m.kmh - this.kmh) < .55 ? this.kmh : Math.round(m.kmh); const c = this.speed.begin(this.kmh); if (!c) return; shade(c); const y = 118, u = wid(c, 'km/h', 26, 600); if (this.tch) { const x = 144; txt(c, x, y, String(this.kmh), 112, 800, WHITE, 'right', true, -.03); txt(c, x + 13, y, 'km/h', 38, 700, 'rgba(255,255,255,.94)'); return; } txt(c, 330 - u, y, 'km/h', 26, 600, 'rgba(255,255,255,.86)'); txt(c, 330 - u - 14, y, String(this.kmh), 112, 800, WHITE, 'right', true, -.03); }
   drawPedals(m, sp) { // steering on top, throttle and brake below: slim bars
     void sp; const c = this.ped.begin(), W = 250, x0 = 330 - W; c.save(); shade(c); const bar = (y, h, v, col) => { c.fillStyle = 'rgba(255,255,255,.24)'; c.fillRect(x0, y, W, h); if (v > .003) { c.fillStyle = col; c.fillRect(x0, y, W * v, h); } }; bar(44, 9, m.thr, '#3f86dd'); bar(66, 9, m.brk, '#ee4447'); c.fillStyle = WHITE; c.fillRect(x0 + W * .2 - 1, 63, 2, 15); c.restore(); c.fillStyle = 'rgba(255,255,255,.24)'; c.fillRect(x0, 22, W, 3); c.fillStyle = WHITE; c.fillRect(x0 + W / 2 - 1, 17, 2, 13); const p = clamp(-m.wheel / 1.75, -1, 1), X = x0 + W / 2 + p * W / 2; c.save(); shade(c); c.beginPath(); c.arc(X, 23.5, 8, 0, 7); c.fillStyle = WHITE; c.fill(); c.restore();
   }

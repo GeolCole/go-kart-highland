@@ -18,7 +18,7 @@ export class Lobby {
     if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (this.st !== 'off') n.away(document.hidden); });
   }
   // ---------------------------------------------------------------- in and out
-  open(code = this.code) { this.A.ui.open('lobby'); if (this.st === 'off') this.join(code); }
+  open(code = this.code, link) { if (link) this.typed = 2; this.A.ui.open('lobby'); if (this.st === 'off') this.join(code); }
   async join(code = '') {
     const A = this.A; if (!this.net) this.make(); this.st = 'wait'; this.msg = 'Connecting'; this.draw(); const r = await this.net.join({ name: A.board.player() || 'Driver', look: A.look(), room: code }); if (this.st !== 'wait') return;
     if (r.ok) { this.st = 'on'; this.code = cleanCode(code); this.msg = ''; A.beep('select'); } else { this.st = 'off'; this.msg = WHY[r.why] || WHY.offline; } this.draw();
@@ -45,7 +45,7 @@ export class Lobby {
   draw() { const u = this.A.ui; if (u.page === 'lobby' || u.page === 'room') u.draw(); }
   headline() {
     const l = this.l; if (!l) return `<div class="h2 lcs">${this.msg || 'Not connected'}</div>`; if (this.lostT) return '<div class="h2 lcs">Connection lost. Trying again.</div>'; const n = l.people.length, p = l.phase; if (p === 'count') return `<div class="lcs lct"><b class="lcd">${mmss(this.net.left || 0)}</b><span>${this.me && this.me.ready ? 'to the qualifying lap' : 'to the race. Are you ready?'}</span></div>`;
-    return `<div class="h2 lcs">${p === 'quali' || p === 'grid' ? 'Qualifying is running.' : p === 'race' ? 'A race is running.' : p === 'result' ? 'The race is over.' : n === 1 ? l.code ? this.typed ? `Nobody else is in room ${l.code} yet. Is the code right?` : `Room ${l.code} is open. Tell the others the code.` : 'You are the first one here.' : `${n} drivers are here.`}</div>`;
+    return `<div class="h2 lcs">${p === 'quali' || p === 'grid' ? 'Qualifying is running.' : p === 'race' ? 'A race is running.' : p === 'result' ? 'The race is over.' : n === 1 ? l.code ? this.typed ? `Nobody else is in room ${l.code} ${this.typed === 2 ? 'at the moment. Wait here, or ask for a new link.' : 'yet. Is the code right?'}` : `Room ${l.code} is open. Tell the others the code.` : 'You are the first one here.' : `${n} drivers are here.`}</div>`;
   }
   order() { return this.net.standing().slice(0, 12).map(q => `<tr class="${q.me ? 'b' : ''}"><td>${q.place}</td><td><i style="background:${q.colour}"></i>${esc(q.name)}</td><td>${q.out ? 'out' : q.done ? 'finished' : q.place === 1 || q.gap === null ? '' : sgn(q.gap, 1)}</td></tr>`).join(''); }
   people() {

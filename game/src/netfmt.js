@@ -15,6 +15,8 @@ const clamp = (x, a, b) => x < a ? a : x > b ? b : x, whole = (x, a, b, d) => { 
 // ================================================================ text
 export const cleanName = (s) => String(s ?? '').normalize('NFKC').replace(/[^\p{L}\p{N} '\-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();     // the leaderboard's filter
 export const cleanLook = (s) => typeof s === 'string' && /^1[0-9a-z]{15,23}$/.test(s) ? s : '';                    // avatar.js encode()
+// The kart everybody has who has not chosen one: orange, number 48. In a room only one can look like that, the others get a colour and a number of their own (avatar.js: number, colour, second colour). STOCK = the end of encode(DEFAULT)
+export const LOOK0 = '105113c0140001480001', STOCK = LOOK0.slice(14), KARTS = [STOCK, ...['070901', '230401', '110601', '051101', '270201', '311001', '640801', '160501', '030104', '920701', '880301'].map(t => t.slice(0, 2) + (+t.slice(2, 4)).toString(36).padStart(2, '0') + t.slice(4))];
 export const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ';                      // no I, no O
 export const cleanCode = (s) => { const t = String(s ?? '').trim().toUpperCase(); return t.length === 4 && [...t].every(c => ABC.includes(c)) ? t : ''; };
 export const newCode = (rnd = Math.random) => { let s = ''; for (let i = 0; i < 4; i++) s += ABC[Math.floor(rnd() * 24) % 24]; return s; };
@@ -48,6 +50,7 @@ export { view as viewOf };
 // Whoever runs it gives `io`: now() ms, send(link, data), close(link, code, why), alarm(at | 0), save(state | null), tag(link, p), rnd(). `link` = one connection, any object.
 // Everything in `s` is plain data and survives a restart of the server. Times are server time in ms.
 // phases: lobby -> count (t1 = end) -> quali (t0 = start, t1 = latest end) -> grid (t1 = start of the race) -> race (t0, t1) -> result (t1 = end) -> lobby
+const wear = (q) => q.dye ? (q.look || LOOK0).slice(0, 14) + q.dye : q.look, kart = (q) => (wear(q) || LOOK0).slice(14), stock = (q) => (q.look || LOOK0).slice(14) === STOCK;       // the look the others see, its number and colours, has not chosen a kart
 export class Room {
   constructor(io, old) {
     this.io = io; this.link = new Map(); this.by = new Map(); this.seen = new Map(); this.S = new Float64Array(MAX); this.al = -1; this.n = { in: 0, state: 0, out: 0, bad: 0 }; this.tw = 0; this.tb = 0;
@@ -67,7 +70,9 @@ export class Room {
 
   text(l, o) { this.n.out++; this.io.send(l, JSON.stringify(o)); }
   all(o, but) { const t = JSON.stringify(o); for (const [p, l] of this.by) if (p !== but) { this.n.out++; this.io.send(l, t); } }
-  view() { const s = this.s; return { k: 'room', now: this.now, code: s.code, ph: s.ph, t0: s.t0, t1: s.t1, set: s.set, host: this.host(), sim: this.sim(), ppl: s.ppl.map(q => ({ p: q.p, name: q.name, look: q.look, ready: q.ready, on: q.on, abs: q.abs, slot: q.slot, best: q.best, help: q.help || 0, walls: q.walls || 0 })), ses: s.ses, last: s.last }; }
+  // no number and no colour twice: whoever has not chosen a kart gets a free one and keeps it, he only makes room for somebody who has chosen. Nobody changes while he is driving. (dye: null = none given yet, '' = the orange 48)
+  dye() { const P = this.s.ppl, has = (L, t, a) => L.some(x => kart(x).slice(a, a + 2) === t.slice(a, a + 2)), free = (L, t) => !has(L, t, 0) && !has(L, t, 2); for (const q of P) if (!stock(q)) q.dye = null; for (const q of P) { if (!stock(q) || q.slot >= 0) continue; const O = P.filter(x => x !== q), neu = q.dye == null; if (free(neu ? O : O.filter(x => !stock(x)), kart(q))) { q.dye = q.dye || ''; continue; } const c = KARTS.find(t => free(O, t)) || KARTS.find(t => !has(O, t, 2)) || STOCK; let n = c.slice(0, 2); for (let a = 12; has(O, n, 0) && a < 99; a++) n = String(a); q.dye = n + c.slice(2) === STOCK ? '' : n + c.slice(2); } }
+  view() { const s = this.s; return { k: 'room', now: this.now, code: s.code, ph: s.ph, t0: s.t0, t1: s.t1, set: s.set, host: this.host(), sim: this.sim(), ppl: s.ppl.map(q => ({ p: q.p, name: q.name, look: wear(q), ready: q.ready, on: q.on, abs: q.abs, slot: q.slot, best: q.best, help: q.help || 0, walls: q.walls || 0 })), ses: s.ses, last: s.last }; }
   push() { this.all(this.view()); this.io.save(this.s.ppl.length ? this.s : null); this.plan(); }
   // the next moment something happens without anybody sending a message
   plan() { const s = this.s; let at = Infinity; if (s.ph !== 'lobby') at = s.t1; if (s.ses && s.ses.te) at = Math.min(at, s.ses.te); for (const q of s.ppl) if (q.abs && q.gone) at = Math.min(at, q.gone + q.keep); for (const [, k] of this.link) if (!k.p) at = Math.min(at, k.at + RULES.hello); if (at === Infinity) at = 0; if (at) at = Math.max(Math.ceil(at), this.now + 5); if (at !== this.al) { this.al = at; this.io.alarm(at); } }
@@ -82,7 +87,7 @@ export class Room {
     const s = this.s; if (m.k === 'ready') { if (s.ph === 'result' && m.on) this.lobby(); if (s.ph !== 'lobby' && s.ph !== 'count' || q.ready === !!m.on) return; q.ready = !!m.on; this.count(now); this.push(); }
     else if (m.k === 'set') { if (q.p !== this.host() || this.busy() && s.ph !== 'result') return; s.set = { laps: whole(m.laps, 1, 10, s.set.laps), fill: whole(m.fill, 0, MAX, s.set.fill), level: LEVELS.includes(m.level) ? m.level : s.set.level, nohelp: typeof m.nohelp === 'boolean' ? m.nohelp : !!s.set.nohelp }; this.push(); }
     else if (m.k === 'go') { if (q.p === this.host() && q.ready && s.ph === 'count') { s.t1 = s.soon = Math.min(s.t1, now + RULES.now); s.hurry = 1; this.push(); } }
-    else if (m.k === 'look') { if (m.name !== undefined) q.name = this.unique(cleanName(m.name) || q.name, q); q.look = cleanLook(m.look) || q.look; q.help = whole(m.help, 0, 3, q.help); q.walls = whole(m.walls, 0, 2, q.walls); this.push(); }
+    else if (m.k === 'look') { if (m.name !== undefined) q.name = this.unique(cleanName(m.name) || q.name, q); q.look = cleanLook(m.look) || q.look; this.dye(); q.help = whole(m.help, 0, 3, q.help); q.walls = whole(m.walls, 0, 2, q.walls); this.push(); }
     else if (m.k === 'away') { q.hid = true; if (!q.abs) { this.off(q, now, true); this.count(now); this.push(); } }
     else if (m.k === 'here') { q.hid = false; if (q.abs) { q.abs = false; q.gone = 0; this.seen.set(q.p, now + 400); this.count(now); this.push(); } }
     else if (m.k === 'lap') this.lap(q, m, now);
@@ -91,8 +96,8 @@ export class Room {
   unique(n, me) { const has = (x) => this.s.ppl.some(q => q !== me && q.name.toLowerCase() === x.toLowerCase()); if (!has(n)) return n; for (let i = 2; i < 99; i++) { const t = `${n.slice(0, 13 - String(i).length).trim()} ${i}`; if (!has(t)) return t; } return n; }
   join(l, k, m, now) {
     const s = this.s; if (m.v !== PROTO) { this.text(l, { k: 'no', why: 'version' }); return this.io.close(l, CLOSE.version, 'version'); } const id = String(m.id ?? ''); if (!/^[\w\-]{8,40}$/.test(id) || k.p) return;
-    let q = s.ppl.find(x => x.id === id); if (q) { const o = this.by.get(q.p); if (o && o !== l) { this.text(o, { k: 'no', why: 'twice' }); this.io.close(o, CLOSE.twice, 'opened somewhere else'); this.link.delete(o); } q.on = true; if (m.name) q.name = this.unique(cleanName(m.name) || q.name, q); q.look = cleanLook(m.look) || q.look; q.help = whole(m.help, 0, 3, q.help); q.walls = whole(m.walls, 0, 2, q.walls); q.left = q.hid = false; if (!this.busy() || q.slot < 0) { q.abs = false; q.gone = 0; } else if (!q.abs) { q.abs = true; q.gone = now; q.keep = RULES.keep; } }         // back again. In a race his kart is handed over when his game says "here"
-    else { if (s.ppl.length >= MAX) { this.text(l, { k: 'no', why: 'full' }); return this.io.close(l, CLOSE.full, 'full'); } if (!s.ppl.length) s.set = { ...SET0 }; q = { p: ++s.np, id, name: '', look: cleanLook(m.look), help: whole(m.help, 0, 3, 0), walls: whole(m.walls, 0, 2, 0), ready: false, on: true, abs: false, hid: false, gone: 0, keep: RULES.keep, slot: -1, best: 0 }; q.name = this.unique(cleanName(m.name) || 'Driver', q); s.ppl.push(q); }
+    let q = s.ppl.find(x => x.id === id); if (q) { const o = this.by.get(q.p); if (o && o !== l) { this.text(o, { k: 'no', why: 'twice' }); this.io.close(o, CLOSE.twice, 'opened somewhere else'); this.link.delete(o); } q.on = true; if (m.name) q.name = this.unique(cleanName(m.name) || q.name, q); q.look = cleanLook(m.look) || q.look; this.dye(); q.help = whole(m.help, 0, 3, q.help); q.walls = whole(m.walls, 0, 2, q.walls); q.left = q.hid = false; if (!this.busy() || q.slot < 0) { q.abs = false; q.gone = 0; } else if (!q.abs) { q.abs = true; q.gone = now; q.keep = RULES.keep; } }         // back again. In a race his kart is handed over when his game says "here"
+    else { if (s.ppl.length >= MAX) { this.text(l, { k: 'no', why: 'full' }); return this.io.close(l, CLOSE.full, 'full'); } if (!s.ppl.length) s.set = { ...SET0 }; q = { p: ++s.np, id, name: '', look: cleanLook(m.look), help: whole(m.help, 0, 3, 0), walls: whole(m.walls, 0, 2, 0), ready: false, on: true, abs: false, hid: false, gone: 0, keep: RULES.keep, slot: -1, best: 0 }; q.name = this.unique(cleanName(m.name) || 'Driver', q); s.ppl.push(q); this.dye(); }
     k.p = q.p; this.by.set(q.p, l); this.io.tag(l, q.p); this.seen.set(q.p, now); this.text(l, { k: 'hi', p: q.p, now }); if (this.busy() && now > s.t0) this.text(l, this.way()); this.count(now); this.push();
   }
   closed(l) { const k = this.link.get(l); this.link.delete(l); if (!k || !k.p || this.by.get(k.p) !== l) return; this.by.delete(k.p); const q = this.who(k.p); if (q) { this.off(q, this.now); this.count(this.now); this.push(); } }
@@ -107,11 +112,11 @@ export class Room {
     if (!rd.length) { s.ph = 'lobby'; s.t0 = s.t1 = s.soon = 0; s.hurry = 0; return; } if (s.ph === 'lobby') { s.ph = 'count'; s.t0 = now; s.t1 = now + RULES.count; s.soon = 0; s.hurry = 0; }
     if (s.hurry) return; if (act.length > 1 && act.every(q => q.ready)) { if (!s.soon) s.soon = Math.min(s.t0 + RULES.count, now + RULES.soon); s.t1 = s.soon; } else { s.soon = 0; s.t1 = s.t0 + RULES.count; }              // somebody new arrives: back to the two minutes
   }
-  lobby() { const s = this.s; s.ph = 'lobby'; s.t0 = s.t1 = s.soon = 0; s.ses = null; for (const q of s.ppl) { q.slot = -1; q.ready = false; if (q.on) { q.abs = !!q.hid; q.gone = 0; } } s.ppl = s.ppl.filter(q => !q.left && (q.on || this.now - q.gone < q.keep)); }
+  lobby() { const s = this.s; s.ph = 'lobby'; s.t0 = s.t1 = s.soon = 0; s.ses = null; for (const q of s.ppl) { q.slot = -1; q.ready = false; if (q.on) { q.abs = !!q.hid; q.gone = 0; } } s.ppl = s.ppl.filter(q => !q.left && (q.on || this.now - q.gone < q.keep)); this.dye(); }
   start(now) {
     const s = this.s, R = s.ppl.filter(q => q.on && q.ready); if (!R.length) return this.lobby(); R.sort((a, b) => (a.best || 1e9) - (b.best || 1e9) || a.p - b.p);                // the quicker ones first, so that nobody has to pass in his qualifying lap
     const n = clamp(s.set.fill, R.length, MAX); s.nr = s.nr % 65535 + 1; s.last = null; for (const q of s.ppl) { q.slot = -1; q.ready = false; } R.forEach((q, i) => { q.slot = i; });
-    s.ses = { n: s.nr, mode: 'quali', seed: 1 + Math.floor(this.io.rnd() * 9e5), laps: s.set.laps, level: s.set.level, nohelp: !!s.set.nohelp, count: n, karts: R.map(q => ({ p: q.p, name: q.name, look: q.look })), grid: null, lap: Array.from({ length: n }, () => []), fin: new Array(n).fill(0), pen: new Array(n).fill(0), out: new Array(n).fill(0), te: 0, q: null };
+    s.ses = { n: s.nr, mode: 'quali', seed: 1 + Math.floor(this.io.rnd() * 9e5), laps: s.set.laps, level: s.set.level, nohelp: !!s.set.nohelp, count: n, karts: R.map(q => ({ p: q.p, name: q.name, look: wear(q) })), grid: null, lap: Array.from({ length: n }, () => []), fin: new Array(n).fill(0), pen: new Array(n).fill(0), out: new Array(n).fill(0), te: 0, q: null };
     s.ph = 'quali'; s.t0 = now + RULES.lead; s.t1 = s.t0 + RULES.quali; this.begin(s.t0);
   }
   begin(t0) { for (const q of this.s.ppl) { this.seen.set(q.p, t0 + 700); if (q.abs && q.slot >= 0) q.gone = Math.max(q.gone, t0); } this.S.fill(-600); this.tb = 0; }

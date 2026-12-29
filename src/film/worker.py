@@ -14,6 +14,7 @@ def sync():
     if git('fetch','-q','--depth','1','origin','claude/film-assets') is None: return None
     m=json.loads(sh(['git','show','FETCH_HEAD:manifest.json'],cwd=A.repo).stdout); n=0
     for f in m['files']:
+        if A.id>12 and not f['path'].startswith('farm/') and f['path']!='film/farmjob.py': continue      # machines above 12 only test the game
         if have.get(f['path'])==f['sha'] and os.path.exists(R+f['path']): continue
         d=b''.join(subprocess.run(['git','cat-file','blob','FETCH_HEAD:parts/'+p],cwd=A.repo,capture_output=True).stdout for p in f['parts'])
         if not f['raw']: d=zstandard.ZstdDecompressor().decompressobj().decompress(d)

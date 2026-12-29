@@ -67,6 +67,18 @@ export const WET = {
   pool: .40,                 // grip lost where puddle() = 1. Assumption: no aquaplaning at 48 km/h, but no dry contact either
   push: .5 * 1000 * .16 * .7 // N per (m/s)2 and metre of depth for one wheel: half of water density x tyre width x .7. Estimate
 };
+// The state of the ground wheel by wheel: k.road = a Ground (src/ground.js) or anything with dry, pool and wheel(x, y, out). Film, hollows and snow under every single wheel, all of it as share of the dry grip in the same place, never more than 1.
+// Without a road, or while it is dry, nothing of this is worked out and every number stays what it was. "given" = WEATHER.md, section 3 (assumptions of the team, nothing of it is measured)
+export const ROAD = {
+  soak: .10,                 // dark concrete whose film has gone. Given: .90 left
+  f1: .48, f2: .16, full: .4,  // film of u x .4 mm takes f1 u - f2 u2: .1 mm leaves .79, .2 mm .70, .4 mm and more .58. Given: .80, .70, .58
+  sheen: .12,                // film (mm) from which rubber is slippery and pores drain (WET.line, WET.rough, WET.asph, WET.lawn, WET.paint count fully)
+  curve: .15,                // film (mm) from which the tyre curve is the soft one for rain (WET.c, WET.slip)
+  snow: .34, packed: .28, slush: .45, deep: .4,   // loose, pressed, melting snow; from this depth (cm) on the tyre does not feel the concrete any more. Given
+  sc: 1.15, ss: 1.5,         // tyre curve on snow: a sliding tyre keeps 97 % and more of its peak, the peak comes at one and a half times the slip. Assumption: slides are long and slow and can be caught
+  drag: 20,                  // N per wheel and cm of loose snow; pressed snow a quarter of it, melting snow a third more; the rear wheels run in the tracks of the front ones: half. Given: 60 N at 3 cm
+  foot: 1,                   // the brake pedal is measured in what the tyres can hold: the same trigger that just does not lock in the dry does not lock in the rain either. 0 = the pedal presses as hard as in the dry. Judgement: thumbs feel no pedal
+};
 let pools = null;            // puddle(x, y) -> 0..1, world metres. Set once by whoever draws the puddles; physics and picture then agree
 export const setPuddles = (fn) => { pools = fn || null; };
 const NREF = m * G / 4, FMAX = thrust(0), KC = FMAX / (STALL * STALL - P4.nC * P4.nC), ACK = .375 / WB;
@@ -110,13 +122,14 @@ export class Kart {
     this.par = Object.assign({}, P4, opt.p4 || null); this.live = Object.assign({ bF: 0, bR: 0 }, this.par); this.wet_ = 0; this.pool = new Float64Array(4); this.wX = 0; this.wM = 0; this.z = new Float64Array(9); this.q = new Float64Array(9); this.x = new Float64Array(NX); this.xs = new Float64Array(NX); this.xq = new Float64Array(NX); this.k1 = new Float64Array(9); this.k2 = new Float64Array(9); this.k3 = new Float64Array(9); this.k4 = new Float64Array(9); /* k2..k4: not used here, physics.js has them */ this.e1 = new Float64Array(NX); this.e2 = new Float64Array(NX); this.e3 = new Float64Array(NX); this.e4 = new Float64Array(NX); this.ze = new Float64Array(5).fill(NaN); this.d1 = new Float64Array(NX); this.d2 = new Float64Array(NX); this.qs = { y: new Float64Array(3), f: new Float64Array(3), g: new Float64Array(3), J: new Float64Array(9), ok: 0, lock: 0, near: false, u: 0, v: 0, r: 0, s: 0, b: 0, t: 0, w: 0, m: 0 };
     this.o = new Float64Array(16);                         // af, ar, Fx, Yf, Yr, Nf, Nr, lock, axBody, ayBody, D, capR
     this.N = new Float64Array(4); this.FX = new Float64Array(4); this.FY = new Float64Array(4); this.mu4 = new Float64Array(4).fill(1); this.lb = new Float64Array(4).fill(1); this.S4 = new Float64Array(4); this.cS = Float64Array.of(1, 1); this.sS = new Float64Array(2); this.yw = Float64Array.of(this.par.tf / 2, -this.par.tf / 2, this.par.tr / 2, -this.par.tr / 2);
-    this.jk = 0; this.cam = 1; this.at = 0; this.fuel = 0; this.lean = 0; this.fb = 0; this.sg = 1; this.shut = 1; this.sc = 1; this.over = 0; this.w4_ = [0, 1, 2, 3].map(() => ({ slip: 0, angle: 0, ratio: 0, load: 0, lift: 0, spin: 0, slide: 0, speed: 0, wet: 0, grip: 1, fx: 0, fy: 0 })); this.wheelA = new Float64Array(4); this.steerTorque = 0;
+    this.jk = 0; this.cam = 1; this.at = 0; this.fuel = 0; this.lean = 0; this.fb = 0; this.sg = 1; this.shut = 1; this.sc = 1; this.over = 0; this.w4_ = [0, 1, 2, 3].map(() => ({ slip: 0, angle: 0, ratio: 0, load: 0, lift: 0, spin: 0, slide: 0, speed: 0, wet: 0, grip: 1, fx: 0, fy: 0, film: 0, pool: 0, snow: 0 })); this.wheelA = new Float64Array(4); this.steerTorque = 0;
     this.loc = new Locator(); this.cmd = { steer: 0, thr: 0, brk: 0 }; this.grip = opt.grip || 1; this.steerRate = opt.steerRate || 4; this.steerLag = opt.steerLag || .03;
     this.m = opt.mass || m; const qm = this.m / m; this.Iz = Iz + .07 * (this.m - m); this.nr0 = Nr0 * qm; this.nf0 = Nf0 * qm; this.cd = 1;      // weight of kart and driver, share of the air drag (slipstream)
     this.muF = 1; this.muR = 1; this.crF = 0; this.crR = 0; this.t = 0; this.steps = 0;
     this.prev = new Float64Array(9); this.rpm = IDLE; this.wsR = 0; this.spin = new Float64Array(4); this.spinPrev = new Float64Array(4);
     this.hit = 0; this.hitX = 0; this.hitY = 0; this.hitN = 0; this.jx = 0; this.jy = 0; this.jw = 0; this.scrape = 0; this.contact = 0; this.contactSide = 0; this.nHits = 0;
     this.roll = 0; this.pitch = 0; this.rollV = 0; this.pitchV = 0; this.axf = 0; this.ayf = 0; this.walls = opt.walls !== false; this.muW = opt.muW ?? MU_WALL; this.wW = opt.wW ?? WWALL; this.lW = opt.lW ?? LWALL; this.touch = new Uint8Array(2 * NB); this.any = new Uint8Array(2); this.dent = { x: 0, y: 0, nx: 1, ny: 0, d: 0, v: 0 }; this.nC = 0; this.nT = 0; this.fnow = 0; this.dDeep = 0; this.dX = 0; this.dY = 0; this.dNx = 1; this.dNy = 0; this.tHit = -9; this.fy = opt.fy ?? .3; this.rev = 0; this.lawn = 0;
+    this.road = opt.road || null; this.off = 0; this.damp = 0; this.foot = 1; this.sX = 0; this.sM = 0; this.film = new Float64Array(4); this.snow = new Float64Array(4); this.sh = new Float64Array(4); this.uo = { film: 0, pool: 0, snow: 0, packed: 0, soak: 0, slush: 0 };      // off = 1 while the ground is not dry, damp = how wet belt and wheels are then; foot: ROAD; sX, sM = drag of the snow
     this.tune(clamp(opt.wet || 0, 0, 1)); this.reset(0, 0);
   }
   // tyre numbers for the present wetness
@@ -183,7 +196,7 @@ export class Kart {
         FX[i] = fx; FY[i] = fy; S4[i] = e; S += fx; Fy += fy; Mz += -b * fy - yw[i] * fx;
       } Fx += S; }
     // --- body
-    const dir = clamp(u * 3.3333, -1, 1), Da = .5 * rho * CdA * this.cd * u * (u < 0 ? -u : u), Rr = (crr * M * G + this.crF * this.nf0 + this.crR * this.nr0) * dir; Fx -= Rr; let ex = Fx - Da; if (this.wX > 0) { const q = u * (u < 0 ? -u : u); ex -= this.wX * q; Mz += this.wM * q; } if (this.rev) ex -= 330 * clamp((u + 1.25) * 2.5, 0, 1);      // rolled back by hand after a nose-in stop
+    const dir = clamp(u * 3.3333, -1, 1), Da = .5 * rho * CdA * this.cd * u * (u < 0 ? -u : u), Rr = (crr * M * G + this.crF * this.nf0 + this.crR * this.nr0) * dir; Fx -= Rr; let ex = Fx - Da; if (this.wX > 0) { const q = u * (u < 0 ? -u : u); ex -= this.wX * q; Mz += this.wM * q; } if (this.sX > 0) { ex -= this.sX * dir; Mz += this.sM * dir; } if (this.rev) ex -= 330 * clamp((u + 1.25) * 2.5, 0, 1);      // rolled back by hand after a nose-in stop
     D[0] = (ex + M * r * v) / (M + p.mW); D[1] = Fy / M - r * u; D[2] = Mz / this.Iz; this.Fx_ = Fx; this.Fy_ = Fy; this.Dr = Da + Rr;
     // --- rear axle and engine
     const fe = this.engine(ve, this.at), B = this.fb; let f, I;
@@ -195,7 +208,7 @@ export class Kart {
   }
   // front wheels: Ackermann, left and right; twist of the frame by the lock
   lockTo(de) { const t = Math.tan(de), e = ACK * t, tl = t / (1 - e), tr = t / (1 + e), cl = 1 / Math.sqrt(1 + tl * tl), cr = 1 / Math.sqrt(1 + tr * tr); this.cS[0] = cl; this.sS[0] = tl * cl; this.cS[1] = cr; this.sS[1] = tr * cr; this.jk = this.par.jack * de; const c = de * de * (this.par.kc / .09); this.cam = c > .3 ? .7 : 1 - c; }
-  brake(ab) { let q = ab * ab * ab; q *= q; return FLOCK * ab * (.99 + .36 * q * q) * this.m / m; }              // linear in the pedal up to about 85 %, a third more than the tyres can take at full pedal: that locks the axle at once
+  brake(ab) { let q = ab * ab * ab; q *= q; return FLOCK * ab * (.99 + .36 * q * q) * this.m / m * this.foot; }              // linear in the pedal up to about 85 %, a third more than the tyres can take at full pedal: that locks the axle at once
 
   // Steady-state form of the same equations for a nine-number state (as in physics.js): what are the accelerations if tyres, axle speed and loads have settled? For line planners and tests.
   // Unknown are axle speed, roll moment and forward load transfer (y): Newton with a kept slope matrix, started from the last answer when the question is nearly the same.
@@ -273,6 +286,7 @@ export class Kart {
 
   // ---------------------------------------------------------------- the ground under each wheel
   surface(now = 0) {
+    const R = this.road; if (R && !(R.dry && !(R.pool > 0))) return this.under(R, now); if (this.off) this.dryOut();
     const p = this.par, L = this.loc, z = this.z, i = L.i, hx = Math.cos(z[2]), hy = Math.sin(z[2]), c = hx * thx[i] + hy * thy[i], s = hy * thx[i] - hx * thy[i], mu = this.mu4, g = this.grip, open = L.over > -1.6, W = this.wet_, P = this.pool, wet = W > 0; let l = 0, lf = 0, lr = 0, mf = 0, mr = 0, X = 0, M = 0;
     for (let w = 0; w < 4; w++) {
       const off = XW[w] * s + this.yw[w] * c, e = L.e + off; let k = this.gripAt(e), q = 0; if (open) { const n = L.n + off, A = surfaceAt(L.c, n + .07), B = surfaceAt(L.c, n - .07); q = ((A === 2) + (B === 2)) / 2; const h = ((A === 1) + (B === 1)) / 2, r = ((A === 3) + (B === 3)) / 2; k = (h * p.asph * (1 + (WET.asph - 1) * W) + r * (1 + (WET.paint - 1) * W) + (1 - h - q - r)) * k + q * p.lawnMu * (1 + (WET.lawn - 1) * W); }
@@ -281,6 +295,34 @@ export class Kart {
     }
     this.lawn = l / 4; this.crF = p.lawnCr * lf / 2; this.crR = p.lawnCr * lr / 2; this.muF = mf / 2; this.muR = mr / 2; this.wX = X; this.wM = M;
   }
+  // the same with the state of the ground wheel by wheel. All of it goes into mu4 (share of the grip on the clean dry line); the numbers of the tyre keep their dry size and only the curve gets softer, front and rear for themselves
+  under(R, now) {
+    const p = this.par, L = this.loc, z = this.z, i = L.i, hx = Math.cos(z[2]), hy = Math.sin(z[2]), c = hx * thx[i] + hy * thy[i], s = hy * thx[i] - hx * thy[i], mu = this.mu4, g = this.grip, open = L.over > -1.6, P = this.pool, o = this.uo, T = ROAD, F = this.film, S = this.snow, C = this.sh, m4 = this.m / m; let l = 0, lf = 0, lr = 0, mf = 0, mr = 0, X = 0, M = 0, Q = 0, N = 0, f0 = 0, f1 = 0, s0 = 0, s1 = 0, D = 0;
+    if (!this.off) { this.off = 1; if (this.wet_ > 0) this.tune(0); } this.wet_ = 0;
+    for (let w = 0; w < 4; w++) {
+      const off = XW[w] * s + this.yw[w] * c, e = L.e + off, d = e < 0 ? -e : e; R.wheel(z[0] + XW[w] * hx - this.yw[w] * hy, z[1] + XW[w] * hy + this.yw[w] * hx, o); const fi = o.film, sn = o.snow, u = fi < T.full ? fi / T.full : 1, k0 = o.soak + fi * 20, da = k0 < 1 ? k0 : 1, W = fi < T.sheen ? fi / T.sheen : 1, r = 1 - sst(d, WET.l0, WET.l1); let q = 0;
+      // concrete: dust is gone when it is damp, the rubbered line is the slippery part as soon as water stands on it
+      let k = (1 - p.dust * (1 - da) * sst(d, p.d0, p.d1)) * (1 - T.soak * o.soak - u * (T.f1 - T.f2 * u)) * (1 + W * (WET.rough * (1 - r) - WET.line * r));
+      if (open) { const n = L.n + off, A = surfaceAt(L.c, n + .07), B = surfaceAt(L.c, n - .07), h = ((A === 1) + (B === 1)) / 2, t = ((A === 3) + (B === 3)) / 2; q = ((A === 2) + (B === 2)) / 2; k = (h * p.asph * (1 + (WET.asph - 1) * W) + t * (1 + (WET.paint - 1) * W) + (1 - h - q - t)) * k + q * p.lawnMu * (1 + (WET.lawn - 1) * da); }
+      k *= 1 - WET.pool * o.pool; const y = w < 2 ? 1 : .5, dr = WET.push * (fi * .001 + WET.deep * o.pool) * y; X += dr; M += this.yw[w] * dr; let b = 0;
+      // snow: the deeper, the less the concrete below counts
+      if (sn > 0) { b = sst(sn, 0, T.deep); let t = T.snow + (T.packed - T.snow) * o.packed; t += (T.slush - t) * o.slush; if (t < k) k += (t - k) * b; const f = T.drag * sn * (1 - .75 * o.packed) * (1 + .33 * o.slush) * y * m4; Q += f; N += this.yw[w] * f; }
+      F[w] = fi; S[w] = sn; P[w] = o.pool; D += .25 * da; const cw = fi < T.curve ? fi / T.curve : 1; if (w < 2) { f0 += .5 * cw; s0 += .5 * b; } else { f1 += .5 * cw; s1 += .5 * b; }
+      mu[w] += (g * k - mu[w]) * (now ? 1 : .35); l += q; if (w < 2) { lf += q; mf += k; } else { lr += q; mr += k; }
+    }
+    this.lawn = l / 4; this.crF = p.lawnCr * lf / 2; this.crR = p.lawnCr * lr / 2; this.muF = mf / 2; this.muR = mr / 2; this.wX = X; this.wM = M; this.sX = Q; this.sM = N; this.damp = D;
+    const ft = 1 - T.foot * (1 - (mr < 2 ? mr / 2 : 1)); this.foot += (ft - this.foot) * (now ? 1 : .35);
+    if (now || Math.abs(f0 - C[0]) + Math.abs(f1 - C[1]) + Math.abs(s0 - C[2]) + Math.abs(s1 - C[3]) > .004) { C[0] = f0; C[1] = f1; C[2] = s0; C[3] = s1; this.curve(f0, f1, s0, s1); }
+  }
+  // tyre curve for film (a, b) and snow (c, d), 0 .. 1, front and rear; peak friction stays the dry one
+  curve(a, b, c, d) {
+    const p = this.par, q = this.live, T = ROAD, sf = (1 + (WET.slip - 1) * a) * (1 - c) + T.ss * c, sr = (1 + (WET.slip - 1) * b) * (1 - d) + T.ss * d; q.pF = p.pF * sf; q.pR = p.pR * sr; q.pX = p.pX * sr; q.sF = p.sF * sf; q.sR = p.sR * sr; q.sX = p.sX * sr;
+    q.cF = p.cF + (WET.c - p.cF) * a; q.cF += (T.sc - q.cF) * c; q.cR = p.cR + (WET.c - p.cR) * b; q.cR += (T.sc - q.cR) * d; q.bF = Math.tan(Math.PI / 2 / q.cF); q.bR = Math.tan(Math.PI / 2 / q.cR);
+  }
+  dryOut() { this.off = 0; this.damp = 0; this.foot = 1; this.sX = this.sM = 0; this.film.fill(0); this.snow.fill(0); this.sh.fill(0); this.tune(this.wet_); }
+  // how much of the dry grip there is now (0..1, mean of the four wheels), and how much more slip the front tyres need for their peak (1 .. 1.5). Exactly 1 on a dry track: gripAngle(u, k.grip * k.hold), PEAK * k.late
+  get hold() { const M = this.mu4; if (!this.off) return this.wet_ > 0 ? 1 + (WET.mu - 1) * this.wet_ : 1; const h = (M[0] + M[1] + M[2] + M[3]) / (4 * this.grip); return h < 1 ? h : 1; }
+  get late() { return this.live.pF / this.par.pF; }
   // grip of the concrete at a distance from the racing line (m), 1 = clean and dry on the line; tyre and depth of water are separate. For planners: k.mu4.fill(k.gripAt(e)) before k.deriv
   gripAt(e) { const p = this.par, d = e < 0 ? -e : e, W = this.wet_, k = 1 - p.dust * (1 - W) * sst(d, p.d0, p.d1); if (W === 0) return k; const r = sst(d, WET.l0, WET.l1); return k * (1 + W * (WET.rough * r - WET.line * (1 - r))); }
   ground() {
@@ -328,7 +370,7 @@ export class Kart {
       const vx = z[3] * hx - z[4] * hy - z[5] * ry, vy = z[3] * hy + z[4] * hx + z[5] * rx, vn = vx * nx + vy * ny, rn = rx * ny - ry * nx, me = 1 / (1 / m + rn * rn / Iz);
       if (!T[off + i]) { T[off + i] = 1; if (!soft && vn < 0) { if (-vn > this.hitN) { this.hitN = -vn; this.hitX = bx[i]; this.hitY = by[i]; } if (vn < -.8 && this.t - this.tHit > .3) { this.nHits++; this.tHit = this.t; } } }
       const w = soft ? 6 : this.wW, jn = me * share * w * w * pen * (1 - (soft ? .8 : this.lW) * vn) * DT; if (jn <= 0) { this.nC++; continue; }
-      const tx = -ny, ty = nx, rt = rx * ty - ry * tx, vt = vx * tx + vy * ty; let jt = -vt / (1 / m + rt * rt / Iz) * .5; const lim = (soft ? .6 : this.muW * (1 + (WET.belt - 1) * this.wet_)) * jn; jt = jt < -lim ? -lim : jt > lim ? lim : jt;
+      const tx = -ny, ty = nx, rt = rx * ty - ry * tx, vt = vx * tx + vy * ty; let jt = -vt / (1 / m + rt * rt / Iz) * .5; const lim = (soft ? .6 : this.muW * (1 + (WET.belt - 1) * (this.wet_ + this.damp))) * jn; jt = jt < -lim ? -lim : jt > lim ? lim : jt;
       const Jx = jn * nx + jt * tx, Jy = jn * ny + jt * ty, dvx = Jx / m, dvy = Jy / m, du = dvx * hx + dvy * hy, dv = -dvx * hy + dvy * hx, dw = (rn * jn + this.fy * rt * jt) / Iz; z[3] += du; z[4] += dv; z[5] += dw; this.jx += du; this.jy += dv; this.jw += dw;
       this.nC++; this.contact = 1; this.contactSide = W.side; const f = jn / m / DT; if (!soft) { this.fnow += f; this.scrape = Math.max(this.scrape, clamp(Math.abs(vt) / 6, 0, 1) * clamp(f / 2.5, .15, 1)); }
       if (pen > deep) { deep = pen; stop = soft; ppx = nx; ppy = ny; if (!soft) { this.dDeep = pen; this.dX = px + nx * pen; this.dY = py + ny * pen; this.dNx = nx; this.dNy = ny; } }
@@ -350,7 +392,7 @@ export class Kart {
     const z = this.z, x = this.x, W = this.w4_, p = this.par, u = z[3], v = z[4], r = z[5];
     for (let i = 0; i < 4; i++) {
       const q = W[i], f = i < 2, vx = u - r * this.yw[i], vy = v + XW[i] * r, c = f ? this.cS[i] : 1, s = f ? this.sS[i] : 0, px = vx * c + vy * s, py = vy * c - vx * s, V = Math.hypot(px, py), w = f ? px : x[3];
-      q.slip = this.S4[i]; q.angle = V > .3 ? Math.atan2(-py, Math.abs(px)) : 0; q.ratio = f ? 0 : clamp((w - px) / Math.max(Math.abs(px), Math.abs(w), .5), -1, 1); q.slide = Math.hypot(py, w - px); q.load = this.N[i]; q.spin = this.spin[i]; q.grip = this.mu4[i]; q.speed = Math.abs(w); q.wet = this.wet_ > 0 ? Math.min(1, .25 * this.wet_ + .75 * this.pool[i]) : 0; q.fx = f ? 0 : this.FX[i]; q.fy = this.FY[i];
+      q.slip = this.S4[i]; q.angle = V > .3 ? Math.atan2(-py, Math.abs(px)) : 0; q.ratio = f ? 0 : clamp((w - px) / Math.max(Math.abs(px), Math.abs(w), .5), -1, 1); q.slide = Math.hypot(py, w - px); q.load = this.N[i]; q.spin = this.spin[i]; q.grip = this.mu4[i]; q.speed = Math.abs(w); q.wet = this.wet_ > 0 ? Math.min(1, .25 * this.wet_ + .75 * this.pool[i]) : this.off ? Math.min(1, .625 * this.film[i] + .75 * this.pool[i]) : 0; q.film = this.film[i]; q.pool = this.off ? this.pool[i] : 0; q.snow = this.snow[i]; q.fx = f ? 0 : this.FX[i]; q.fy = this.FY[i];
       q.lift = i === 2 && this.over > 0 || i === 3 && this.over < 0 ? Math.min(.03, Math.abs(this.over) / p.kphi * p.tr) : 0;
     } return W;
   }

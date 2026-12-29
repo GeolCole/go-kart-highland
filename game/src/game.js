@@ -7,7 +7,7 @@ import { Driver } from './driver.js';
 import { LapRec, review, section, SEC, F, STRIDE } from './coach.js';
 import { PARK, wayOut, wayIn } from './pit.js';
 
-export const TARGETS = [[Math.round(LAP * 10) / 10, 'The perfect lap'], [49.6, 'An experienced driver'], [50.5, 'A good lap'], [52, 'A decent lap']];
+export const TARGETS = [[48.173, 'The real track record'], [Math.round(LAP * 10) / 10, 'Perfect lap of the computer driver'], [49.6, 'An experienced driver'], [50.5, 'A good lap'], [52, 'A decent lap']];
 export const MARKS = []; for (const a of ACT) { MARKS.push({ s: a.lift, k: 'lift', a }); if (a.on !== undefined) MARKS.push({ s: a.on, k: 'brake', a }); MARKS.push({ s: a.press, k: 'full', a }); }
 const act = (i) => ACT[i];
 export const CORNERS = [

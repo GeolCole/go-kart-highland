@@ -37,8 +37,10 @@ export class Tune {
   size(rs) { this.rs = rs; this.o.size(); }
   to(lv, rs = 1) { this.rs = rs; this.o.set(PHONE_LEVELS[lv]); this.o.size(); }
   keep() { const m = this.m; m.lv = Math.max(0, PHONE_LEVELS.indexOf(this.o.level())); m.rs = this.rs; m.ok = !!(this.room.pit && this.room.out && this.cap > 50); if (this.o.save) this.o.save({ ...m }); }
-  // fps: mean of the last half second. at: pit, out (the way out of the pits, the game drives), drive, or '' (other pages: no measuring)
-  tick(fps, at) { if (this.phone) this.small(fps, at); else this.big(fps, at === 'out' ? 'drive' : at); }
+  // fps: mean of the last half second. at: pit, out (the way out of the pits, the game drives), drive, wait (something is being loaded or the screen is dark), or '' (other pages: no measuring)
+  tick(fps, at) { if (!this.phone) this.big(fps, at === 'out' ? 'drive' : at === 'wait' ? '' : at); else if (at === 'wait') this.rest(); else this.small(fps, at); }
+  // what is measured meanwhile says nothing about the graphics: a running test goes on afterwards and counts anew
+  rest() { this.far = 0; if (this.trial) { this.trial.a = []; this.warm = Math.min(this.warm, -.5); } else this.calm0(Math.min(this.warm, 2.5)); }
   // ---------------------------------------------------------------- computers
   big(fps, at) {
     const lv = this.o.level(), pit = at === 'pit' && lv !== 'low', q = this.trial;
@@ -61,15 +63,18 @@ export class Tune {
   }
   // the level may go down in the pits. On its very first way out too: the game drives there, and a slow phone must not begin like that
   free(at) { return at === 'pit' || at === 'out' && this.fresh; }
-  // less = much smaller picture for a moment, more = larger picture for a moment, much = as much work as one step up, step = one size smaller to stay, level = one level lower to stay
-  test(k, at, f0, rs, lv = -1) { this.trial = { k, at, f0, rs: this.rs, f: 0, n: 0 }; this.calm0(-1); if (lv >= 0) this.to(lv, rs); else this.size(rs); }
+  // A slow moment that goes by itself (something is still being loaded) must not cost a level: after less the old size once more, and more has to fail twice.
+  // less = much smaller picture for a moment, back = the old size again, more = larger picture for a moment, much = as much work as one step up, step = one size smaller to stay, level = one level lower to stay
+  test(k, at, f0, rs, lv = -1, o = {}) { this.trial = { k, at, f0, rs: this.rs, a: [], ...o }; this.calm0(-1); if (lv >= 0) this.to(lv, rs); else this.size(rs); }
   result(q, fps, at, lv) {
     const stay = q.k === 'step' || q.k === 'level'; if (at !== q.at && !(q.k === 'step' && at && at !== 'pit')) { this.trial = null; this.calm0(0); if (q.k === 'much') this.upped = false; if (!stay) this.size(q.rs); return; }      // driven off or a page opened in the middle of a test
-    if (this.warm < 0) return; q.f += fps; if (++q.n < 3) return; const f = q.f / q.n, n = SIZES.indexOf(q.rs), full = f >= this.cap * FULL; this.trial = null; this.calm0(1); this.rs = stay ? this.rs : q.rs;
-    if (q.k === 'more') { if (full) { this.room[at] = true; this.size(q.rs); this.keep(); } else { this.fell(); this.lower(lv, n, this.free(at) && n > 0 ? lv - 1 : -1); } return; }
+    // one half second that is stuck does not count: best of three, for the larger pictures best of five
+    if (this.warm < 0) return; const a = q.a, w = q.k === 'more' || q.k === 'much' ? 3 : 2; a.push(fps); const good = a.filter(x => x >= this.cap * FULL).length, full = good >= w; if (!full && a.length - good < w || (q.k === 'less' || stay) && a.length < 3) return; const f = a.sort((x, y) => x - y)[a.length >> 1], n = SIZES.indexOf(q.rs); this.trial = null; this.calm0(1); this.rs = stay ? this.rs : q.rs;
+    if (q.k === 'back') { if (full) this.size(q.rs); else if (q.none) { if (lv > 0 && !this.blind && this.free(at) && Math.abs(q.f0 - 30) > 1.5) { this.blind = true; this.test('level', at, q.f0, 1, lv - 1); } else { this.cap = Math.min(60, q.f0); this.size(q.rs); } } else { this.fell(); this.lower(lv, n, this.free(at) ? q.full ? lv - 1 : 0 : -1); } return; }
+    if (q.k === 'more') { if (full) { this.room[at] = true; this.once = false; this.size(q.rs); this.keep(); } else if (!this.once) { this.once = true; this.size(q.rs); } else { this.once = false; this.fell(); this.lower(lv, n, this.free(at) && n > 0 ? lv - 1 : -1); } return; }
     if (q.k === 'much') { if (full) { this.tUp = this.t; this.room = {}; this.calm0(0); if (n > 0) this.size(SIZES[n - 1]); else this.to(lv + 1); } else { this.m.f++; this.m.d = this.o.day || 0; this.size(q.rs); } this.keep(); return; }
     const gain = f > q.f0 * (q.k === 'step' ? 1.045 : 1.07); if (stay) { if (gain) { this.room = {}; this.fell(); } else { this.cap = Math.min(60, q.f0); if (q.k === 'level') this.to(lv + 1, q.rs); else this.size(q.rs); } return; }
-    if (gain) { this.fell(); this.lower(lv, n, this.free(at) ? full ? lv - 1 : 0 : -1); } else if (lv > 0 && !this.blind && Math.abs(q.f0 - 30) > 1.5) { this.blind = true; this.test('level', at, q.f0, 1, lv - 1); } else { this.cap = Math.min(60, q.f0); this.size(q.rs); }
+    this.size(q.rs); this.test('back', at, q.f0, q.rs, -1, { full, none: !gain });
   }
   // to a lower level (to >= 0) or to the next smaller size
   lower(lv, n, to) { this.room = {}; this.calm0(0); if (lv > 0 && to >= 0) this.to(to); else this.size(SIZES[Math.min(n + 1, LAST)]); this.keep(); }

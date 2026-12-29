@@ -1,6 +1,7 @@
 // Driving help on the screen: off for everybody until he switches it on. One tap on the button at the top right (fingers) or the key H, also in the middle of a lap; with a controller the line "Driving help" in the pits and on the pause page.
 // The tyre walls (Real | Soft | Bumpers) are a setting of their own, on the page "Driving help" and in the settings. Both are kept per driver name: help on or off, which level the switch brings (Medium, if nobody has chosen one), the walls.
 // Laps with help or with softer walls have a list of their own on the leaderboard (board.help, board.js), no medals. The driving itself is in assist.js.
+// The third thing that makes it easier, for keyboard and fingers: the throttle can stay on by itself (kept for this device, by hand unless somebody chooses it).
 // With help off and real walls input.help is null and the game runs exactly as without this part.
 import { Assist, Rub, STEPS, SETS, SETTEXT, BRAKETEXT, WALLS, aided, clean, level, setOf } from './assist.js';
 import { fmt, sgn } from './hud.js';
@@ -44,9 +45,11 @@ export class Help {
   item(n = () => this.player(), o = {}) { return { t: 'Driving help', v: () => this.word(n()), d: () => this.say(n()), lr: (d) => this.step(n(), d), on: () => { this.pn = n; this.g.ui.i.help = 0; this.g.ui.open('help'); }, ...o }; }
   // Real | Soft | Bumpers, for the page above and for the settings
   wallItem(n = () => this.player()) { const w = () => this.wallsOf(n()); return { t: 'Tyre walls', v: () => WALLS[w()], d: () => w() ? `${WTEXT[w()]} ${LIST}` : WTEXT[0], lr: (d) => this.putWalls(n(), (w() + d + 3) % 3) }; }
+  // By hand | Automatic, only with keyboard or fingers: the throttle of a controller has a trigger of its own
+  thrItem() { const g = this.g, T = g.input.device === 'touch' && g.touch, q = T ? T.q : g.cfg, k = T ? 'auto' : 'keyThr'; return { t: 'Throttle', v: () => q[k] ? 'Automatic' : 'By hand', d: () => q[k] ? `Always on. You only steer and ${T ? 'lift or ' : ''}brake.` : `You hold it with ${T ? 'your thumb' : 'a key'}.`, lr: () => { q[k] = q[k] ? 0 : 1; if (T) T.changed(); else if (g.hooks.changed) g.hooks.changed(); } }; }
   page() {
     const n = () => (this.pn || (() => this.player()))(), one = (t, k, max, d) => ({ t, v: () => max > 1 ? STEPS[this.of(n())[k]] : this.of(n())[k] ? 'On' : 'Off', d, ...(max > 1 ? { bar: () => this.of(n())[k] / max } : { sw: () => this.of(n())[k], on: () => { const h = this.of(n()); this.put(n(), { ...h, [k]: h[k] ? 0 : 1 }); this.g.ui.list(); } }), lr: (q) => { const h = this.of(n()); this.put(n(), { ...h, [k]: max > 1 ? clamp(h[k] + q, 0, max) : h[k] ? 0 : 1 }); } });
-    return { title: 'Driving help', cls: 'hlpg', head: () => `<div class="hp1">${esc(n() || 'No name yet')}</div>`, items: () => [{ t: 'Help', v: () => this.word(n()), d: () => this.tell(n()), lr: (d) => this.step(n(), d) }, one('Steering', 'steer', 3, 'A gentle pull towards the racing line. Steer the other way and it lets go.'), one('Braking', 'brake', 3, 'Slows down for the corners when you are too fast.'), one('Slides', 'slide', 1, 'Hard braking in a corner does not spin the kart.'), this.wallItem(n)], html: () => this.table() };
+    return { title: 'Driving help', cls: 'hlpg', head: () => `<div class="hp1">${esc(n() || 'No name yet')}</div>`, items: () => [{ t: 'Help', v: () => this.word(n()), d: () => this.tell(n()), lr: (d) => this.step(n(), d) }, one('Steering', 'steer', 3, 'A gentle pull towards the racing line. Steer the other way and it lets go.'), one('Braking', 'brake', 3, 'Slows down for the corners when you are too fast.'), one('Slides', 'slide', 1, 'Hard braking in a corner does not spin the kart.'), this.wallItem(n), ...(this.g.input.device === 'pad' ? [] : [this.thrItem()])], html: () => this.table() };
   }
   // ---------------------------------------------------------------- laps with help are kept by board.help. Laps of older versions, which lay here, go there once
   get list() { return this.g.board.help || null; }
@@ -61,10 +64,15 @@ export class Help {
     const G = this.g.game, L = e.lap; if (e.k === 'review' && L.help) { L.rev = null; return true; }                    // the coach would explain what the help did
     if (e.k !== 'lap' || !(this.used || this.usedW)) return false; L.help = this.used; L.walls = this.usedW; if (!this.any) { if (e.best) { e.best = false; G.best = e.prev; G.bestRec = this.rec; } e.prev = null; } return false;       // both switched off during this lap: it counts as a lap with help and is not compared with those without
   }
+  // for the line on the ground (guide.js): a person drives now, 0 = without steering help, 1..3 = its level; -1 = nobody: grid, pits, films, marshal, results (nothing is painted then). A pause changes nothing
+  seat() { const g = this.g, G = g.game, R = g.racing, q = R.on ? R.mine : null; return (R.on ? (R.phase === 'race' || R.phase === 'quali') && R.race.phase !== 'grid' && q && !q.done && !(q.marshal > 0) : G.mode === 'drive' && !G.auto && !(G.sess && G.sess.over)) ? this.lv && this.live ? this.as.h.steer | 0 : 0 : -1; }
   // ---------------------------------------------------------------- once per picture
-  tick(dt) {
+  tick(dt, st) {
+    if (st) st.aid = this.seat();
     if (this.k && ++this.idle > 20) this.rest();                                                               // somebody else drives this kart now (end of a race), or nobody
     const g = this.g, G = g.game, R = g.racing, t = G.lapTime; if (t === null || this.t0 === null || t < this.t0) this.used = this.usedW = 0; this.t0 = t; this.rec = G.bestRec; if (g.ui.page === 'pit' && g.input.edge.includes('HELP')) this.toggle(); const drive = !g.ui.page && !G.paused && (R.on ? R.phase === 'race' || R.phase === 'quali' : G.mode === 'drive'), run = drive && this.lv > 0 && this.live;
+    // keyboard with the automatic throttle: as if its key were held, not on the grid (and a quarter of a second after the green light, like a person), not while a brake key is down
+    const I = g.input, K = I.keys, grid = R.on && R.race && R.race.phase === 'grid'; this.gw = grid ? .25 : Math.max(0, (this.gw || 0) - dt); if (g.cfg.keyThr && I.device === 'key' && drive && !this.gw && !g.take && !Object.values(K).some(q => q === 'd')) K.auto = 'u'; else if (K.auto) delete K.auto;
     this.show(this.el, run && !g.hidden && g.input.device === 'pad', this.as); this.sw(drive && !g.hidden, run); if (drive && this.live && (this.lv > 1 && this.as.h.steer > 1 || this.walls > 1) && (R.on ? R.stuck : G.stuck) > WAIT) { if (R.on) R.help(); else G.recover(); this.as.reset(); }       // Medium, Strong and Bumpers: put back on the track without a button
   }
   // ---------------------------------------------------------------- the switch at the top right: a button for fingers, a small line with its key for the keyboard, while driving and in the pits

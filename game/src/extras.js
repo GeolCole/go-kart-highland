@@ -17,7 +17,7 @@ export class Extras {
     const safe = (k, f, no) => (...a) => { if (safe.off[k]) return no; try { return f(...a); } catch (e) { console.error('extras: ' + k, e); safe.off[k] = (safe.off[k] || 0) + 1; (window.__extrasErrors ||= []).push(k + ': ' + (e && e.stack || e)); return no; } }; safe.off = {};
 
     part('assist', () => { // driving help, one setting per driver name. First, because the other parts look at lap.help
-      const H = this.help = new Help({ g, store: this.store }); g.addPage('help', H.page()); g.pitItems.push(H.item(undefined, { after: 'Driver' })); if (g.pauseItems) g.pauseItems.push(H.item(undefined, { after: 'Camera' })); g.events.unshift(safe('assist', (e) => H.event(e), false)); g.ticks.push(safe('assist', (dt) => H.tick(dt)));
+      const H = this.help = new Help({ g, store: this.store }); g.addPage('help', H.page()); g.pitItems.push(H.item(undefined, { after: 'Driver' })); if (g.pauseItems) g.pauseItems.push(H.item(undefined, { after: 'Camera' })); g.events.unshift(safe('assist', (e) => H.event(e), false)); g.ticks.push(safe('assist', (dt, st) => H.tick(dt, st)));
     });
     part('garage', () => { // kart colour, number, helmet, clothes: page in the pits, one look per driver name
       const G = this.garage = new Garage(g); g.addPage('garage', G.page()); g.pitItems.push({ t: 'Kart and look', plain: 1, v: () => chip(g.cfg), d: 'Kart colour, number, helmet and clothes.', on: () => g.ui.open('garage'), after: 'Driver' }); g.ticks.push(safe('garage', (dt) => G.tick(dt)));
