@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-a103p-d3d-phone 65 s 767
+exit 0 seconds 65 cores 4
