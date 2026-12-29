@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-same103a-medium 174 s 17031322
+exit 0 seconds 174 cores 4
