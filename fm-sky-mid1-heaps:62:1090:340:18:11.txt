@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-mid1-heaps:62:1090:340:18:11 17 s 203049
+exit 0 seconds 17 cores 4
