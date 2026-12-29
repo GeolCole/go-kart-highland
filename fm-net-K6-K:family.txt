@@ -1,0 +1,2 @@
+frame 0 farm fm-net-K6-K:family 1450 s 3342
+exit 0 seconds 1450 cores 4
