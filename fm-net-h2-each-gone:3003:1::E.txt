@@ -1,0 +1,2 @@
+frame 0 farm fm-net-h2-each-gone:3003:1::E 294 s 2268
+exit 0 seconds 294 cores 4
