@@ -1,0 +1,2 @@
+frame 0 farm fm-net-d2-full:81:2:4 226 s 1866
+exit 0 seconds 226 cores 4
