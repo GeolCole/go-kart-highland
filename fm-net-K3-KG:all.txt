@@ -1,0 +1,2 @@
+frame 0 farm fm-net-K3-KG:all 1259 s 2960
+exit 0 seconds 1259 cores 4
