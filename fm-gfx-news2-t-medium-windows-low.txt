@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-news2-t-medium-windows-low 8 s 428
+exit 0 seconds 8 cores 4
