@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-mx2-x 79 s 1777163
+exit 0 seconds 79 cores 4
