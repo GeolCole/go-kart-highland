@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-fv1-6_high 309 s 11463277
+exit 0 seconds 309 cores 4
