@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-e4-0 46 s 330
+exit 0 seconds 46 cores 4
