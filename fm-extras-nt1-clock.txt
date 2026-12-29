@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-nt1-clock 1 s 675
+exit 0 seconds 1 cores 4
