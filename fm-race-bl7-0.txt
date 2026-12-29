@@ -1,2 +1,0 @@
-frame 0 farm fm-race-bl7-0 115 s 2878
-exit 0 seconds 115 cores 4

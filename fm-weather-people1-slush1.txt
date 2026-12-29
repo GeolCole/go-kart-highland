@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-people1-slush1 8 s 577
-exit 0 seconds 8 cores 4

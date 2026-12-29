@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-n2-p11_eye 92 s 12586022
-exit 0 seconds 92 cores 4

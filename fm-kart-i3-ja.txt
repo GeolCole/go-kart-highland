@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-i3-ja 50 s 2609290
-exit 0 seconds 50 cores 4

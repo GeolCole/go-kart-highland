@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-own2-1 394 s 10222
-exit 0 seconds 394 cores 4

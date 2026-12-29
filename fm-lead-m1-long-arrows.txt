@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-m1-long-arrows 88 s 127433
-exit 0 seconds 88 cores 4

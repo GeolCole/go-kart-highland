@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-people1-r:152:664 7 s 557
-exit 0 seconds 7 cores 4

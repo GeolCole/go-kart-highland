@@ -1,2 +1,0 @@
-frame 0 farm fm-sound-wk1-0 19 s 731
-exit 0 seconds 19 cores 4

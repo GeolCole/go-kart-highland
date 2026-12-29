@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hd1-split 21 s 594
-exit 0 seconds 21 cores 4
