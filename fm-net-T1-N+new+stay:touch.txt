@@ -1,0 +1,2 @@
+frame 0 farm fm-net-T1-N+new+stay:touch 213 s 1502036
+exit 0 seconds 213 cores 4
