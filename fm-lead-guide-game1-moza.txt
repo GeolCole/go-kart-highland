@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-game1-moza 35 s 20936388
+exit 0 seconds 35 cores 4
