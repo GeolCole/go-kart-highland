@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w4-medium 72 s 1572
+exit 0 seconds 72 cores 4
