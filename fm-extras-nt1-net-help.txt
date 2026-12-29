@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-nt1-net-help 33 s 613
-exit 0 seconds 33 cores 4

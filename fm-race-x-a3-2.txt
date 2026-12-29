@@ -1,2 +1,0 @@
-frame 0 farm fm-race-x-a3-2 108 s 9476
-exit 0 seconds 108 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-news1-phone_phone 5 s 813
-exit 0 seconds 5 cores 4

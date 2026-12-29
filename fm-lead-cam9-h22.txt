@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam9-h22 229 s 12402688
-exit 0 seconds 229 cores 4

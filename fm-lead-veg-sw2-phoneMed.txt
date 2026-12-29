@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-veg-sw2-phoneMed 1 s 455
-exit 0 seconds 1 cores 4

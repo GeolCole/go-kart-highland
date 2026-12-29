@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam6-p31 109 s 6636392
-exit 0 seconds 109 cores 4

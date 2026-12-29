@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-lob1-N+mix+mixed 426 s 304087
-exit 0 seconds 426 cores 4

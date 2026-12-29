@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty8-part_a_high_p09_chase 889 s 296
-exit 0 seconds 889 cores 4

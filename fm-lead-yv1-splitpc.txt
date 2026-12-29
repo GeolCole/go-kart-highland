@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-yv1-splitpc 92 s 782465
-exit 0 seconds 92 cores 4

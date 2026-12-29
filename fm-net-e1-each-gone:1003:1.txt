@@ -1,2 +1,0 @@
-frame 0 farm fm-net-e1-each-gone:1003:1 271 s 1883
-exit 0 seconds 271 cores 4

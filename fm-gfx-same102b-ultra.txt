@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-same102b-ultra 298 s 16737112
-exit 0 seconds 298 cores 4

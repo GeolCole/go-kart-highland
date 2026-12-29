@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-mid1-dusk:80:204:254:14:11 23 s 212288
-exit 0 seconds 23 cores 4

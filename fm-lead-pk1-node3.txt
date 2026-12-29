@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-pk1-node3 192 s 10462
-exit 0 seconds 192 cores 4

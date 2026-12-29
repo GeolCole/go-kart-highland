@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-d3d1-new_phone_eye 50 s 8340625
-exit 0 seconds 50 cores 4

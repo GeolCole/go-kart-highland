@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-ga1-small 97 s 834057
-exit 0 seconds 97 cores 4

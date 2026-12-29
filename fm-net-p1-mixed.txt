@@ -1,2 +1,0 @@
-frame 0 farm fm-net-p1-mixed 209 s 1103
-exit 0 seconds 209 cores 4

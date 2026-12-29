@@ -1,2 +1,0 @@
-frame 0 farm fm-guide-lift1-key:practised:1:3:30 31 s 1131
-exit 0 seconds 31 cores 4

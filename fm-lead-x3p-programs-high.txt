@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-x3p-programs-high 128 s 727
-exit 0 seconds 128 cores 4

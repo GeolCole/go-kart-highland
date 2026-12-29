@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz1p-d3d-medium 100 s 775
-exit 0 seconds 100 cores 4

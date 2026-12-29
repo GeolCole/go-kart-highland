@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-w4b-smoke 241 s 3282241
-exit 0 seconds 241 cores 4

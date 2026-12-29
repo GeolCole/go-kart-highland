@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2-long-pad 86 s 85125
-exit 0 seconds 86 cores 4

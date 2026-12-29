@@ -1,2 +1,0 @@
-frame 0 farm fm-guide-lift1-key:normal:1:0:30 30 s 1074
-exit 0 seconds 30 cores 4
