@@ -1,0 +1,2 @@
+frame 0 farm fm-hands-f2-man-R 352 s 7117305
+exit 0 seconds 352 cores 4
