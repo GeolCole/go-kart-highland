@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-skyclip2-22 940 s 3959349
+exit 0 seconds 940 cores 4
