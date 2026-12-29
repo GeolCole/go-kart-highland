@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h6-early 34 s 44612
-exit 0 seconds 35 cores 4

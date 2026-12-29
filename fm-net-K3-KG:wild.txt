@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K3-KG:wild 859 s 2704
-exit 0 seconds 859 cores 4

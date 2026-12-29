@@ -1,2 +1,0 @@
-frame 0 farm fm-race-x-t2-race-spins 22 s 401
-exit 0 seconds 22 cores 4

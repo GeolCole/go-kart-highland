@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-pe2-v_hand+capg+feet+side 78 s 2122628
-exit 0 seconds 78 cores 4

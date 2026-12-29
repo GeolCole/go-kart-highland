@@ -1,2 +1,0 @@
-frame 0 farm fm-race-x-t3-race-lines 1 s 324
-exit 0 seconds 1 cores 4

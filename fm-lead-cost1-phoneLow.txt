@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cost1-phoneLow 18 s 795
-exit 0 seconds 18 cores 4
