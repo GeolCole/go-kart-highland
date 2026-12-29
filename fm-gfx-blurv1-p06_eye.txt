@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-blurv1-p06_eye 93 s 8189902
+exit 0 seconds 93 cores 4
