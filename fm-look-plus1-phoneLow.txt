@@ -1,0 +1,2 @@
+frame 0 farm fm-look-plus1-phoneLow 774 s 2686680
+exit 0 seconds 774 cores 4
