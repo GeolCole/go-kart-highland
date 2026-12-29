@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-pe2-v_z12+d12+z25+d25 83 s 1507488
+exit 0 seconds 83 cores 4
