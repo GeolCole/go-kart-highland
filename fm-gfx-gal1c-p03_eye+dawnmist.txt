@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gal1c-p03_eye+dawnmist 209 s 12882184
+exit 0 seconds 209 cores 4
