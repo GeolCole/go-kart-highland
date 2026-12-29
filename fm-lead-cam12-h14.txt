@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-cam12-h14 168 s 12459856
+exit 0 seconds 168 cores 4
