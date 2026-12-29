@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G7-H:menu 525 s 1557
+exit 0 seconds 525 cores 4
