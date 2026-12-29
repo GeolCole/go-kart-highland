@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-same103b-phone 113 s 506
+exit 0 seconds 113 cores 4
