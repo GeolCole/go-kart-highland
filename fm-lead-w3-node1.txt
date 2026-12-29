@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-w3-node1 64 s 7685
+exit 0 seconds 64 cores 4
