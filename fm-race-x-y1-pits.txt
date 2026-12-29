@@ -1,2 +1,0 @@
-frame 0 farm fm-race-x-y1-pits 15 s 1383
-exit 0 seconds 15 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-d3dsame2-high 191 s 505
-exit 0 seconds 191 cores 4

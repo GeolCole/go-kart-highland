@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-fl1-ph2 6 s 816074
-exit 0 seconds 6 cores 4

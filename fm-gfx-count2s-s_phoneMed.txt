@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-count2s-s_phoneMed 276 s 2080
-exit 0 seconds 276 cores 4

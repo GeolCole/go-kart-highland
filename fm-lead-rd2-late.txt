@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-rd2-late 48 s 985
-exit 0 seconds 48 cores 4

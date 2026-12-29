@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-d3dsame1-phone 7 s 447
-exit 0 seconds 7 cores 4

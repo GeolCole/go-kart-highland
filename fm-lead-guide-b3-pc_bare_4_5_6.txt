@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-b3-pc_bare_4_5_6 34 s 1069061
-exit 0 seconds 34 cores 4

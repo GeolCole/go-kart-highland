@@ -1,2 +1,0 @@
-frame 0 farm fm-net-e1-each-cut:1006:1 180 s 1728
-exit 0 seconds 181 cores 4

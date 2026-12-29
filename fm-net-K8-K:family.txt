@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K8-K:family 1191 s 2669
-exit 0 seconds 1191 cores 4

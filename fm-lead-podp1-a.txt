@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-podp1-a 75 s 612
-exit 0 seconds 75 cores 4

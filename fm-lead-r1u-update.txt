@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-r1u-update 487 s 2163
-exit 0 seconds 487 cores 4

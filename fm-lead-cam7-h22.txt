@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam7-h22 2 s 407
-exit 0 seconds 2 cores 4

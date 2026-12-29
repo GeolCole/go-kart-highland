@@ -1,2 +1,0 @@
-frame 0 farm fm-net-P1-P0:lapped4 803 s 3334
-exit 0 seconds 803 cores 4

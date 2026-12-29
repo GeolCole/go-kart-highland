@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-lob1-GL+new+stay:se:settings.zero.again 210 s 3046145
-exit 0 seconds 210 cores 4

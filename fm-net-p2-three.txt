@@ -1,2 +1,0 @@
-frame 0 farm fm-net-p2-three 895 s 1489
-exit 0 seconds 896 cores 4
