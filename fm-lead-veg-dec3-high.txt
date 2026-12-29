@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-dec3-high 782 s 806
+exit 0 seconds 782 cores 4
