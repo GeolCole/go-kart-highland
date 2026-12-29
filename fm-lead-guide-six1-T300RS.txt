@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-six1-T300RS 40 s 19951532
+exit 0 seconds 40 cores 4
