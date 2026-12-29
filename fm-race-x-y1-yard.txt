@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-y1-yard 61 s 1712
+exit 0 seconds 62 cores 4
