@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-fin5-phoneLow 106 s 8306181
+exit 0 seconds 106 cores 4
