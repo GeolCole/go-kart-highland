@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-film2-p09_eye:20 72 s 2009622
+exit 0 seconds 72 cores 4
