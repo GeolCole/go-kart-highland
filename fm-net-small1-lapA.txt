@@ -1,0 +1,2 @@
+frame 0 farm fm-net-small1-lapA 17 s 650
+exit 0 seconds 17 cores 4
