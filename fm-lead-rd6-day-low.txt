@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-rd6-day-low 502 s 4867977
+exit 0 seconds 502 cores 4
