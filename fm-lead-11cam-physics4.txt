@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-11cam-physics4 37 s 6092
+exit 0 seconds 37 cores 4
