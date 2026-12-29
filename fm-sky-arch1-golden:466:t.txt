@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-arch1-golden:466:t 110 s 832751
-exit 0 seconds 110 cores 4

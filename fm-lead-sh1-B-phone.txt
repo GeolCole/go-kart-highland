@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-sh1-B-phone 124 s 2495300
-exit 0 seconds 124 cores 4

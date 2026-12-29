@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-j1-net 212 s 1585
-exit 0 seconds 212 cores 4

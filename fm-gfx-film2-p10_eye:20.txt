@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-film2-p10_eye:20 52 s 2005303
-exit 0 seconds 52 cores 4
