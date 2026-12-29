@@ -1,2 +1,0 @@
-frame 0 farm fm-net-S3-GR:29:all:2+4+44+50 55 s 8694
-exit 0 seconds 55 cores 4

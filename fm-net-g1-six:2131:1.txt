@@ -1,2 +1,0 @@
-frame 0 farm fm-net-g1-six:2131:1 186 s 1186
-exit 0 seconds 186 cores 4

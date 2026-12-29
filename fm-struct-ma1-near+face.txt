@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ma1-near+face 53 s 807047
-exit 0 seconds 53 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-ga1-overlap 20 s 776
-exit 0 seconds 21 cores 4

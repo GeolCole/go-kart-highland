@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty9-ph_a 112 s 7908705
-exit 0 seconds 112 cores 4

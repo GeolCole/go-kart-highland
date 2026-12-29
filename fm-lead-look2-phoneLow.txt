@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-look2-phoneLow 58 s 7272109
-exit 0 seconds 58 cores 4

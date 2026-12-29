@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h6-updph 107 s 468
-exit 0 seconds 107 cores 4

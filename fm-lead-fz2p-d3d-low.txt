@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2p-d3d-low 55 s 767
-exit 0 seconds 55 cores 4

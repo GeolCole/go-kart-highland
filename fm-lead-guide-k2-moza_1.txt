@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-k2-moza_1 27 s 9275555
-exit 0 seconds 27 cores 4

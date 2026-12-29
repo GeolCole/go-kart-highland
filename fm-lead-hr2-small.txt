@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hr2-small 58 s 751000
-exit 0 seconds 58 cores 4

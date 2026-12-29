@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-tv102-b_8+9+10+11+12+13+14+15 110 s 26182496
-exit 0 seconds 110 cores 4

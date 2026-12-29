@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2q-G923x 37 s 19525429
-exit 0 seconds 37 cores 4

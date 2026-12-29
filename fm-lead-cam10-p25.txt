@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam10-p25 87 s 6685622
-exit 0 seconds 87 cores 4
