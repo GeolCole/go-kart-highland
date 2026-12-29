@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G3-GR:menuback 630 s 1876
+exit 0 seconds 630 cores 4
