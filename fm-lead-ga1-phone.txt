@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ga1-phone 168 s 3741786
+exit 0 seconds 168 cores 4
