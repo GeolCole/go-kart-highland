@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-s2-exiteye 0 s 582
-exit 0 seconds 0 cores 4

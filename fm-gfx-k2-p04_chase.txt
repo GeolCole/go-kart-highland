@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-k2-p04_chase 85 s 13234303
-exit 0 seconds 85 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-swx2-1 32 s 965
-exit 0 seconds 32 cores 4

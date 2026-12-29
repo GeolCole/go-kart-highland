@@ -1,2 +1,0 @@
-frame 0 farm fm-veg-c3-p2 58 s 1784130
-exit 0 seconds 58 cores 4

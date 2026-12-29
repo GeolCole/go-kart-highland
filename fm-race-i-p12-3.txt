@@ -1,2 +1,0 @@
-frame 0 farm fm-race-i-p12-3 260 s 17018
-exit 0 seconds 260 cores 4
