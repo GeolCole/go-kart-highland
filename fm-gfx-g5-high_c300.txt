@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g5-high_c300 211 s 29091850
-exit 0 seconds 211 cores 4

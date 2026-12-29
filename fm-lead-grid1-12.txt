@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-grid1-12 1 s 647
-exit 0 seconds 1 cores 4

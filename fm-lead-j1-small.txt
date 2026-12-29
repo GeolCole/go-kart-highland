@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-j1-small 49 s 598233
-exit 0 seconds 49 cores 4

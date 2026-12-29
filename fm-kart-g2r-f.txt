@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-g2r-f 45 s 1895434
-exit 0 seconds 45 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show3-palset:576 116 s 487153
-exit 0 seconds 116 cores 4

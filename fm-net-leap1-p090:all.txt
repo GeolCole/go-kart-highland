@@ -1,2 +1,0 @@
-frame 0 farm fm-net-leap1-p090:all 1500 s 3069
-exit 0 seconds 1500 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-z3u-2 104 s 1147
-exit 0 seconds 104 cores 4
