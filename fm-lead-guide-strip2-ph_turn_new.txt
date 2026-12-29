@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-strip2-ph_turn_new 58 s 4557005
+exit 0 seconds 58 cores 4
