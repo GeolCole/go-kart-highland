@@ -4,7 +4,7 @@
 import { Race, makeField } from './race.js';
 import { LEVELS, nth } from './racing.js';
 import { Hud, fmt, sgn } from './hud.js';
-import { Cams, VNAME } from './cams.js';
+import { Cams, VNAME, POLE } from './cams.js';
 import { Input, PADNAME, family } from './input.js';
 import { packGhost, cleanName, keyOf } from './board.js';
 import { DEFAULT, decode, encode } from './avatar.js';
@@ -15,7 +15,7 @@ import { wrapA, wrapS, plan, planAt, planH, planT, LAP, L as LEN } from './track
 import { line as medalLine } from './medals.js';
 import { DT } from './phys.js';
 import { RESTART, roadH } from './game.js';
-import { Assist, Rub, level as helpLevel } from './assist.js';
+import { Assist, Rub, level as helpLevel } from './assist.js'; import { eyeClip } from './driver.js';
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, mod = (x, n) => ((x % n) + n) % n, esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), KEY = 'highlands-split-1';
 
 // ================================================================ rules, tested in node (test/split.test.mjs)
@@ -217,7 +217,7 @@ export class Split {
   slow(real, ran) { this.lag = Math.max(0, (this.lag || 0) + Math.min(Math.max(real, 0), 2) - 1.03 * ran); if (this.lag > 2.5) { this.lag = 0; if (!this.L) this.race.spoil('the picture was too slow'); } }
   draw(i, dt, S) {
     const g = this.g, W = g.world, R = g.renderer, p = this.P[i], s = S[i], b = this.box[i], c = p.cams, page = !!g.ui.page; c.tall = p.look && p.look.height || 1.8; if (p.done || this.solo !== null) this.orbit(p, s, dt); c.update(dt, s, page ? 0 : p.in.lookX, page ? 0 : -p.in.lookY, p.cam); if (c.jump) { c.jump = false; p.cut = true; } s.view = c.model; s.focus = c.focus; s.bokeh = c.bokeh;
-    if (W.kart.setLook) W.kart.setLook(p.look); W.kart.setView(c.model); const bd = s.body, clip = bd && bd.clip; if (clip && c.model === 'eye') bd.clip = null; W.kart.setPose(s); if (clip) bd.clip = clip; if (W.karts) { W.karts.look(0, this.P[1 - i].look); W.karts.set(0, S[1 - i]); } if (W.line && W.line.setStrength) { W.line.setVisible(!!p.line && !p.done); W.line.setStrength(g.game.lineK < .05 ? 1 : g.game.lineK); }
+    if (W.kart.setLook) W.kart.setLook(p.look); W.kart.setView(c.model); W.kart.pole = c.model === 'chase' ? POLE : 1; const bd = s.body, clip = bd && bd.clip; if (c.model === 'eye') eyeClip(bd); W.kart.setPose(s); if (clip) bd.clip = clip; if (W.karts) { W.karts.look(0, this.P[1 - i].look); W.karts.set(0, S[1 - i]); } if (W.line && W.line.setStrength) { W.line.setVisible(!!p.line && !p.done); W.line.setStrength(g.game.lineK < .05 ? 1 : g.game.lineK); }
     W.update(i && this.solo === null ? 0 : dt, s, p.cam); R.setViewport(b.x, this.H - b.y - b.h, b.w, b.h); R.setScissor(b.x, this.H - b.y - b.h, b.w, b.h); R.setScissorTest(true); if (W.cut && (p.cut || W.render.length < 4)) W.cut(i); p.cut = false; W.render(p.cam, dt, s, { i }); if (this.meter) this.meter(i);
   }
   orbit(p, s, dt) { if (p.a0 === null) { p.a0 = -.75; p.hs = s.h; } p.hs += wrapA(s.h - p.hs) * (1 - Math.exp(-dt / .5)); p.a0 += dt * .11; const tb = this.o.screen === 'tb', full = this.solo !== null; p.cams.over = around({ ...s, h: p.hs }, { a: .62 * Math.sin(p.a0), e: .16 + .05 * Math.sin(p.a0 * .8), d: full ? 3.6 : tb ? 4.6 : 4.4, t: [.05, 0, full ? .66 : .62], f: full ? 40 : tb ? 26 : 42, pan: full ? .17 : 0 }); }

@@ -11,13 +11,13 @@ const NVv = 24, V0 = 2.5, V1 = 13.9, NA = 13;                    // speeds, side
 const PED = [[1, 0], [0, 0], [0, .2], [0, .45], [0, .7]];          // full throttle, foot off, light brake (the plan's), firm brake, hard brake
 class Env {
   constructor() {
-    const k = new Kart({ walls: false }), z = new Float64Array(9), d = new Float64Array(9); this.lim = PED.map(() => new Float64Array(NVv)); this.ax = PED.map(() => new Float64Array(NVv * NA)); this.st = PED.map(() => new Float64Array(NVv * NA)); this.be = PED.map(() => new Float64Array(NVv * NA));
+    const k = new Kart({ walls: false }), z = new Float64Array(9), d = new Float64Array(9); this.lim = PED.map(() => new Float64Array(NVv)); this.ax = PED.map(() => new Float64Array(NVv * NA)); this.st = PED.map(() => new Float64Array(NVv * NA)); this.be = PED.map(() => new Float64Array(NVv * NA)); this.fill = function* () {
     const solve = (u, ay, p, x) => {                             // x = [side speed, wheel angle]; steady turning: no change of side speed and yaw rate
       for (let it = 0; it < 24; it++) { z[3] = u; z[4] = x[0]; z[5] = ay / u; z[6] = x[1]; z[7] = PED[p][0]; z[8] = PED[p][1]; const f = (v, s) => { z[4] = v; z[6] = s; k.deriv(z, d, s, z[7], z[8]); return [d[4], d[5]]; }, h = 1e-5, f0 = f(x[0], x[1]), fv = f(x[0] + h, x[1]), fs = f(x[0], x[1] + h), a = (fv[0] - f0[0]) / h, b = (fs[0] - f0[0]) / h, c = (fv[1] - f0[1]) / h, e = (fs[1] - f0[1]) / h, D = a * e - b * c; if (Math.abs(D) < 1e-9) return false; let dv = -(f0[0] * e - b * f0[1]) / D, ds = -(a * f0[1] - c * f0[0]) / D; const q = Math.max(1, Math.abs(dv) / .25, Math.abs(ds) / .05); dv /= q; ds /= q; x[0] += dv; x[1] += ds; if (Math.abs(f0[0]) + Math.abs(f0[1]) < 1e-7) { f(x[0], x[1]); return Math.abs(k.o[0]) <= PEAK * 1.001 && Math.abs(k.o[1]) <= PEAK * 1.15; } } return false; };
     for (let p = 0; p < PED.length; p++) for (let i = 0; i < NVv; i++) {
-      const u = V0 + (V1 - V0) * i / (NVv - 1); let lo = 0, hi = 2 * G; const x = [0, 0], y = [0, 0]; for (let q = 0; q < 200; q++) { const ay = lo + .02 * G; y[0] = x[0]; y[1] = x[1]; if (!solve(u, ay, p, y)) { hi = ay; break; } lo = ay; x[0] = y[0]; x[1] = y[1]; } for (let q = 0; q < 8; q++) { const m = (lo + hi) / 2; y[0] = x[0]; y[1] = x[1]; if (solve(u, m, p, y)) { lo = m; x[0] = y[0]; x[1] = y[1]; } else hi = m; } this.lim[p][i] = lo;
-      y[0] = y[1] = 0; for (let j = 0; j < NA; j++) { const ay = lo * j / (NA - 1) * .9995; solve(u, Math.max(ay, 1e-6), p, y); z[3] = u; z[4] = y[0]; z[5] = ay / u; z[6] = y[1]; z[7] = PED[p][0]; z[8] = PED[p][1]; k.deriv(z, d, y[1], z[7], z[8]); const q = i * NA + j; this.ax[p][q] = d[3] - z[5] * y[0]; this.st[p][q] = y[1]; this.be[p][q] = Math.atan2(y[0], u); }
-    }
+      const u = V0 + (V1 - V0) * i / (NVv - 1); let lo = 0, hi = 2 * G; const x = [0, 0], y = [0, 0]; for (let q = 0; q < 200; q++) { const ay = lo + .02 * G; y[0] = x[0]; y[1] = x[1]; if (!solve(u, ay, p, y)) { hi = ay; break; } lo = ay; x[0] = y[0]; x[1] = y[1]; if (q % 12 === 11) yield; } yield; for (let q = 0; q < 8; q++) { const m = (lo + hi) / 2; y[0] = x[0]; y[1] = x[1]; if (solve(u, m, p, y)) { lo = m; x[0] = y[0]; x[1] = y[1]; } else hi = m; } this.lim[p][i] = lo; yield;
+      y[0] = y[1] = 0; for (let j = 0; j < NA; j++) { const ay = lo * j / (NA - 1) * .9995; solve(u, Math.max(ay, 1e-6), p, y); z[3] = u; z[4] = y[0]; z[5] = ay / u; z[6] = y[1]; z[7] = PED[p][0]; z[8] = PED[p][1]; k.deriv(z, d, y[1], z[7], z[8]); const q = i * NA + j; this.ax[p][q] = d[3] - z[5] * y[0]; this.st[p][q] = y[1]; this.be[p][q] = Math.atan2(y[0], u); } yield;
+    } };
   }
   limit(v, p) { const t = clamp((v - V0) / (V1 - V0) * (NVv - 1), 0, NVv - 1.001), i = t | 0, L = this.lim[p]; return L[i] + (L[i + 1] - L[i]) * (t - i); }
   // value from a table at speed v and side force ay (0 .. limit; beyond the limit the last column)
@@ -30,7 +30,11 @@ class Env {
   mixB(T, v, ay, b) { const a = ay < 0 ? -ay : ay, p = b < .2 ? 1 : b < .45 ? 2 : 3, u = b < .2 ? b / .2 : b < .45 ? (b - .2) / .25 : b < .7 ? (b - .45) / .25 : 1, x = this.tab(T, v, a, p), s = x + (this.tab(T, v, a, p + 1) - x) * u; return ay < 0 ? -s : s; }
   beta(v, ay, p) { const s = this.tab(this.be, v, ay < 0 ? -ay : ay, p); return ay < 0 ? -s : s; }
 }
-let ENV = null; export const env = () => ENV || (ENV = new Env());
+// all tables together take a few tenths of a second. build(ms) does as much as fits into that time and says whether everything is there; whoever needs them earlier gets the rest at once
+let ENV = null, JOB = null, READY = false;
+function* work() { const E = new Env(); yield* E.fill(); ENV = E; calibrate(); yield; yield* families(); }
+export function build(ms = Infinity) { if (READY) return true; if (!JOB) JOB = work(); const t0 = performance.now(); do if (JOB.next().done) { READY = true; JOB = null; return true; } while (performance.now() - t0 < ms); return false; }
+export const env = () => { if (!ENV) build(); return ENV; };
 
 // ================================================================ base grid along the racing line
 export const M = Math.round(L), DS = L / M;                       // 601 nodes, 1.0005 m apart
@@ -83,21 +87,29 @@ export function bend(e, i, n, g) { const k = B.k[g], a = i > 0 ? e[i - 1] : 2 * 
 // ================================================================ speeds along a path
 // use = share of the grip the driver dares, brk = 0..1 how firmly he brakes. Result per node: v speed, vb highest speed from which the next metres still work, th throttle, br brake, t time
 export class Path {
-  constructor(n = NH) { this.n = n; for (const k of ['e', 'd', 'lo', 'hi', 'wd', 'k', 'v', 'vl', 'vb', 'dl', 'cap', 'th', 'br', 't']) this[k] = new Float64Array(n); this.cap.fill(99); this.i0 = 0; this.S0 = 0; this.m = n; }
+  constructor(n = NH) { this.n = n; for (const k of ['e', 'd', 'lo', 'hi', 'wd', 'k', 'v', 'vl', 'vb', 'dl', 'cap', 'th', 'br', 't']) this[k] = new Float64Array(n); this.cap.fill(99); this.i0 = 0; this.i0u = 0; this.S0 = 0; this.m = n; }
   shape() { const { e, k, dl, m } = this; let g = this.i0; for (let i = 0; i < m; i++) { k[i] = bend(e, i, m, g); const q = 1 - e[i] * B.k[g], d1 = i < m - 1 ? (e[i + 1] - e[i]) / DS : 0; dl[i] = DS * Math.sqrt(q * q + d1 * d1); if (++g >= M) g = 0; } let p = k[0]; for (let i = 1; i < m - 1; i++) { const c = k[i]; k[i] = .25 * p + .5 * c + .25 * k[i + 1]; p = c; } }
   // brk = how firmly this person brakes when he plans it (1 = 35 % pedal), safe = how much of the brake the bend allows he really uses (more than 1 = he does not know about the rear axle)
+  // The table look-ups (limit, acc, brakeMax above) are written out here: 100 nodes, 18 times a second, for twelve drivers. One place in the table serves all columns of the same speed. Same numbers bit for bit (test/race-lines.test.mjs)
   speeds(v0, use, brk = .5, vMax = 99, acc = 1, safe = .8, push = 0) {
-    const grip = Math.max(use, .9), E = env(), { k, v, vb, vl, dl, cap, th, br, t, m } = this;
-    let g = this.i0; for (let i = 0; i < m; i++) { const q = Math.abs(k[i]) + 1e-6, uk = use * B.gain[g]; if (++g >= M) g = 0; let x = 12.5; for (let r = 0; r < 3; r++) x = Math.sqrt(uk * E.limit(x < 13.6 ? x : 13.6, 1) / q); vl[i] = x < vMax ? x : vMax; if (cap[i] < vl[i]) vl[i] = cap[i]; }
+    const grip = Math.max(use, .9), E = env(), { k, v, vb, vl, dl, cap, th, br, t, m } = this, L0 = E.lim[0], L1 = E.lim[1], L2 = E.lim[2], L3 = E.lim[3], L4 = E.lim[4], A0 = E.ax[0], A1 = E.ax[1], A2 = E.ax[2], DV = V1 - V0, NU = NVv - 1, UM = NVv - 1.001, NJ = NA - 1, JM = NA - 1.001;
+    let g = this.i0; for (let i = 0; i < m; i++) { const q = Math.abs(k[i]) + 1e-6, uk = use * B.gain[g]; if (++g >= M) g = 0; let x = 12.5; for (let r = 0; r < 3; r++) { let p = ((x < 13.6 ? x : 13.6) - V0) / DV * NU; p = p < 0 ? 0 : p > UM ? UM : p; const n = p | 0; x = Math.sqrt(uk * (L1[n] + (L1[n + 1] - L1[n]) * (p - n)) / q); } vl[i] = x < vMax ? x : vMax; if (cap[i] < vl[i]) vl[i] = cap[i]; }
     // backwards: how fast may I be here so that foot off (and my kind of brake where the bend allows it) is still in time for what comes
-    vb[m - 1] = vl[m - 1]; for (let i = m - 2; i >= 0; i--) { const w = vb[i + 1], u = w < 13.6 ? w : 13.6, ay = Math.min(w * w * Math.max(Math.abs(k[i]), i + 2 < m ? Math.abs(k[i + 2]) : 0), 20); let a = -E.acc(u, ay, 1); if (brk > 0) { const b = Math.min(.35 * brk, .75 * safe * E.brakeMax(u, ay)) * 5; if (b > 0) a += b * Math.max(0, -E.acc(u, ay, 2) - a) * clamp((1.02 * E.limit(u, 1) - ay) / (.12 * E.limit(u, 1)), .35, 1); } const x = Math.sqrt(w * w + 2 * (a > .3 ? a : .3) * dl[i]); vb[i] = x < vl[i] ? x : vl[i]; }
+    vb[m - 1] = vl[m - 1]; for (let i = m - 2; i >= 0; i--) {
+      const w = vb[i + 1], u = w < 13.6 ? w : 13.6, ay = Math.min(w * w * Math.max(Math.abs(k[i]), i + 2 < m ? Math.abs(k[i + 2]) : 0), 20); let p = (u - V0) / DV * NU; p = p < 0 ? 0 : p > UM ? UM : p; const n = p | 0, f = p - n, l1 = L1[n] + (L1[n + 1] - L1[n]) * f; let c = ay / l1 * NJ; c = c > JM ? JM : c < 0 ? 0 : c; let j = c | 0, y = c - j, q = n * NA + j; const a1 = -((A1[q] * (1 - y) + A1[q + 1] * y) * (1 - f) + (A1[q + NA] * (1 - y) + A1[q + NA + 1] * y) * f); let a = a1;
+      if (brk > 0) { const l2 = L2[n] + (L2[n + 1] - L2[n]) * f; let bm; if (u < 4) bm = E.brakeMax(u, ay); else { const l3 = L3[n] + (L3[n + 1] - L3[n]) * f, l4 = L4[n] + (L4[n + 1] - L4[n]) * f; if (ay >= l3) { const z = (ay - l3) / Math.max(.05, l2 - l3); bm = z >= 1 ? .2 : .45 - .25 * z; } else bm = ay >= l4 ? .7 - .25 * (ay - l4) / Math.max(.05, l3 - l4) : .9 - .2 * ay / Math.max(l4, .1); }
+        const b = Math.min(.35 * brk, .75 * safe * bm) * 5; if (b > 0) { c = ay / l2 * NJ; c = c > JM ? JM : c < 0 ? 0 : c; j = c | 0; y = c - j; q = n * NA + j; a += b * Math.max(0, -((A2[q] * (1 - y) + A2[q + 1] * y) * (1 - f) + (A2[q + NA] * (1 - y) + A2[q + NA + 1] * y) * f) - a) * clamp((1.02 * l1 - ay) / (.12 * l1), .35, 1); } }
+      const x = Math.sqrt(w * w + 2 * (a > .3 ? a : .3) * dl[i]); vb[i] = x < vl[i] ? x : vl[i]; }
     // forwards from the present speed: foot down where possible, otherwise as much gas or brake as needed
     let x = v0 > .5 ? v0 : .5, tt = 0; v[0] = x; t[0] = 0; for (let i = 0; i < m - 1; i++) {
-      const u = x < 13.6 ? x : 13.6, ay = Math.min(x * x * Math.abs(k[i]), 20), l1 = E.limit(u, 1), l0 = E.limit(u, 0), ac = E.acc(u, ay, 1), w = vb[i + 1], need = (w * w - x * x) / (2 * dl[i]); let a;
+      const u = x < 13.6 ? x : 13.6, ay = Math.min(x * x * Math.abs(k[i]), 20); let p = (u - V0) / DV * NU; p = p < 0 ? 0 : p > UM ? UM : p; const n = p | 0, f = p - n, l1 = L1[n] + (L1[n + 1] - L1[n]) * f, l0 = L0[n] + (L0[n + 1] - L0[n]) * f; let c = ay / l1 * NJ; c = c > JM ? JM : c < 0 ? 0 : c; let j = c | 0, y = c - j, q = n * NA + j;
+      const ac = (A1[q] * (1 - y) + A1[q + 1] * y) * (1 - f) + (A1[q + NA] * (1 - y) + A1[q + NA + 1] * y) * f, w = vb[i + 1], need = (w * w - x * x) / (2 * dl[i]); let a;
       // on power the front gets lighter and grips less: near the limit only so much throttle as leaves the front enough
-      let tm = acc * (ay <= grip * l0 ? 1 : l1 > l0 + .02 ? clamp((grip * l1 - ay) / (grip * (l1 - l0)), 0, 1) : 0); if (push > tm) tm = push; const af = ac + tm * (E.acc(u, ay < l0 ? ay : l0, 0) - ac);
-      if (af <= need) { a = af; th[i] = tm; br[i] = 0; } else if (need >= ac) { a = need; th[i] = clamp((need - ac) / Math.max(.05, af - ac), 0, 1) * tm; br[i] = 0; } else { const y2 = Math.min(x * x * Math.max(Math.abs(k[i]), i + 3 < m ? Math.abs(k[i + 3]) : 0), 20), pb = Math.max(.15, ac - E.acc(u, ay, 2)), want = .2 * (ac - need) / pb, bm = safe * E.brakeMax(u, y2), b = want < bm ? want : Math.min(bm + .5 * (want - bm), bm * 1.3, .85); a = ac - pb * b * 5; th[i] = 0; br[i] = b; }
-      let y = x * x + 2 * a * dl[i]; y = Math.sqrt(y > .3 ? y : .3); tt += dl[i] * 2 / (x + y); x = y; v[i + 1] = x; t[i + 1] = tt; } th[m - 1] = th[m - 2]; br[m - 1] = br[m - 2];
+      let tm = acc * (ay <= grip * l0 ? 1 : l1 > l0 + .02 ? clamp((grip * l1 - ay) / (grip * (l1 - l0)), 0, 1) : 0); if (push > tm) tm = push; c = (ay < l0 ? ay : l0) / l0 * NJ; c = c > JM ? JM : c < 0 ? 0 : c; j = c | 0; y = c - j; q = n * NA + j; const af = ac + tm * ((A0[q] * (1 - y) + A0[q + 1] * y) * (1 - f) + (A0[q + NA] * (1 - y) + A0[q + NA + 1] * y) * f - ac);
+      if (af <= need) { a = af; th[i] = tm; br[i] = 0; } else if (need >= ac) { a = need; th[i] = clamp((need - ac) / Math.max(.05, af - ac), 0, 1) * tm; br[i] = 0; } else {
+        const y2 = Math.min(x * x * Math.max(Math.abs(k[i]), i + 3 < m ? Math.abs(k[i + 3]) : 0), 20), l2 = L2[n] + (L2[n + 1] - L2[n]) * f; let bq; if (u < 4) bq = E.brakeMax(u, y2); else { const l3 = L3[n] + (L3[n + 1] - L3[n]) * f, l4 = L4[n] + (L4[n + 1] - L4[n]) * f; if (y2 >= l3) { const z = (y2 - l3) / Math.max(.05, l2 - l3); bq = z >= 1 ? .2 : .45 - .25 * z; } else bq = y2 >= l4 ? .7 - .25 * (y2 - l4) / Math.max(.05, l3 - l4) : .9 - .2 * y2 / Math.max(l4, .1); }
+        c = ay / l2 * NJ; c = c > JM ? JM : c < 0 ? 0 : c; j = c | 0; y = c - j; q = n * NA + j; const pb = Math.max(.15, ac - ((A2[q] * (1 - y) + A2[q + 1] * y) * (1 - f) + (A2[q + NA] * (1 - y) + A2[q + NA + 1] * y) * f)), want = .2 * (ac - need) / pb, bm = safe * bq, b = want < bm ? want : Math.min(bm + .5 * (want - bm), bm * 1.3, .85); a = ac - pb * b * 5; th[i] = 0; br[i] = b; }
+      let s = x * x + 2 * a * dl[i]; s = Math.sqrt(s > .3 ? s : .3); tt += dl[i] * 2 / (x + s); x = s; v[i + 1] = x; t[i + 1] = tt; } th[m - 1] = th[m - 2]; br[m - 1] = br[m - 2];
   }
   time() { return this.t[this.m - 1]; }
 }
@@ -111,8 +123,9 @@ export const CORNERS = [
 export const KINDS = ['inside', 'outside', 'early', 'late', 'wide'];
 export const cornerAt = (s) => { s = wrapS(s); for (let i = 0; i < CORNERS.length; i++) if (s < CORNERS[i].to) return i; return 0; };   // the corner ahead (or the one we are in)
 export const FAM = [];                                            // FAM[corner][kind] = Float64Array(M): offset from the racing line, 0 far away
-export function buildFamilies() {
-  if (FAM.length) return FAM; calibrate(); const lo = new Float64Array(400), hi = new Float64Array(400), wd = new Float64Array(400), d = new Float64Array(400), e = new Float64Array(400), ramp = (x, a, b) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+export function buildFamilies() { build(); return FAM; }
+function* families() {
+  const lo = new Float64Array(400), hi = new Float64Array(400), wd = new Float64Array(400), d = new Float64Array(400), e = new Float64Array(400), ramp = (x, a, b) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
   for (const c of CORNERS) {
     const row = {}, g0 = Math.round((c.from - 46) / DS), n = Math.round((c.to - c.from + 100) / DS); for (const kind of KINDS) {
       for (let i = 0; i < n; i++) {
@@ -123,9 +136,9 @@ export function buildFamilies() {
         else if (kind === 'late') { if (Math.abs(r - 5) < 1.6) u1 = .15; if (Math.abs(r + 6) < 2) u0 = .9; } else if (kind === 'wide') { if (Math.abs(t + 5) < 4) u0 = W - .5; if (Math.abs(r + 4) < 2.5) u0 = 1.45; if (Math.abs(r - 8) < 1.6) u1 = .2; }
         u0 = clamp(u0, 0, W - .1); u1 = clamp(u1, u0 + .05, W); if (c.side > 0) { hi[i] = h - u0; lo[i] = h - u1; } else { lo[i] = l + u0; hi[i] = l + u1; }
       }
-      e.fill(0); solve(e, n, d, wd, lo, hi, null, 0, 30, 1); const o = new Float64Array(M); for (let i = 0; i < n; i++) { const g = ((g0 + i) % M + M) % M, w = ramp(Math.min(i, n - 1 - i) * DS, 0, 8); o[g] = clamp(e[i] * w, B.lo[g], B.hi[g]); } row[kind] = o;
+      e.fill(0); solve(e, n, d, wd, lo, hi, null, 0, 30, 1); const o = new Float64Array(M); for (let i = 0; i < n; i++) { const g = ((g0 + i) % M + M) % M, w = ramp(Math.min(i, n - 1 - i) * DS, 0, 8); o[g] = clamp(e[i] * w, B.lo[g], B.hi[g]); } row[kind] = o; yield;
     } FAM.push(row);
-  } return FAM;
+  }
 }
 // time over the stretch of a corner on a given line, against the racing line, at grip share `use` (for choosing and for the tests)
 export function lineCost(c, off, use = 1, brk = .5) { const P = new Path(180), C = CORNERS[c], g0 = Math.round((C.from - 30) / DS), n = Math.round((C.to - C.from + 76) / DS), run = (f) => { P.i0 = (g0 + M) % M; P.m = n; for (let i = 0; i < n; i++) P.e[i] = f ? f[(P.i0 + i) % M] : 0; P.shape(); P.speeds(B.v[P.i0], use, brk); return P.time() + (13.3 - P.v[n - 1]) * .9; }; return run(off) - run(null); }

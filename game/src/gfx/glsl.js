@@ -21,7 +21,7 @@ uniform vec3 uSunDir,uSunE,uSH[9]; uniform sampler2DShadow tSh0,tSh1; uniform ma
 uniform sampler2D tAmb,tBnc; uniform vec4 uAmbBox; uniform samplerCube tEnv; uniform float uEnvMip; uniform sampler3D tN3; uniform vec4 uKart; uniform vec4 uGhostK; uniform float uSpecK; uniform vec3 uFiN,uFiB,uFiG;      // how strongly sky and pale ground light up the shade: standing things from the sky, from the ground, the ground itself
 layout(location=0) out vec4 oC;
 layout(location=1) out vec4 oM;
-vec3 gSun,gAmb,gS0,gA0,gP,gN; float gV;
+vec3 gSun,gAmb,gS0,gA0,gP,gN,gSm,gAm; float gV;
 float n3(vec3 p){ return texture(tN3,p).r; }
 float n3o(vec3 p,float s){ return texture(tN3,p*s*.0625).r; }       // about one feature per 1/s metres
 uniform vec2 uNz; float ign(vec2 p){ return fract(52.9829189*fract(dot(p+uNz,vec2(.06711056,.00583715)))); }
@@ -70,7 +70,11 @@ vec3 shade(Surf s,vec3 amb){
   vec2 ab=envAB(r,nv); vec3 R=reflect(-s.V,s.N); R=normalize(mix(R,s.N,a*.35)); vec3 er=envL(R,r)*(f0*ab.x+ab.y*min(50.*f0.g,1.))*s.spao; 
   if(s.coat>0.){ float cr=specAA(s.N,s.coatR),ca=cr*cr,ca2=ca*ca,cf=(.04+.96*pow(1.-lh,5.))*s.coat,ce=(.04+.96*pow(1.-nv,5.))*s.coat; c*=1.-ce; emi_*=1.-ce; sp*=1.-ce; er*=1.-ce; sp+=D_GGX(nh,ca2)*V_Sm(nv,max(nl,1e-3),ca2)*cf*(PI*uSunE)*sn; er+=envL(reflect(-s.V,s.N),cr)*ce*s.spao; }
   gAmb=emi_+er*uSpecK; gSun=c+sp*uSpecK;
-  { float n0=saturate(dot(s.Ng,L)),h0=saturate(dot(s.Ng,H)),b=max(s.rough,.45); b*=b; b*=b; gS0=(dif*n0+D_GGX(h0,b)*V_Sm(max(dot(s.Ng,s.V),.02),max(n0,1e-3),b)*F*(PI*n0))*uSunE; gA0=dif*amb; gV=s.vis; gP=s.P; gN=s.Ng; }
+  { float n0=saturate(dot(s.Ng,L)),h0=saturate(dot(s.Ng,H)),b=max(s.rough,.45); b*=b; b*=b; gS0=(dif*n0+D_GGX(h0,b)*V_Sm(max(dot(s.Ng,s.V),.02),max(n0,1e-3),b)*F*(PI*n0))*uSunE; gA0=dif*amb; gV=s.vis; gP=s.P; gN=s.Ng;
+#ifdef GMEAN
+    { const vec4 M=GMEAN; float q=M.a*M.a; q*=q; gSm=(M.rgb*n0+D_GGX(h0,q)*V_Sm(max(dot(s.Ng,s.V),.02),max(n0,1e-3),q)*F*(PI*n0))*uSunE; gAm=M.rgb*amb; }
+#endif
+  }
   return gSun+gAmb; }
 // colours are written compressed so that the multisample resolve stays smooth on bright edges
 // oC holds the finished colour, oM the square root of what the karts' shadows leave of the light here (its shadow travels with the kart, not with the ground, so it must not be motion-blurred like the ground) + still world 1 / kart 0
@@ -82,7 +86,14 @@ vec4 outS(vec3 u,vec3 sh){ vec4 o=outc(sh,1.); oM.rgb=sqrt(clamp((sh+EPS)/(u+EPS
 #ifndef STILLTAP
 #define STILLTAP sunStill2
 #endif
-vec4 outM(vec3 c,float k,float ao){ float v=gV; vec3 S=gS0*v,q=c*clamp((S*k+gA0*ao+EPS)/(S+gA0+EPS),0.,1.); if(k<.995&&dot(uMot,uMot)>1e-5){ v*=.5; for(int i=0;i<4;i++) v+=STILLTAP(gP+uMot*((float(i)+.5)*.25-.5),gN); v/=4.5; } S=gS0*v; vec4 o=outc(q,1.); oM.rgb=sqrt(clamp((S*k+gA0*ao+EPS)/(S+gA0+EPS),0.,1.)); return o; }
+vec4 outM(vec3 c,float k,float ao){ float v=gV; vec3 S=gS0*v,q=c*clamp((S*k+gA0*ao+EPS)/(S+gA0+EPS),0.,1.); if(k<.995&&dot(uMot,uMot)>1e-5){ v*=.5; for(int i=0;i<4;i++) v+=STILLTAP(gP+uMot*((float(i)+.5)*.25-.5),gN); v/=4.5; } vec4 o=outc(q,1.);
+// GMEAN: colour and roughness of this ground on average. The share must not hold the grain of the ground: the motion blur smears the ground and multiplies with the share, so the grain stood sharp in the kart's shadow
+#ifdef GMEAN
+  vec3 A=gAm; S=gSm*v;
+#else
+  vec3 A=gA0; S=gS0*v;
+#endif
+  oM.rgb=sqrt(clamp((S*k+A*ao+EPS)/(S+A+EPS),0.,1.)); return o; }
 // small things on the ground or on a belt (dry leaves, stones, bolts): in the blur nearly everything comes from the ground around them, so its share of light counts (A = its light from the sky, ka = dark place under the kart)
 vec4 outL(vec3 c,float k,float ka,vec3 A){ vec3 q=c*clamp((gS0*gV*k+gA0*ka+EPS)/(gS0*gV+gA0+EPS),0.,1.),up=vec3(0.,1.,0.); float v=STILLTAP(gP,up)*.5; for(int i=0;i<4;i++) v+=STILLTAP(gP+uMot*((float(i)+.5)*.25-.5),up); vec3 S=uSunE*.2924*(v/4.5); vec4 o=outc(q,1.); oM.rgb=sqrt(clamp((S*k+A*ka+EPS)/(S+A+EPS),0.,1.)); return o; }
 vec4 outL(vec3 c,float k){ return outL(c,k,1.,shE(vec3(0.,1.,0.))*.5*uFiN); }      // the same on a belt

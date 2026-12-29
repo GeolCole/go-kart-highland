@@ -1,8 +1,8 @@
 // REPLAY. Tape = memory of what was on the screen: the complete state of every kart (place, pedals, sound values, the driver's body), 60 times a second, the last
 // 60 seconds. TV = trackside cameras of the film, cut by where the kart is. Replay = playing it: slow motion, pause, back and forward, cameras. Tape and TV run in node.
-import { CHANNELS, clipOf } from './driver.js';
+import { CHANNELS, clipOf, eyeClip } from './driver.js';
 import { sAtTime, wrapA, L, LAP } from './track.js';
-import { Cams } from './cams.js';
+import { Cams, POLE } from './cams.js';
 import { Ghost } from './game.js';
 import { around } from './kartcam.js';
 import { decode, encode, DEFAULT } from './avatar.js';
@@ -149,8 +149,7 @@ export class Replay {
     const ang = this.v === 'tv' && q.force === undefined ? null : q.force ?? null, tv = this.v === 'tv'; let cut = this.jump; this.jump = false; if (tv) { const c = this.cam.at(tp, t, this.i, st, (kind) => { if (cams.view !== kind) { cams.view = kind; cut = true; } }, ang); if (c) cut = true; const K = this.cam.p.model, own = K === 'chase' && this.cam.shot >= 0 && TV[this.cam.shot].k === 'chase' || K === 'eye'; cams.over = own ? null : { ...this.cam.p, cut }; }
     else if (this.v === 'orbit') { this.az += (.16 * Math.min(1, rp) + 1.9 * (I.lookX || 0)) * dt; this.el_ = clamp(this.el_ - (I.lookY || 0) * dt * .8, -.17, .8); cams.over = { ...around(st, { a: 2.5 - this.az, e: .24 + this.el_, d: 4.6, t: [0, 0, .5], f: 36, pan: 0 }), bokeh: .15, cut }; } else { if (cams.view !== this.v) { cams.view = this.v; cut = true; } cams.over = null; }
     if (cut) cams.cut(); cams.update(dt * rp, st, this.v === 'orbit' || tv ? 0 : I.lookX, this.v === 'orbit' || tv ? 0 : -I.lookY, g.camera); if (cut || cams.jump) { cams.jump = false; if (g.world.cut) g.world.cut(); } st.view = cams.model; st.focus = cams.focus; st.bokeh = cams.bokeh; if (this.was !== cams.model) { this.was = cams.model; g.world.kart.setView(cams.model); }
-    // in first person the hands stay on the wheel, as in main.js
-    if (cams.model === 'eye' && st.body) st.body.clip = null; g.world.kart.setPose(st); g.world.update(dt * Math.min(1, rp), st, g.camera); g.world.render(g.camera, dt, st); if (g.snd) { const so = Object.assign(this.so || (this.so = {}), st); so.paused = r <= 0 || fast; so.rate = Math.min(1, Math.max(.1, rp)); const p = cams.over; so.ear = p && this.v !== 'orbit' && (this.cam.shot < 0 ? null : ['tripod', 'fly'].includes((TV[this.cam.shot] || {}).k)) ? { x: p.x, y: p.y, h: p.yaw } : null; so.earCut = cut; so.view = so.ear ? 'chase' : st.view === 'pit' ? 'chase' : st.view; g.snd.update(so, dt); } g.hud.update(HIDE, dt); this.draw(dt, r, fast);
+    if (cams.model === 'eye') eyeClip(st.body); g.world.kart.pole = cams.model === 'chase' ? POLE : 1; g.world.kart.setPose(st); g.world.update(dt * Math.min(1, rp), st, g.camera); g.world.render(g.camera, dt, st); if (g.snd) { const so = Object.assign(this.so || (this.so = {}), st); so.paused = r <= 0 || fast; so.rate = Math.min(1, Math.max(.1, rp)); const p = cams.over; so.ear = p && this.v !== 'orbit' && (this.cam.shot < 0 ? null : ['tripod', 'fly'].includes((TV[this.cam.shot] || {}).k)) ? { x: p.x, y: p.y, h: p.yaw } : null; so.earCut = cut; so.view = so.ear ? 'chase' : st.view === 'pit' ? 'chase' : st.view; g.snd.update(so, dt); } g.hud.update(HIDE, dt); this.draw(dt, r, fast);
   }
   // ---------------------------------------------------------------- text on the screen
   hint() {

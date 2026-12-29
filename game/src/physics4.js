@@ -86,7 +86,7 @@ const REST = .45;               // only this share of the peak slip is elastic d
 const XW = Float64Array.of(a, a, -b, -b);
 
 // ------------------------------------------------------------------ unevenness of the ground: saw cuts between the slabs (metres along the centre line, 20 % skew) and fine roughness, as load factor
-const CUTS = [0, 951, 1925, 2514, 3109, 3860, 4764, 5640, 6659, 7159, 7908, 8568, 9383, 9868, 10529, 11037, 12070, 12877, 13637, 14676, 15354, 16069, 16837, 17331, 17805, 18447, 19254, 20057, 20622, 21265, 22180, 22837, 23570, 24221, 25177, 25822, 26633, 27253, 28170, 28982, 29479, 30372, 31339, 32236, 32796, 33546, 34583, 35536, 36480, 36968, 37509, 38359, 38987, 39556, 40387, 41412, 42042, 43022, 43915, 44778, 45303, 46202, 46947, 47619, 48409, 49457, 50230, 50997, 51571, 52078, 52896, 53574, 54258, 55072, 55865, 56331, 57317, 58199, 58669, 59332, 59993, 60888, 61787, 62614, 63322];
+export const CUTS = [0, 951, 1925, 2514, 3109, 3860, 4764, 5640, 6659, 7159, 7908, 8568, 9383, 9868, 10529, 11037, 12070, 12877, 13637, 14676, 15354, 16069, 16837, 17331, 17805, 18447, 19254, 20057, 20622, 21265, 22180, 22837, 23570, 24221, 25177, 25822, 26633, 27253, 28170, 28982, 29479, 30372, 31339, 32236, 32796, 33546, 34583, 35536, 36480, 36968, 37509, 38359, 38987, 39556, 40387, 41412, 42042, 43022, 43915, 44778, 45303, 46202, 46947, 47619, 48409, 49457, 50230, 50997, 51571, 52078, 52896, 53574, 54258, 55072, 55865, 56331, 57317, 58199, 58669, 59332, 59993, 60888, 61787, 62614, 63322];
 export const SKEW = .2, CLEN = centre.L; const RN = 8192 * 4, RQ = RN / CLEN, ROUGH = new Float32Array(RN + 1);
 (() => {
   let s = 12345; const rnd = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff * 2 - 1; const w = new Float32Array(RN); for (let i = 0; i < RN; i++) w[i] = rnd();
@@ -196,7 +196,7 @@ export class Kart {
         FX[i] = fx; FY[i] = fy; S4[i] = e; S += fx; Fy += fy; Mz += -b * fy - yw[i] * fx;
       } Fx += S; }
     // --- body
-    const dir = clamp(u * 3.3333, -1, 1), Da = .5 * rho * CdA * this.cd * u * (u < 0 ? -u : u), Rr = (crr * M * G + this.crF * this.nf0 + this.crR * this.nr0) * dir; Fx -= Rr; let ex = Fx - Da; if (this.wX > 0) { const q = u * (u < 0 ? -u : u); ex -= this.wX * q; Mz += this.wM * q; } if (this.sX > 0) { ex -= this.sX * dir; Mz += this.sM * dir; } if (this.rev) ex -= 330 * clamp((u + 1.25) * 2.5, 0, 1);      // rolled back by hand after a nose-in stop
+    const dir = clamp(u * 3.3333, -1, 1), Da = .5 * rho * CdA * this.cd * u * (u < 0 ? -u : u), Rr = (crr * M * G + this.crF * this.nf0 + this.crR * this.nr0) * dir, hold = this.rev && Fx > 0 ? (Fx < 1600 ? Fx : 1600) : 0; Fx -= Rr; let ex = Fx - Da; if (this.wX > 0) { const q = u * (u < 0 ? -u : u); ex -= this.wX * q; Mz += this.wM * q; } if (this.sX > 0) { ex -= this.sX * dir; Mz += this.sM * dir; } if (this.rev) ex -= 330 * clamp((u + 1.25) * 2.5, 0, 1) + hold * clamp((u + 1.6) * 2.5, 0, 1);      // rolled back by hand after a nose-in stop; whoever does that lifts the scrubbing tyres a little (hold), so it goes as well with the wheel turned
     D[0] = (ex + M * r * v) / (M + p.mW); D[1] = Fy / M - r * u; D[2] = Mz / this.Iz; this.Fx_ = Fx; this.Fy_ = Fy; this.Dr = Da + Rr;
     // --- rear axle and engine
     const fe = this.engine(ve, this.at), B = this.fb; let f, I;

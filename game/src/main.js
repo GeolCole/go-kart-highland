@@ -10,14 +10,14 @@ import { keyLine } from './pads.js';
 import { Game, CORNERS } from './game.js';
 import { Hud, callAt, turnAt, fmt, sgn, SHOW0 } from './hud.js';
 import { UI, revHTML, cap1, MODES } from './ui.js';
-import { Cams, VIEWS, VNAME } from './cams.js';
+import { Cams, VIEWS, VNAME, POLE } from './cams.js';
 import { LapRec, review, TIPS } from './coach.js'; import { startSheet } from './start.js'; import { Clock } from './clock.js';
 import { Board, packGhost } from './board.js';
 import { Locator, LAP } from './track.js';
 import { Human } from './auto.js';
-import { buildFamilies } from './lines.js';
+import { buildFamilies } from './lines.js'; import { prepare } from './race.js';
 import { encode, decode, DEFAULT as LOOK0, DYE, SKIN_DYE } from './avatar.js';
-import { Racing, RACE0, raceSet } from './racing.js';
+import { Racing, RACE0, raceSet } from './racing.js'; import { eyeClip, OWN } from './driver.js';
 import { Extras, PARTS } from './extras.js';
 import { Touch, COARSE } from './touch.js';
 import { Awake } from './awake.js';
@@ -187,8 +187,8 @@ async function boot() {
   const timer = new Clock(), inTurn = () => { const P = API.extras && API.extras.party; return P && P.c && P.c.cur && P.phase && !P.free ? P : null; };
   const clockOf = (dt) => { // the family challenge has rules of its own (only grass costs time)
     const P = inTurn(), o = {}; if (P) { const a = P.c.cur.laps, n = a.length; o.last = n ? a[n - 1].ms / 1000 : null; o.best = n ? Math.min(...a.map(q => q.ms)) / 1000 : null; o.why = P.cut ? '5 seconds added' : ''; } return timer.look(game, dt, o); };
-  const vm = { show: {}, dRef: null, dBest: null }; let last = 0, fN = 0, fT = 0, fMax = 0, fps = 0, cpu = 0;
-  const where = () => { const w = world.loading || busy && ui.page !== 'pit'; if (w && ++waits < 30) return 'wait'; if (!w) waits = 0; return ui.page === 'pit' ? 'pit' : ui.page || pod.on ? '' : game.kind === 'out' && !racing.on ? 'out' : 'drive'; }, frEl = document.createElement('div'); frEl.className = 'fr'; ui.el.append(frEl);
+  const vm = { show: {}, dRef: null, dBest: null }; let last = 0, fN = 0, fT = 0, fMax = 0, fps = 0, cpu = 0, drv = false;
+  const where = () => { const w = world.loading || busy && ui.page !== 'pit' || !drv && game.mode === 'pit'; if (w && ++waits < 30) return 'wait'; if (!w) waits = 0; return ui.page === 'pit' ? 'pit' : ui.page || pod.on ? '' : game.kind === 'out' && !racing.on ? 'out' : 'drive'; }, frEl = document.createElement('div'); frEl.className = 'fr'; ui.el.append(frEl);
   const frame = (now, dt) => {
     const t0 = performance.now(); input.lock = game.mode === 'drive' && !ui.page; input.poll(now, dt); if ((!ctx || ctx.state !== 'running') && now - (sound.t || -9) > .4 && (input.edge.length || input.thr > .3)) { sound.t = now; sound(); } if (ui.page) ui.nav(input.edge, dt); else if (!pod.on) { for (const a of [...input.edge]) press(a, now); if (!ui.page) holdKeys(now); }
     if (input.lost && game.mode !== 'pit' && !ui.page && input.device === 'pad') { if (racing.net) { if (!hud.tOn) hud.toast('Controller lost. Press any button on it', 2500); } else pause('Controller lost'); } ui.message('lost', input.lost && ui.page === 'pause' ? 'Controller lost. Switch it on again and press any button, or go on with the keyboard.' : null); ui.message('unk', input.unknown && !input.active && ui.page === 'pit' ? 'This controller is new to the browser. Open Settings, Controller, "Set up the controller by hand". It takes one minute.' : null);
@@ -196,6 +196,7 @@ async function boot() {
     if (racing.on || (ui.page === 'pit' && (pitT += dt) > 10)) { if (pod.want) pod.prepare(); }
     if (pod.on && pod.race !== racing.race) pod.stop(); if (pod.on) { for (const a of input.edge) if (a === 'A' || a === 'B' || a === 'MENU') pod.stop(); if (racing.on) { const s = racing.frame(dt); s.paused = true; if (snd) snd.update(s, dt); } if (lobby) lobby.tick(dt); skipEl.classList.add('on'); return; }
     if (plug.take) { plug.take(dt, now); return; }
+    if (!drv && game.mode === 'pit' && !racing.on && !world.loading) drv = prepare(4);      // the computer drivers rehearse unseen while somebody stands in the pits, a few milliseconds per picture: then the first race runs evenly from the start. The picture quality is not judged meanwhile
     const st = racing.on ? racing.frame(dt) : game.frame(dt); events(); if (lobby) lobby.tick(dt); for (const f of plug.ticks) f(dt, st); if (game.cut) { game.cut = false; cams.cut(); if (world.cut) world.cut(); }
     // four hard hits within a hundred seconds, by somebody without driving help: he hears once that there is some
     if (st.impact > 1.8 && now - (hits[hits.length - 1] ?? -9) > 2 && !racing.net && !ui.page) { hits.push(now); while (now - hits[0] > 100) hits.shift(); const H = API.extras && API.extras.help, n = board.player(), T = cfg.told || (cfg.told = {}); if (hits.length >= 4 && H && H.word && H.word(n) === 'Off' && !T[n]) { T[n] = 1; save(); hud.toast(input.device === 'touch' ? 'Too hard? Tap <b>Help</b> at the top right. The kart then brakes and steers with you' : input.device === 'key' ? 'Too hard? Press <kbd>H</kbd>. The kart then brakes and steers with you' : `Driving help can brake and steer with you: ${ui.s('MENU')}, then Driving help`, 7000); } }
@@ -205,7 +206,7 @@ async function boot() {
     { const on = input.device === 'key' && !cfg.keyed && !ui.page && !hideAll && !plug.take && !TOUCH && (led && game.kind === 'out' || game.mode === 'drive' && !(racing.on && racing.phase !== 'race' && racing.phase !== 'quali')); if (on && game.mode === 'drive' && !game.paused) { keyT += dt; if (keyT > 9) { cfg.keyed = 1; save(); } } keyEl.classList.toggle('on', on); keyEl.classList.toggle('up', led); }
     if (cams.view === 'pit' && Math.hypot(input.lookX, input.lookY) > .7) { if (!cams.flick) { cams.flick = true; cams.next(); } } else cams.flick = false;
     cams.high = cfg.camHigh ?? input.device === 'touch'; if (cfg.look !== seenLook) { seenLook = cfg.look; cams.tall = look().height; } cams.update(dt, st, ui.page ? 0 : input.lookX, ui.page ? 0 : -input.lookY, camera); st.view = cams.model; st.focus = cams.focus; st.bokeh = cams.bokeh; if (cams.jump) { cams.jump = false; if (world.cut) world.cut(); } if (cams.model !== model) { model = cams.model; world.kart.setView(model); }
-    const gs = (show.ghost || game.chase) && !hideAll && game.mode === 'drive' && !racing.on ? game.ghostState() : null; if (world.ghost) { world.ghost.visible = !!gs; if (gs) world.ghost.setPose(gs); } if (cams.model === 'eye' && st.body) st.body.clip = null;      // nobody takes a hand off the wheel in front of his own eyes at 48 km/h
+    const gs = (show.ghost || game.chase) && !hideAll && game.mode === 'drive' && !racing.on ? game.ghostState() : null; if (world.ghost) { world.ghost.visible = !!gs; if (gs) world.ghost.setPose(gs); } if (cams.model === 'eye') eyeClip(st.body); world.kart.pole = cams.model === 'chase' ? POLE : 1;
     lineFade(dt); world.kart.setPose(st); world.update(dt, st, camera); world.render(camera, dt, st); st.menu = !!ui.page; if (snd) snd.update(st, dt); input.rumble.update(now * 1000, st, !game.paused && game.mode === 'drive' && !ui.page);
     if (revT > 0 && revT < 90 && !game.paused) { revT -= dt; if (revT <= 0) hud.review(null); } if (note && !game.paused) { note.t -= dt; if (note.t <= 0) note = null; }
     // displays
@@ -218,7 +219,7 @@ async function boot() {
   };
   const loop = (t) => { requestAnimationFrame(loop); if (!tu.beat(t)) return; if (TOUCH) { if (typing()) { if (t / 1000 - last < .4) return; } if (sizeLate && !field()) { sizeLate = false; dispatchEvent(new Event('resize')); } } const now = t / 1000, dt = last ? Math.min(Math.max(now - last, .0005), .25) : 1 / 60; last = now; try { frame(now, dt); errs = 0; } catch (e) { oops('picture', e); if (++errs === 90) again('Something went wrong.'); } }; let errs = 0;
 
-  let clock = 0; const hits = [], API = window.__game = { game, input, ui, hud, cams, world, cfg, camera, renderer, gpu, soft, assets, hooks, get snd() { return snd; }, get ctx() { return ctx; }, sound, frame: (dt) => { clock += dt; frame(clock, dt); }, get fps() { return fps; }, get tune() { return { rs: tu.rs, cap: tu.cap, level: qn, trial: !!tu.trial }; }, tu, setView, lineOf, review, awake, CORNERS, board, parked, fade, Human, racing, beep, size, mine, listOf, ...plug, plug, pitItems: ui.pitItems, pitRight: ui.pitRight, pauseItems: ui.pauseItems, resultItems: ui.resultItems, addPage: (k, X) => ui.addPage(k, X), addMode(k, o) { MODES[k] = [o.label, o.text, o.order ?? 30, o.prompt, o.start]; }, touch, TOUCH, PHONE, lobby, pod, get hidden() { return hideAll; }, get take() { return plug.take; }, set take(f) { plug.take = f; }, get takeKey() { return plug.takeKey; }, set takeKey(f) { plug.takeKey = f; } };
+  let clock = 0; const hits = [], API = window.__game = { game, input, ui, hud, cams, world, cfg, camera, renderer, gpu, soft, assets, hooks, get snd() { return snd; }, get ctx() { return ctx; }, sound, frame: (dt) => { clock += dt; frame(clock, dt); }, get fps() { return fps; }, get tune() { return { rs: tu.rs, cap: tu.cap, level: qn, trial: !!tu.trial }; }, tu, setView, lineOf, review, awake, CORNERS, OWN, board, parked, fade, Human, racing, beep, size, mine, listOf, ...plug, plug, pitItems: ui.pitItems, pitRight: ui.pitRight, pauseItems: ui.pauseItems, resultItems: ui.resultItems, addPage: (k, X) => ui.addPage(k, X), addMode(k, o) { MODES[k] = [o.label, o.text, o.order ?? 30, o.prompt, o.start]; }, touch, TOUCH, PHONE, lobby, pod, get hidden() { return hideAll; }, get take() { return plug.take; }, set take(f) { plug.take = f; }, get takeKey() { return plug.takeKey; }, set takeKey(f) { plug.takeKey = f; } };
   try { API.extras = new Extras(API); } catch (e) { console.error(e); window.__extrasError = String(e && e.stack || e); }
   if (!MODES[cfg.mode]) cfg.mode = 'free';
   bar(.97, 'Drivers'); await nap(); buildFamilies();      // half a second of computing that would otherwise come before the first race

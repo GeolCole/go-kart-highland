@@ -5,7 +5,7 @@ let bad = 0; const ok = (c, t) => { console.log(`${c ? '  ok ' : ' FAIL'}  ${t}`
 const CFG = { fovEye: 78.6, fovChase: 44, eyePitch: 20, lookIn: 1, head: 1, chaseD: 3.55 }; let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 export function run(view, steps, T) {      // steps(i) = length of picture i; returns [t, x, y, z, yaw, pitch, kart x, y, h]
   const inp = new Input({ getGamepads: () => [], navigator: { platform: 'Win32', getGamepads: () => [] } }), g = new Game({ input: inp }), c = new Cams(THREE, { ...CFG }), cam = new THREE.PerspectiveCamera(50, 16 / 9, .05, 5000), out = []; g.rolling(); g.auto = true; c.view = view; c.cut(); let t = 0, i = 0;
-  while (t < T) { const dt = steps(i++); t += dt; const st = g.frame(dt); g.ev.length = 0; c.update(dt, st, 0, 0, cam); out.push([t, c.p.x, c.p.y, c.p.z, c.p.yaw, c.p.pitch, st.x, st.y, st.h, st.v]); } return out;
+  let yw = null; while (t < T) { const dt = steps(i++); t += dt; const st = g.frame(dt); g.ev.length = 0; c.update(dt, st, 0, 0, cam); yw = yw === null ? c.p.yaw : yw + Math.atan2(Math.sin(c.p.yaw - yw), Math.cos(c.p.yaw - yw)); out.push([t, c.p.x, c.p.y, c.p.z, yw, c.p.pitch, st.x, st.y, st.h, st.v]); } return out;
 }
 const at = (R, t) => { let a = 0, b = R.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (R[m][0] < t) a = m; else b = m; } const u = (t - R[a][0]) / (R[b][0] - R[a][0]); return R[a].map((v, k) => v + (R[b][k] - v) * u); };
 for (const view of ['eye', 'chase']) {

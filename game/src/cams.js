@@ -1,24 +1,36 @@
 // Cameras. First person sits in the driver's head (driver.js), the follow camera behind the kart; in the pits a few slow set-ups around the parked kart,
 // and a glide from there into the chosen view. All smoothing is exponential in time, so it looks the same at 60 and 240 Hz. The horizon stays almost level.
-import { plan, planAt, wrapA, wrapS } from './track.js';
+import { plan, planAt, wrapA, wrapS, Locator } from './track.js';
+import { CUTS, SKEW } from './phys.js';
 import { EYES } from './driver.js';
 import { SHOTS } from './pit.js';
 export const VIEWS = ['eye', 'chase'], VNAME = { eye: 'First person', chase: 'Follow camera' };
-const clamp = (x, a, b) => x < a ? a : x > b ? b : x, ex = (dt, t) => 1 - Math.exp(-dt / t), sm = (x) => { x = clamp(x, 0, 1); return x * x * x * (x * (6 * x - 15) + 10); }, mix = (a, b, u) => a + (b - a) * u;
+export const POLE = .22;      // in the follow camera the rod of the own flag stands in the middle of the road: there it is this solid (1 = as in reality), the flag itself stays
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x, ex = (dt, t) => 1 - Math.exp(-dt / t), sst = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, sm = (x) => { x = clamp(x, 0, 1); return x * x * x * (x * (6 * x - 15) + 10); }, mix = (a, b, u) => a + (b - a) * u;
 // Follow a target that moves from a to b during this picture, exactly: the result does not depend on how long the pictures are (plain smoothing would judder when they are uneven)
 export const follow = (y, a, b, dt, tau) => { const r = (b - a) / Math.max(dt, 1e-6) * tau; return b - r + (y - a + r) * Math.exp(-dt / tau); };
 const followA = (y, a, b, dt, tau) => { const d = wrapA(b - a), r = d / Math.max(dt, 1e-6) * tau; return b - r + (wrapA(y - a) + r) * Math.exp(-dt / tau); };
 // The follow camera has two heights. "High" shows more of the next corner over the tyres and is the usual one with fingers on a small screen: further up and back, looking further ahead, and turning into the coming corner.
 // z height, d further back than chaseD, a the point it looks at (metres in front of the kart) and tz its height, orbit = share of the coming corner by which it swings round the kart, turn = by which it also looks aside
-export const HEIGHTS = { low: { z: 1.60, d: 0, a: 1.7, tz: .72, orbit: .16, turn: 0, fov: 0 }, high: { z: 2.40, d: 1.10, a: 6.5, tz: .25, orbit: .26, turn: .16, fov: 2 } };
+// Alive: on a straight it sinks, falls back a little and opens its angle, before a corner it rises again (`up`: how much the road bends in the next second and a half), braking brings it closer.
+// It leans into the corner by at most one degree, trembles with the ground and the joints of the concrete (all of it at 9 Hz and more, slower shaking makes people sick), and swings on for a moment when the kart hits something.
+// Its direction is a weight on a spring. In a spin it goes on looking where the kart is going and lets it turn in the picture; afterwards it comes round behind the kart at walking pace.
+export const LIFE = { back: .15, pull: 1.1, wide: 4.5, lean: .0172, hit: .9, turn: 1.9, push: 9, stiff: 12, lead: .4 };
+export const HEIGHTS = { low: { z: 1.66, d: -.2, a: 2, tz: .48, orbit: .22, turn: .06, fov: 1, up: .14, sink: .09 }, high: { z: 2.40, d: .6, a: 5, tz: .05, orbit: .28, turn: .16, fov: 3, up: .16, sink: .20 } };
+// saw cuts of the concrete, as metres on the driving line (the same list that physics and sound use)
+const JOINTS = (() => { const q = new Locator(), o = []; q.reset(plan.x[0], plan.y[0]); let c0 = null; for (let i = 0; i <= 602; i++) { const s = wrapS(i); q.update(planAt(plan.x, s), planAt(plan.y, s)); const c = q.cs + SKEW * q.n; if (c0 !== null && Math.abs(c - c0) < 3) for (const a of CUTS) { const k = (a / 100 - c0) / (c - c0); if (k > 0 && k <= 1) o.push(wrapS(i - 1 + k)); } c0 = c; } return o; })();
 export class Cams {
-  constructor(THREE, s) { this.s = s; this.view = 'eye'; this.tall = 1.8; this.v = new THREE.Vector3(); this.lx = 0; this.ly = 0; this.yaw = null; this.hy = 0; this.dy = 0; this.shot = 0; this.sT = 0; this.gl = null; this.t = 0; this.model = 'pit'; this.focus = 5; this.bokeh = 0; this.p = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, fov: 50 }; this.jump = false; this.menu = true; this.over = null; this.wasOver = false; this.high = false; this.hk = null; this.H = { ...HEIGHTS.low }; this.U = HEIGHTS.high; }
-  cut() { this.yaw = null; }
+  constructor(THREE, s) { this.s = s; this.view = 'eye'; this.tall = 1.8; this.v = new THREE.Vector3(); this.lx = 0; this.ly = 0; this.yaw = null; this.hy = 0; this.dy = 0; this.shot = 0; this.sT = 0; this.gl = null; this.t = 0; this.model = 'pit'; this.focus = 5; this.bokeh = 0; this.p = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, fov: 50 }; this.jump = false; this.menu = true; this.over = null; this.wasOver = false; this.high = false; this.hk = null; this.H = { ...HEIGHTS.low }; this.U = HEIGHTS.high; this.mq = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-reduced-motion: reduce)') : null; this.calm = false; this.f = new Float64Array(24); this.o = new Float64Array(8); }
+  cut() { this.yaw = null; this.new_ = true; }
   // pits: next set-up (the picture jumps, like a cut in a film)
   next(i = this.shot + 1) { this.shot = i % SHOTS.length; this.sT = 0; this.jump = true; }
   // from the present picture into the chosen view, in an arc around the kart
   // The flag pole stands 10 cm to the right of the middle behind the seat: into the helmet and out of it the camera goes past it on the left. Pits already seen from the helmet and driving with it: no flight, only a turn of the head
   glide(st, T = 2.9) { const p = this.p, c = Math.cos(st.h), s = Math.sin(st.h), dx = p.x - st.x, dy = p.y - st.y, x = c * dx + s * dy, y = -s * dx + c * dy, d = Math.max(1.2, Math.hypot(x, y)), q = Math.cos(p.pitch) * d, a = p.yaw - st.h; this.gl = { u: 0, T, f0: Math.atan2(y, x), r0: Math.hypot(x, y), z0: p.z, tx: x + Math.cos(a) * q, ty: y + Math.sin(a) * q, tz: p.z + Math.sin(p.pitch) * d, fov: p.fov, b: this.bokeh }; if (this.gl.r0 < .5) { this.gl.in = 1; if (this.view === 'eye') this.gl.T = 1.5; } if (this.gl.f0 > .4) this.gl.f0 -= 2 * Math.PI * (this.gl.f0 > 2.6 ? 1 : 0); }
+  // two smoothings in a row, so that a movement also starts gently. Channel i of this.f: target of the picture before, half way, result
+  two(i, to, dt, tau) { const f = this.f, a = f[i], y = f[i + 1]; if (this.new_) f[i + 1] = f[i + 2] = to; else { f[i + 1] = follow(y, a, to, dt, tau); f[i + 2] = follow(f[i + 2], y, f[i + 1], dt, tau); } f[i] = to; return f[i + 2]; }
+  // a stiff little spring (f Hz) that gets a knock J and rings out; exact, so it does not matter how long a picture is. Channel i of this.o: place, speed
+  ring(i, f, dt, J) { const o = this.o, w = 6.2832 * f, a = .16 * w, b = .987 * w, e = Math.exp(-a * dt), c = Math.cos(b * dt), q = Math.sin(b * dt) / b, x = o[i], v = o[i + 1] + J; o[i] = e * (x * (c + a * q) + v * q); o[i + 1] = e * (v * (c - a * q) - x * w * w * q); return o[i]; }
   // st = frame state, look = right stick (-1..1), cam = THREE camera
   update(dt, st, lookX, lookY, cam) {
     const p = this.p, v = this.v; this.t += dt; this.lx += (lookX - this.lx) * ex(dt, .09); this.ly += (lookY - this.ly) * ex(dt, .09); this.bokeh = 0; this.focus = 5;
@@ -45,15 +57,33 @@ export class Cams {
   }
   // a camera standing in the yard watches the kart come in
   yard(dt, st) { const p = this.p, X = -58.6, Y = 41.6, Z = 1.05, dx = st.x - X, dy = st.y - Y, y = Math.atan2(dy, dx), d = Math.hypot(dx, dy), q = Math.atan2(.62 - Z, d); if (this.yaw === null) { this.yaw = this.yaw0 = y; this.dy = this.dy0 = q; } this.yaw = followA(this.yaw, this.yaw0, y, dt, .12); this.yaw0 = y; this.dy = follow(this.dy, this.dy0, q, dt, .12); this.dy0 = q; p.x = X; p.y = Y; p.z = Z; p.yaw = this.yaw; p.pitch = this.dy; p.roll = 0; p.fov = clamp(330 / Math.max(5, d), 26, 46); this.hand(p, 1.3); this.model = 'pit'; this.focus = d; this.bokeh = .5; }
+  // direction: a weight on a spring, damped so that it never swings over. More than 1.9 rad/s faster than the kart it never turns, and after a spin the spring is soft
+  arm(dt, yt) {
+    if (this.new_) { this.yaw = this.y0 = yt; this.yv = 0; this.soft = 0; return; } const n = Math.max(1, Math.ceil(dt * 240)), h = dt / Math.max(n, 1), d = wrapA(yt - this.y0) / n; if (dt <= 0) { this.yaw = wrapA(this.yaw + d); this.y0 = yt; return; } let u = wrapA(this.yaw - this.y0), V = this.yv, q = this.soft;
+    for (let i = 0; i < n; i++) { u -= d; if (u > Math.PI) u -= 2 * Math.PI; else if (u < -Math.PI) u += 2 * Math.PI; q = Math.abs(u) > .6 ? 1 : q * Math.exp(-h / .5); const w = LIFE.stiff - (LIFE.stiff - 4.2) * q, m = 2 * LIFE.turn / w; V += h * clamp(-w * w * clamp(u, -m, m) - 2 * w * (V - clamp(LIFE.lead * (1 - q) * d / h, -.35, .35)), -LIFE.push, LIFE.push); u += V * h; }
+    this.yaw = wrapA(yt + u); this.yv = V; this.y0 = yt; this.soft = q;
+  }
+  // did a wheel cross a saw cut of the concrete since the last picture? A knock per axle, stronger with speed, each cut with its own size
+  joints(s, v) { let d = wrapS(s) - this.s0; if (Math.abs(d) > 2) return 0; let J = 0; for (const a of [.53, -.54]) { const p = this.s0 + a, q = p + d; for (let i = 0; i < JOINTS.length; i++) { const c = JOINTS[i]; if ((c > p) !== (c > q)) J += (i % 2 ? 1 : -1) * (.5 + .5 * ((i * 7) % 5) / 4) * Math.min(1, v / 13); } } return J; }
   pose(view, dt, st, o) {
     const s = this.s, b = st.body, h = st.h; let x, y, z, yaw, pitch, fov, roll = 0;
-    let rel; if (st.mode === 'drive') { const t = wrapS(st.s + 7 + .25 * st.v); rel = wrapA(Math.atan2(planAt(plan.y, t) - st.y, planAt(plan.x, t) - st.x) - h); } else rel = st.aim || 0; const into = clamp(rel, -.7, .7) * clamp(st.v, 0, 1); if (this.yaw === null) { this.yaw = h; this.hy = this.hy0 = into; this.dy = this.dy0 = 0; this.yaw0 = null; }
+    let rel; if (st.mode === 'drive') { const t = wrapS(st.s + 7 + .25 * st.v); rel = wrapA(Math.atan2(planAt(plan.y, t) - st.y, planAt(plan.x, t) - st.x) - h); } else rel = st.aim || 0; const into = clamp(rel, -.7, .7) * clamp(st.v, 0, 1); if (this.yaw === null) { this.yaw = h; this.new_ = true; }
     if (view === 'eye') { // the eyes sit over the middle of seat and wheel, 4 cm left of the kart's middle; tall = height of the driver in metres. Below .70 the rim would hide the track
       const k = s.head, X = -.12 + k * (b.torsoPitch * EYES + b.headX + .12 * b.shake[0]), Y = .04 + k * (-b.torsoRoll * EYES + b.headY + .12 * b.shake[1]), c = Math.cos(h), q = Math.sin(h); x = st.x + c * X - q * Y; y = st.y + q * X + c * Y; z = Math.max(.70, .80 + .63 * (this.tall / 1.8 - 1)) + k * (b.headZ + .12 * b.shake[2]);
       yaw = h + b.headYaw * s.lookIn - this.lx * 1.9; pitch = -s.eyePitch / 57.3 - k * .5 * (b.headPitch + b.torsoPitch) - this.ly * .45; roll = .5 * k * (b.headRoll + b.torsoRoll + st.roll); fov = s.fovEye;
     } else {
-      const slip = st.v > 2 ? clamp(Math.atan2(st.vy, Math.max(1, st.vx)), -.5, .5) : 0; this.hy = follow(this.hy, this.hy0, into, dt, .22); this.hy0 = into; const N = HEIGHTS.low, U = this.U, H = this.H, hu = this.high ? 1 : 0; this.hk = this.hk === null ? hu : this.hk + (hu - this.hk) * ex(dt, .3); for (const j in N) H[j] = N[j] + (U[j] - N[j]) * this.hk; const yt = h + slip * .55 + this.hy * H.orbit, at = clamp(st.ax / 9.81, -.6, .4); this.yaw = followA(this.yaw, this.yaw0 === null ? yt : this.yaw0, yt, dt, .115); this.yaw0 = yt; this.dy = follow(this.dy, this.dy0, at, dt, .28); this.dy0 = at;
-      const D = s.chaseD + H.d + .22 * (st.v / 13.4 - .8) + .30 * this.dy, a = this.yaw - this.lx * 2.6, f = 1 - Math.abs(this.lx); x = st.x - Math.cos(a) * D; y = st.y - Math.sin(a) * D; z = H.z + Math.max(0, this.ly) * 1.8 + Math.min(0, this.ly) * .9; const w = this.yaw + this.hy * H.turn, ax = st.x + Math.cos(w) * H.a * f, ay = st.y + Math.sin(w) * H.a * f; yaw = Math.atan2(ay - y, ax - x); pitch = Math.atan2(H.tz - z, Math.hypot(ax - x, ay - y)); fov = s.fovChase + H.fov;
+      const N = HEIGHTS.low, U = this.U, H = this.H, hu = this.high ? 1 : 0; this.hk = this.hk === null ? hu : this.hk + (hu - this.hk) * ex(dt, .3); for (const j in N) H[j] = N[j] + (U[j] - N[j]) * this.hk;
+      // where to look: behind the nose, half way round towards where the kart is really sliding; the wilder the slide the more, in a spin only there, until the kart has turned round and rolls backwards (`over`)
+      const vv = Math.hypot(st.vx, st.vy), bn = Math.atan2(st.vy, st.vx), fast = clamp((vv - 1) / 1.5, 0, 1); this.b = fast && !this.new_ ? this.b + wrapA(bn - this.b) : bn; const wild = sst((Math.abs(this.b) - .25) / .5), far = 1 - sst((Math.abs(rel) - 1) / .7), over = this.two(15, sst((Math.abs(this.b) - 2.2) / .6) * (1 - sst((Math.abs(st.r) - .5) / 1)), dt, .07); this.hy = this.two(0, into * far * (1 - wild * fast), dt, .11);
+      const yt = h + this.b * fast * (.55 + .45 * wild) * (1 - over) + this.hy * H.orbit; this.arm(dt, yt);
+      const drive = st.mode === 'drive', at = this.two(3, clamp(st.ax / 9.81, -.45, .25), dt, .13), sp = this.two(6, clamp(st.v / 13.4, 0, 1.1), dt, .16), S = sp * sp, ln = this.two(9, drive ? clamp((st.ay || 0) / 11, -1, 1) : 0, dt, .10);
+      const t1 = wrapS(st.s + 4), t2 = wrapS(st.s + 6 + 1.35 * st.v), up = this.two(12, drive ? clamp(Math.abs(wrapA(Math.atan2(planAt(plan.ty, t2), planAt(plan.tx, t2)) - Math.atan2(planAt(plan.ty, t1), planAt(plan.tx, t1)))) / .8, 0, 1) : 1, dt, .26);
+      const D = s.chaseD + H.d + .22 * (sp - .8) + LIFE.pull * at + LIFE.back * S * (1 - up), a = this.yaw - this.lx * 2.6, f = 1 - Math.abs(this.lx); z = H.z + S * (H.up * up - H.sink * (1 - up)); x = st.x - Math.cos(a) * D; y = st.y - Math.sin(a) * D; const zl = Math.max(0, this.ly) * 1.8 + Math.min(0, this.ly) * .9;
+      const w = this.yaw + this.hy * H.turn, ax = st.x + Math.cos(w) * H.a * f, ay = st.y + Math.sin(w) * H.a * f; z += zl; yaw = Math.atan2(ay - y, ax - x); pitch = Math.atan2(H.tz - z, Math.hypot(ax - x, ay - y)); fov = s.fovChase + H.fov + LIFE.wide * S;
+      // ground, joints, tyres
+      const m = this.calm || this.mq && this.mq.matches ? 0 : Math.min(1, s.head), sh = b.shake[2], C = Math.cos(st.h), Q = Math.sin(st.h), wx = C * st.vx - Q * st.vy, wy = Q * st.vx + C * st.vy; let kx = 0, ky = 0, J = 0; if (!this.new_ && dt > 0) { const jx = wx - this.wx, jy = wy - this.wy, j = Math.hypot(jx, jy), g = 1 - 18 * dt / Math.max(j, 1e-6); if (g > 0 && j < 14) { kx = jx * g; ky = jy * g; } J = this.joints(st.s, vv); } this.wx = wx; this.wy = wy; this.s0 = st.s;
+      const F = this.f, wo = 9, eo = Math.exp(-wo * dt), h1 = Math.min(1, Math.hypot(kx, ky) / 6) * m; for (const [i, k] of [[18, kx], [20, ky]]) { const X = this.new_ ? 0 : F[i], V = this.new_ ? 0 : F[i + 1] - LIFE.hit * m * k; F[i] = eo * (X + (V + wo * X) * dt); F[i + 1] = eo * (V - wo * (V + wo * X) * dt); } x += F[18]; y += F[20];
+      if (this.new_) this.o.fill(0); F[23] = this.new_ ? sh : follow(F[23], F[22], sh, dt, .02); F[22] = sh; pitch += this.ring(0, 11, dt, (.24 * J + .55 * h1) * m) + 1.6 * m * (sh - F[23]); yaw += this.ring(2, 9.5, dt, .30 * h1); roll = -LIFE.lean * m * ln + this.ring(4, 13, dt, .35 * h1); this.new_ = false;
     }
     o.x = x; o.y = y; o.z = z; o.yaw = yaw; o.pitch = pitch; o.roll = roll; o.fov = fov;
   }

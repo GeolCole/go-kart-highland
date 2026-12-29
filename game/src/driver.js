@@ -10,6 +10,8 @@ const clamp = (x, a, b) => x < a ? a : x > b ? b : x, sst = (x, a, b) => { const
 const CH = ['footR', 'liftR', 'footL', 'liftL', 'legR', 'legL', 'kneeRY', 'kneeLY', 'torsoRoll', 'torsoPitch', 'torsoYaw', 'shoulderL', 'shoulderR', 'headYaw', 'headPitch', 'headRoll', 'headX', 'headY', 'headZ', 'gripL', 'gripR', 'breath', 'eyeYaw', 'wheel', 'sx', 'sy', 'sz', 'rearLift', 'twist', 'whipX', 'whipY', 'shiver', 'restL', 'restR', 'clipN', 'clipT', 'overL', 'overR'];
 // recorded celebrations (seconds): right fist with two pulls, both arms up, a pat on the helmet. The body carries the number (clipN) and the time (clipT), so tapes keep them; pictures want the name (clip)
 export const CLIPS = [null, 'fist', 'both', 'tap'], CLIPLEN = [0, 2, 2.5, 2.2]; export const clipOf = (b) => { b.clip = CLIPS[Math.round(b.clipN || 0)] || null; return b; };
+// which of them the driver sees himself doing in first person: only what looks right from between his own shoulders
+export const OWN = { fist: 1, both: 1, tap: 1 }, eyeClip = (b) => { if (b && b.clip && !OWN[b.clip]) b.clip = null; };
 export const CHANNELS = CH; const I = {}; CH.forEach((k, i) => { I[k] = i; });
 
 class Spring {                                               // natural frequency in Hz, damping ratio; two implicit half steps
@@ -29,7 +31,7 @@ export class Driver {
   }
   rnd() { this.seed = (this.seed * 1103515245 + 12345) & 0x7fffffff; return this.seed / 0x7fffffff; }
   // celebrate: 'fist', 'both' (both hands off the wheel: only on a straight or parked) or 'tap', and what may follow after a short pause. A number is the old way: 4 and more = a win
-  cheer(kind = 'fist', next = null) { if (typeof kind === 'number') { next = kind >= 4 ? 'fist' : null; kind = kind >= 4 ? 'both' : 'fist'; } if (this.ch > .25) { this.next = kind; return; } this.cl = Math.max(1, CLIPS.indexOf(kind)); this.ct = 0; this.ch = CLIPLEN[this.cl]; this.next = next; this.gap = .8; }
+  cheer(kind = 'fist', next = null) { if (typeof kind === 'number') { next = kind >= 4 ? 'fist' : null; kind = kind >= 4 ? 'both' : 'fist'; } if (this.ch > .25) { this.next = kind; return; } this.cl = Math.max(1, CLIPS.indexOf(kind)); this.ct = this.late = 0; this.ch = CLIPLEN[this.cl]; this.next = next; this.gap = .8; }
   // at rest in the pits: every part has its own clock with random pauses, so there is no loop. Returns the idle pedal and wheel
   rest(k) {
     const R = this.R, r = () => this.rnd(), h = BH; R.gT -= h; if (R.gT <= 0) { const q = r(); R.gT = 1.1 + 3.6 * r() * r() + (q < .2 ? 1.5 : 0); if (q < .24) { R.y = 0; R.p = 0; } else if (q < .44) { R.y = .75 + .75 * r(); R.p = .02 + .10 * r(); } else if (q < .60) { R.y = -.7 - .8 * r(); R.p = .02 + .10 * r(); } else if (q < .72) { R.y = .12 * (r() - .5); R.p = .42 + .16 * r(); } else if (q < .80) { R.y = (r() - .5) * .7; R.p = -.20 - .16 * r(); } else { R.y = (r() - .5) * .8; R.p = .05 * r(); } }
@@ -59,7 +61,7 @@ export class Driver {
     c[I.shoulderL] = this.sL.to(-.019 * sw + .5 * pit * .1 - .030 * shr); c[I.shoulderR] = this.sR.to(.021 * sw + .5 * pit * .1 - .030 * shr); c[I.torsoYaw] = this.yaw.to(.052 * sw + (.10 + .16 * rs) * hy);
     // ---- arms away from the wheel: resting on the thighs in the pits, a fist in the air after a record
     const H = this.R.h, tap = rs && this.R.tap ? .02 * Math.max(0, Math.sin(this.t * 24)) : 0; c[I.restR] = rs && (H === 1 || H === 3 || H === 4) ? 1 : 0; c[I.restL] = rs && (H === 2 || H === 3 || H === 5) ? 1 : 0; c[I.overL] = rs && H === 4 ? 1 : 0; c[I.overR] = rs && H === 5 ? 1 : 0; const ovL = this.rL.to(c[I.overL]), ovR = this.rR.to(c[I.overR]); c[I.shoulderL] += .03 * ovL; c[I.shoulderR] += .03 * ovR; c[I.torsoPitch] += .03 * Math.max(ovL, ovR);      // switches only: gfx/kart.js moves the arm (elbow first, .7 to .85 s)
-    if (this.ch > 0) { this.ch -= BH; this.ct += BH; if (this.ch <= 0) { this.ch = this.cl = this.ct = 0; } } else if (this.next && (this.gap -= BH) <= 0) { const q = this.next; this.next = null; this.cheer(q); } c[I.clipN] = this.cl; c[I.clipT] = this.ct; const gr = clamp(.34 + .22 * mv + .22 * Math.min(1.3, Math.abs(g)) + .5 * hold, 0, 1); c[I.gripL] = this.gL.to(clamp(gr + .10 * sw, 0, 1)); c[I.gripR] = this.gR.to(clamp(gr - .10 * sw, 0, 1)); if (tap) c[I.gripL] = clamp(c[I.gripL] + 6 * tap, 0, 1);
+    if (this.ch > 0) { /* starts only with the wheel straighter than 35 degrees */ if (this.ct > 0 || Math.abs(wheel) < .61) { this.ch -= BH; this.ct += BH; } else if ((this.late += BH) > 2.5) { this.ch = 0; this.next = null; } if (this.ch <= 0) { this.ch = this.cl = this.ct = 0; } } else if (this.next && (this.gap -= BH) <= 0) { const q = this.next; this.next = null; this.cheer(q); } c[I.clipN] = this.cl; c[I.clipT] = this.ct; const gr = clamp(.34 + .22 * mv + .22 * Math.min(1.3, Math.abs(g)) + .5 * hold, 0, 1); c[I.gripL] = this.gL.to(clamp(gr + .10 * sw, 0, 1)); c[I.gripR] = this.gR.to(clamp(gr - .10 * sw, 0, 1)); if (tap) c[I.gripL] = clamp(c[I.gripL] + 6 * tap, 0, 1);
     // ---- breathing gets faster with effort
     this.eff += (clamp(.3 * mv + .7 * Math.min(1, Math.abs(g)), 0, 1) - this.eff) * BH / 14; this.ph += BH * (.23 + .27 * this.eff); const p = this.ph % 1; c[I.breath] = p < .42 ? .5 - .5 * Math.cos(Math.PI * p / .42) : .5 + .5 * Math.cos(Math.PI * (p - .42) / .58);
     // ---- shiver of the helmet: engine at idle, surface at speed (m)

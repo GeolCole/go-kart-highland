@@ -134,7 +134,7 @@ export async function buildWorld({THREE,renderer,assets,quality='high',progress}
     const arr=new Set(); for(const s of [scene,K.kscene,K.fscene]) s.traverse(o=>{ const g=o.geometry; if(!g||seen.has(g)) return; seen.add(g); for(const a of [g.index,...Object.values(g.attributes)]) if(a){ const d=a.isInterleavedBufferAttribute?a.data:a; if(!arr.has(d)){ arr.add(d); buf+=d.bytes||d.array.byteLength; } } });
     const r=x=>Math.round(x/1e6); return {tex:r(tex),rt:r(rt),buf:r(buf)}; }
   const api={scene,W,opt,post,fx:FX,
-    kart:{root:K.main.root,setPose:s=>K.main.setPose(s),setView:v=>K.main.setView(v),setLook:a=>K.main.setLook(a),headPos:K.main.headPos,get eye(){return K.main.eye;}},
+    kart:{root:K.main.root,setPose:s=>K.main.setPose(s),setView:v=>K.main.setView(v),setLook:a=>K.main.setLook(a),headPos:K.main.headPos,get eye(){return K.main.eye;},get pole(){return K.main.pole;},set pole(a){K.main.pole=a;}}      /* pole: how much of the flag's rod above the helmet is drawn, 1 all, .22 see-through */,
     ghost:{root:K.ghost.root,setPose:s=>K.ghost.setPose(s),setLook:a=>K.ghost.setLook(a),get visible(){return K.ghost.visible;},set visible(b){K.ghost.visible=!!b;}},
     // other drivers: count(n) shows the first n (0..12), set(i,state) as setPose, look(i,avatar)
     karts:{max:12,count(n){ for(let i=0;i<12;i++) K.rows[2+i].visible=i<n; },set(i,s){ K.rows[2+i].setPose(s); },look(i,a){ K.rows[2+i].setLook(a); },get:i=>K.rows[2+i]},
