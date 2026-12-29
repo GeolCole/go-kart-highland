@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white3-medium_2_big 453 s 297603
+exit 0 seconds 453 cores 4
