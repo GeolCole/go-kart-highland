@@ -1,0 +1,2 @@
+frame 0 farm fm-look-crit4a-pit 262 s 5849396
+exit 0 seconds 262 cores 4
