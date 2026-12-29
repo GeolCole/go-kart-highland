@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-tidy5-w25 8 s 264
+exit 0 seconds 8 cores 4
