@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ga3-net 214 s 1717
+exit 0 seconds 214 cores 4
