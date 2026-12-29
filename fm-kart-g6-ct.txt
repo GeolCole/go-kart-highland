@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-g6-ct 54 s 3481626
+exit 0 seconds 54 cores 4
