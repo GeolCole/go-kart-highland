@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ty9-act_b 248 s 3821298
+exit 0 seconds 248 cores 4
