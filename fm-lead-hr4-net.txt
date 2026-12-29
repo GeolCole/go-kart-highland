@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hr4-net 200 s 1528
-exit 0 seconds 200 cores 4

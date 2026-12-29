@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-gb1p-gb_man 29 s 1138496
-exit 0 seconds 29 cores 4

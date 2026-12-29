@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fz-new+ui:touch 484 s 9763077
-exit 0 seconds 484 cores 4

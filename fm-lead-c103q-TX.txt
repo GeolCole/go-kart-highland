@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c103q-TX 39 s 21645414
-exit 0 seconds 39 cores 4

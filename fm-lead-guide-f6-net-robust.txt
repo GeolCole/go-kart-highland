@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-f6-net-robust 156 s 2468
-exit 0 seconds 156 cores 4

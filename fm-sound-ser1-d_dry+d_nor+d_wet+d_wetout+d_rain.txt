@@ -1,2 +1,0 @@
-frame 0 farm fm-sound-ser1-d_dry+d_nor+d_wet+d_wetout+d_rain 70 s 8394041
-exit 0 seconds 70 cores 4

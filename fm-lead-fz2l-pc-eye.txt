@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2l-pc-eye 104 s 2892786
-exit 0 seconds 105 cores 4

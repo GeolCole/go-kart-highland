@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-tw1-phoneLow 48 s 1040431
-exit 0 seconds 48 cores 4

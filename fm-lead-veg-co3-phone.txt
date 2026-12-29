@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-veg-co3-phone 105 s 1225
-exit 0 seconds 105 cores 4

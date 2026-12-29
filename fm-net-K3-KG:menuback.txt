@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K3-KG:menuback 529 s 2399
-exit 0 seconds 529 cores 4

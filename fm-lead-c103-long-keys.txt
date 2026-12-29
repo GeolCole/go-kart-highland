@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c103-long-keys 80 s 83851
-exit 0 seconds 80 cores 4

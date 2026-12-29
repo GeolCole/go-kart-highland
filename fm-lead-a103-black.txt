@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-a103-black 216 s 1350
-exit 0 seconds 216 cores 4
