@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gd3-phone 168 s 2282266
+exit 0 seconds 168 cores 4
