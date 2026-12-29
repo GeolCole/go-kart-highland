@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-film2-g3e_0985 64 s 2080961
+exit 0 seconds 64 cores 4
