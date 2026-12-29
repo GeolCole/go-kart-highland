@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-i3-5 71 s 1148
+exit 0 seconds 71 cores 4
