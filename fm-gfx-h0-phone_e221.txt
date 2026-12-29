@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-h0-phone_e221 92 s 19945513
-exit 0 seconds 92 cores 4

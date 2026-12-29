@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-tuft1-30 64 s 2922581
-exit 0 seconds 64 cores 4

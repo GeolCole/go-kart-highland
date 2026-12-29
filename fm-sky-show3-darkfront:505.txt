@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show3-darkfront:505 112 s 524098
-exit 0 seconds 112 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-line2-2 481 s 1312
-exit 0 seconds 481 cores 4

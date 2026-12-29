@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-t2o-p01_eye 97 s 12538932
-exit 0 seconds 97 cores 4

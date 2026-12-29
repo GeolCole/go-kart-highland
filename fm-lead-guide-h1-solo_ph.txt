@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-h1-solo_ph 37 s 5217292
-exit 0 seconds 37 cores 4

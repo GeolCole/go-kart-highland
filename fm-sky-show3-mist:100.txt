@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show3-mist:100 106 s 557883
-exit 0 seconds 106 cores 4

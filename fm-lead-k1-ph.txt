@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-k1-ph 33 s 3116984
-exit 0 seconds 33 cores 4
