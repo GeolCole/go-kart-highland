@@ -1,0 +1,2 @@
+frame 0 farm fm-race-st-z3g-2 105 s 10110
+exit 0 seconds 105 cores 4
