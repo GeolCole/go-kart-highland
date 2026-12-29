@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f6-race-player 58 s 607
+exit 0 seconds 59 cores 4
