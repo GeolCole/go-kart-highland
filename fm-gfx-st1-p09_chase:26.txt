@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-st1-p09_chase:26 91 s 5706264
+exit 0 seconds 91 cores 4
