@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gal1c-p06_eye+norwest 187 s 12562309
+exit 0 seconds 187 cores 4
