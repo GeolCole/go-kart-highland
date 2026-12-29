@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-s3-race 206 s 7933577
-exit 0 seconds 206 cores 4

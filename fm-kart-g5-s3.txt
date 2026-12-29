@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-g5-s3 44 s 2260181
-exit 0 seconds 44 cores 4

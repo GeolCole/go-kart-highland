@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-look-g1-runeye 103 s 6048201
-exit 0 seconds 103 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-11cam-guide 10 s 1602
-exit 0 seconds 10 cores 4

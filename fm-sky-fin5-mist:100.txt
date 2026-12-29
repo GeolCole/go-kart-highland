@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-fin5-mist:100 95 s 622495
-exit 0 seconds 95 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-veg-c7-h1 128 s 1305981
-exit 0 seconds 128 cores 4
