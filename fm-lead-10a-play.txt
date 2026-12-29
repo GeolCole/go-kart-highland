@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-10a-play 50 s 1239424
-exit 0 seconds 50 cores 4

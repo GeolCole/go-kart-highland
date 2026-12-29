@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g6-ph-phoneLow 48 s 2346429
-exit 0 seconds 48 cores 4

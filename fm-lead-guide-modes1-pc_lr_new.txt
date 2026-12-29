@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-modes1-pc_lr_new 48 s 1214284
-exit 0 seconds 48 cores 4

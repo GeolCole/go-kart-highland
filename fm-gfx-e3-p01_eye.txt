@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-e3-p01_eye 94 s 12631242
-exit 0 seconds 94 cores 4

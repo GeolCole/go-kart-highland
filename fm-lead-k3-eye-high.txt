@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-k3-eye-high 303 s 5958616
-exit 0 seconds 303 cores 4

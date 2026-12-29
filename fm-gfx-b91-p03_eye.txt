@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-b91-p03_eye 90 s 12831771
-exit 0 seconds 90 cores 4

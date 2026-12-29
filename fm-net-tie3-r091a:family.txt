@@ -1,2 +1,0 @@
-frame 0 farm fm-net-tie3-r091a:family 1500 s 2440
-exit 0 seconds 1500 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-net-B1-B:menuleave 682 s 2076
-exit 0 seconds 682 cores 4

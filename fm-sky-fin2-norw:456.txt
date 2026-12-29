@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-fin2-norw:456 110 s 562844
-exit 0 seconds 110 cores 4
