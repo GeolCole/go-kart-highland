@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gd3-high 544 s 4294595
+exit 0 seconds 544 cores 4
