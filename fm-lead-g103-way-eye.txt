@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g103-way-eye 318 s 4009074
+exit 0 seconds 318 cores 4
