@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-d3d1-new_high_eye 73 s 8777926
+exit 0 seconds 73 cores 4
