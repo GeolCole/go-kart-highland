@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G7-H:back 1000 s 10002
+exit 0 seconds 1000 cores 4
