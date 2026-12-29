@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-w4b-small 62 s 808104
-exit 0 seconds 62 cores 4

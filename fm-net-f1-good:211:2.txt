@@ -1,2 +1,0 @@
-frame 0 farm fm-net-f1-good:211:2 148 s 1015
-exit 0 seconds 148 cores 4

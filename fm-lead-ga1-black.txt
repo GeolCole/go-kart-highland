@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-ga1-black 214 s 1361
-exit 0 seconds 214 cores 4

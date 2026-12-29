@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-k5-K:pocket 375 s 2503
-exit 0 seconds 376 cores 4

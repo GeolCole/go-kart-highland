@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h4-updpc 129 s 495
-exit 0 seconds 129 cores 4

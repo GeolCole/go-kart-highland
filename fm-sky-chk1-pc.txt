@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-chk1-pc 76 s 787040
-exit 0 seconds 76 cores 4

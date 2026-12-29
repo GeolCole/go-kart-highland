@@ -1,2 +1,0 @@
-frame 0 farm fm-guide-lift1-touch:new:1:2:30 9 s 1134
-exit 0 seconds 9 cores 4

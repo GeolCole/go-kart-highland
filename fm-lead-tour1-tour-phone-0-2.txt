@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-tour1-tour-phone-0-2 252 s 5402838
-exit 0 seconds 252 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2p-programs-phone 64 s 751
-exit 0 seconds 64 cores 4

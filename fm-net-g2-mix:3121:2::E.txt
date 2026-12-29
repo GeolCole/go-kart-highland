@@ -1,2 +1,0 @@
-frame 0 farm fm-net-g2-mix:3121:2::E 360 s 1326
-exit 0 seconds 360 cores 4

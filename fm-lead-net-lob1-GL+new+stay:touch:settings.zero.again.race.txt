@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-lob1-GL+new+stay:touch:settings.zero.again.race 477 s 5274498
-exit 0 seconds 477 cores 4

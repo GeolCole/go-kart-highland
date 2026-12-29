@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-b103q-G923x 39 s 21650481
-exit 0 seconds 39 cores 4
