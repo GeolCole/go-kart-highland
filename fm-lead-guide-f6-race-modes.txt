@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f6-race-modes 22 s 809
+exit 0 seconds 22 cores 4
