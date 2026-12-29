@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-lob2-GE+mix+mixed 420 s 304886
+exit 0 seconds 420 cores 4
