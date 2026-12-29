@@ -1,0 +1,2 @@
+frame 0 farm fm-sound-day1-0 153 s 10869214
+exit 0 seconds 153 cores 4
