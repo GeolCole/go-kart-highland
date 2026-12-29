@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-fen1-p10_chase 92 s 14005824
+exit 0 seconds 92 cores 4
