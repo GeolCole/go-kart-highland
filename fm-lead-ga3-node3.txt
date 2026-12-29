@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-ga3-node3 245 s 10473
-exit 0 seconds 245 cores 4

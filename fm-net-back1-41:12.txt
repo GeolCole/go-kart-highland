@@ -1,2 +1,0 @@
-frame 0 farm fm-net-back1-41:12 177 s 841
-exit 0 seconds 177 cores 4

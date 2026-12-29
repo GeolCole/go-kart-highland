@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-same102b-high 231 s 17318796
-exit 0 seconds 231 cores 4

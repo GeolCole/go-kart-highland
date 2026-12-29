@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c103v-phone 334 s 4545842
-exit 0 seconds 334 cores 4

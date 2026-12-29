@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-fw1-wk2 33 s 462089
-exit 0 seconds 33 cores 4

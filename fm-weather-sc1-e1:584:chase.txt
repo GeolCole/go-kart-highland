@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-sc1-e1:584:chase 153 s 261057
-exit 0 seconds 153 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-kh1-node3 247 s 10454
-exit 0 seconds 247 cores 4

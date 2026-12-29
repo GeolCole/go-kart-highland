@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz1q-T300RS 47 s 19525136
-exit 0 seconds 47 cores 4

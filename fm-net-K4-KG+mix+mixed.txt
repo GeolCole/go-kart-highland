@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K4-KG+mix+mixed 447 s 303216
-exit 0 seconds 447 cores 4

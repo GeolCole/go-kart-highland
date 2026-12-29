@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-rd3-late 58 s 1071
-exit 0 seconds 59 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-ga1-race 66 s 1577
-exit 0 seconds 67 cores 4

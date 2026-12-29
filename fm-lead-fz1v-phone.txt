@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz1v-phone 328 s 4550290
-exit 0 seconds 328 cores 4
