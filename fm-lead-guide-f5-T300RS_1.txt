@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f5-T300RS_1 32 s 9216769
+exit 0 seconds 32 cores 4
