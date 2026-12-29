@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-fl4-10_phone 247 s 11020607
+exit 0 seconds 247 cores 4
