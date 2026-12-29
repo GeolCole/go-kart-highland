@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-show3-norw:456 112 s 609444
-exit 0 seconds 112 cores 4

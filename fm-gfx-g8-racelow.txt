@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g8-racelow 53 s 11794883
-exit 0 seconds 53 cores 4

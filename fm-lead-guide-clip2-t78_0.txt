@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-clip2-t78_0 55 s 11138208
-exit 0 seconds 55 cores 4

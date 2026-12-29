@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-drvwk3-pad 12 s 1518808
-exit 0 seconds 12 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-e2-p01_chase 103 s 13873440
-exit 0 seconds 103 cores 4

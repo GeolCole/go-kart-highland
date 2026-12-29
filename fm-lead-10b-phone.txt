@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-10b-phone 94 s 2406740
-exit 0 seconds 94 cores 4

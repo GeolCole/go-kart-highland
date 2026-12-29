@@ -1,2 +1,0 @@
-frame 0 farm fm-net-N1-new+film 477 s 332459
-exit 0 seconds 478 cores 4

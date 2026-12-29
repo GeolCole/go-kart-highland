@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-sl1-medium 39 s 509306
-exit 0 seconds 39 cores 4
