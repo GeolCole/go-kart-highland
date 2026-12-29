@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z1-phone 76 s 2413814
+exit 0 seconds 76 cores 4
