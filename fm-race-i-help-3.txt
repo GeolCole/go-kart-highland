@@ -1,0 +1,2 @@
+frame 0 farm fm-race-i-help-3 296 s 7425
+exit 0 seconds 296 cores 4
