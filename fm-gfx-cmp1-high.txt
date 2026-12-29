@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-cmp1-high 31 s 224383
+exit 0 seconds 31 cores 4
