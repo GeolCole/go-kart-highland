@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-s7wkb-se 16 s 974986
+exit 0 seconds 16 cores 4
