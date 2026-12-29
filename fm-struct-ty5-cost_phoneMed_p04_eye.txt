@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ty5-cost_phoneMed_p04_eye 230 s 1452026
+exit 0 seconds 230 cores 4
