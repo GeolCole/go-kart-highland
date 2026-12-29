@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh2-high.eye_box+chase_thru+eye_thru 119 s 1030247
+exit 0 seconds 119 cores 4
