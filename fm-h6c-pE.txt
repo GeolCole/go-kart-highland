@@ -1,0 +1,2 @@
+frame 0 farm fm-h6c-pE 44 s 1112061
+exit 0 seconds 44 cores 4
