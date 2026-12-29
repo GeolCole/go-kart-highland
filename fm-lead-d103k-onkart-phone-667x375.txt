@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-d103k-onkart-phone-667x375 52 s 781
+exit 0 seconds 52 cores 4
