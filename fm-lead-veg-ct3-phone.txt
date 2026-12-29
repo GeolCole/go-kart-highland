@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-ct3-phone 173 s 1880
+exit 0 seconds 173 cores 4
