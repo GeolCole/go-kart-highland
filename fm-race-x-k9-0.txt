@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-k9-0 192 s 15711
+exit 0 seconds 192 cores 4
