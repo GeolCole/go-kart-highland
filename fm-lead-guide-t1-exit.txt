@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-t1-exit 4 s 765
+exit 0 seconds 4 cores 4
