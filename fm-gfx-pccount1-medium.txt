@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-pccount1-medium 1 s 472
+exit 0 seconds 1 cores 4
