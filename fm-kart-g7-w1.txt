@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-g7-w1 48 s 2260640
+exit 0 seconds 48 cores 4
