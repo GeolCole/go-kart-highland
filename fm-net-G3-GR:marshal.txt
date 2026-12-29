@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G3-GR:marshal 1080 s 2615
+exit 0 seconds 1080 cores 4
