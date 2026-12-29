@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-h1c-lA 50 s 998570
+exit 0 seconds 50 cores 4
