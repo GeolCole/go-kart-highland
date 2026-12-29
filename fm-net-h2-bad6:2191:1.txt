@@ -1,0 +1,2 @@
+frame 0 farm fm-net-h2-bad6:2191:1 352 s 1432
+exit 0 seconds 352 cores 4
