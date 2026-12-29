@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p5-six 436 s 1848
+exit 0 seconds 436 cores 4
