@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-k3-assist 8 s 796
+exit 0 seconds 8 cores 4
