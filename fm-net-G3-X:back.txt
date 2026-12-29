@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G3-X:back 975 s 10348
+exit 0 seconds 975 cores 4
