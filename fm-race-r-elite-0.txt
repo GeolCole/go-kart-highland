@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r-elite-0 173 s 8987
+exit 0 seconds 173 cores 4
