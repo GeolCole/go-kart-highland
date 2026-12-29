@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-fz2q-T300RS 38 s 19524211
+exit 0 seconds 38 cores 4
