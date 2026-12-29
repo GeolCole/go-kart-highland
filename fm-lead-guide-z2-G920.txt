@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-z2-G920 31 s 6136263
+exit 0 seconds 31 cores 4
