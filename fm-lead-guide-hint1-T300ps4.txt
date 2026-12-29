@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-hint1-T300ps4 58 s 28421988
+exit 0 seconds 58 cores 4
