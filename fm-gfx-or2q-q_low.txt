@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or2q-q_low 193 s 2082
+exit 0 seconds 193 cores 4
