@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-flow1-frontgold:phoneLow:152:658:254:16:11 34 s 776827
+exit 0 seconds 34 cores 4
