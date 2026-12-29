@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ok6-pc_1024x768 50 s 933
+exit 0 seconds 50 cores 4
