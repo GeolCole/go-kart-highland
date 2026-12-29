@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-st2-l1 54 s 1530799
+exit 0 seconds 54 cores 4
