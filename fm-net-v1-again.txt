@@ -1,0 +1,2 @@
+frame 0 farm fm-net-v1-again 888 s 2435
+exit 0 seconds 888 cores 4
