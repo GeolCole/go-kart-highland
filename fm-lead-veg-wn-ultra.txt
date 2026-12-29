@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-wn-ultra 235 s 1355
+exit 0 seconds 235 cores 4
