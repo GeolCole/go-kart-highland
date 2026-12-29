@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cov6-pl 64 s 5628492
+exit 0 seconds 64 cores 4
