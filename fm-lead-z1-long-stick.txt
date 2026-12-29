@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-z1-long-stick 86 s 101658
-exit 0 seconds 86 cores 4

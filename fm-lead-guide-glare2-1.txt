@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-glare2-1 96 s 3869865
-exit 0 seconds 96 cores 4

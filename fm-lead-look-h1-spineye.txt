@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-look-h1-spineye 192 s 4161355
-exit 0 seconds 192 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-w2000-weather-plan.test.mjs 6 s 983
-exit 0 seconds 6 cores 4

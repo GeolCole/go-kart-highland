@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g6-pc-high 129 s 2606758
-exit 0 seconds 129 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-tidy2-w21 0 s 223
-exit 0 seconds 0 cores 4

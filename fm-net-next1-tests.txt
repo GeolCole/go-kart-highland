@@ -1,2 +1,0 @@
-frame 0 farm fm-net-next1-tests 166 s 4450
-exit 0 seconds 166 cores 4

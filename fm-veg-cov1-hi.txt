@@ -1,2 +1,0 @@
-frame 0 farm fm-veg-cov1-hi 70 s 3089862
-exit 0 seconds 70 cores 4
