@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip3-phone 26 s 453672
+exit 0 seconds 26 cores 4
