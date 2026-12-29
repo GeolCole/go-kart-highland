@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-blurv1-p09_chase 142 s 9078509
+exit 0 seconds 142 cores 4
