@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g103-odd-halt9 96 s 200521
+exit 0 seconds 96 cores 4
