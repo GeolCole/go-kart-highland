@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-fz1v-high 640 s 5209501
+exit 0 seconds 640 cores 4
