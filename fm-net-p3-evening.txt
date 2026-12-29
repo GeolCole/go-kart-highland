@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p3-evening 1546 s 3833
+exit 0 seconds 1546 cores 4
