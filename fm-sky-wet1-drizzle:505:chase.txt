@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-wet1-drizzle:505:chase 152 s 560479
+exit 0 seconds 152 cores 4
