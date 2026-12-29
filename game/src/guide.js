@@ -64,7 +64,7 @@ const V = new Float64Array(NV), X = new Float64Array(NV), JL = new Float64Array(
 const soft = (d) => { const a = d < 0 ? .2 : .4, x = Math.abs(d); return x <= a ? 0 : d - Math.sign(d) * a * (1 - sst(x, a, a + 1.2)); };      // colour changes within a hand's breadth of the plan stay where the plan has them: calm, and the same picture as ever for everybody who drives well
 export class Guide {
   constructor(o = {}) { this.grip = o.grip || null; this.seg = new Float32Array(NS * 4); this.act = new Float32Array(NZ * 4); this.n = 0; this.near = NEAR; this.k = 1; this.u = 0; this.d = new Float64Array(M); this.g = new Float64Array(M); this.zs = ACT.map(() => ({ a: 0, on: 0, live: false, sh: true, r: true })); this.fresh(); }      // grip(s, e): share of the dry grip at a place (wet track, comes later)
-  fresh() { this.on = false; this.w = 0; this.gone = 0; this.lost = false; this.c = 0; this.J = -1; this.jc = 0; this.t = NaN; this.x = this.y = NaN; this.d.fill(0); this.g.fill(NaN); this.now = { a: 0, f: 0, r: 0, sh: false, hot: false }; this.dirty = false; for (const z of this.zs) z.live = false; return this; }
+  fresh() { this.on = false; this.w = 0; this.gone = 0; this.lost = false; this.c = 0; this.J = -1; this.jc = 0; this.t = NaN; this.x = this.y = NaN; this.sp = 0; this.d.fill(0); this.g.fill(NaN); this.now = { a: 0, f: 0, r: 0, sh: false, hot: false }; this.dirty = false; for (const z of this.zs) z.live = false; return this; }
   // the line of the plan, without anybody's own way back
   plain(s) { if (this.on) this.fresh(); this.seg.fill(0); this.n = 0; this.u = 0; this.near = NEAR; this.k = 1; const A = this.act; A.fill(NONE); let j = 0; s = mod(s); for (const a of ACT) { const f = mod(a.full - s), l = f - (a.full - a.lift); if (l > FAR + 2 || j >= NZ) continue; this.put(j++, l, f, a.on === undefined ? NONE : f - (a.full - a.on), a.on === undefined ? NONE : f - (a.full - a.off)); } return this; }
   put(j, a, f, on, off) { const A = this.act; A[j * 4] = a; A[j * 4 + 1] = f; A[j * 4 + 2] = on; A[j * 4 + 3] = off; }
@@ -75,7 +75,8 @@ export class Guide {
     // place and motion against the driving line
     const px = B.x[g0] + (B.x[j1] - B.x[g0]) * f, py = B.y[g0] + (B.y[j1] - B.y[g0]) * f, th = B.th[g0] + wrapA(B.th[j1] - B.th[g0]) * f, k = B.k[g0] + (B.k[j1] - B.k[g0]) * f, e = -(st.x - px) * Math.sin(th) + (st.y - py) * Math.cos(th);
     const head = wrapA(st.h - th), slide = v > .8 ? Math.atan2(st.vy, Math.max(Math.abs(st.vx), .3)) * sst(v, .8, 2.5) : 0, dir = wrapA(head + clamp(slide, -.3, .3));
-    let dt = st.t - this.t; const jump = !(dt >= 0 && dt < .5) || Math.hypot(st.x - this.x, st.y - this.y) > 1.2 + 20 * dt; if (jump) { this.fresh(); dt = 0; } this.on = true; this.t = st.t; this.x = st.x; this.y = st.y; const ez = (T_) => jump ? 1 : 1 - Math.exp(-dt / T_);
+    // put somewhere else (round arrow, restart, marshal): further away than the kart can have driven since the last picture
+    let dt = st.t - this.t; const sp = Math.hypot(st.vx, st.vy), jump = !(dt >= 0 && dt < .5) || Math.hypot(st.x - this.x, st.y - this.y) > .3 + 1.6 * Math.max(sp, this.sp) * dt; if (jump) { this.fresh(); dt = 0; } this.sp = sp; this.on = true; this.t = st.t; this.x = st.x; this.y = st.y; const ez = (T_) => jump ? 1 : 1 - Math.exp(-dt / T_);
     aid = aid > 0 ? Math.min(3, aid | 0) : 0; const tg = aid ? safe(aid) : null;
 
     // ---- no way back can be drawn: turned round, sliding sideways, rolling backwards, standing with the nose in the tyres

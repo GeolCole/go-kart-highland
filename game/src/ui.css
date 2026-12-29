@@ -69,3 +69,4 @@ body:has(.tc.on) .toast{max-width:var(--tow,var(--tcw));white-space:normal;text-
 /* small phones: cards beside the lists, not on them */
 @media (max-width:800px){.phone .lamps{left:52%;top:calc(env(safe-area-inset-top) + 64px)}.phone .toast{top:calc(env(safe-area-inset-top) + 118px)}}
 @media (max-width:760px){.phone .go{left:auto;right:calc(env(safe-area-inset-right) + var(--k)*30px);transform:none;font-size:calc(var(--k)*33px);padding:0 16px;bottom:calc(env(safe-area-inset-bottom) + var(--k)*122px)}.phone .party .go{margin-left:0}.phone .pg .rc{width:calc(var(--k)*575px)}.phone .pg .rcs{width:calc(var(--k)*575px)}.phone .pg .rcs .rc{width:auto}.phone .pg .rc.tcv{width:calc(100vw - 462px);top:calc(env(safe-area-inset-top) + 96px)!important}}
+.tch:not(.phone) .ft>span:has([data-k]){min-height:44px;padding:0 20px;border-radius:10px;background:rgba(255,255,255,.14);cursor:pointer}

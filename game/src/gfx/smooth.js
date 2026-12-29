@@ -9,6 +9,8 @@ vec3 at(vec2 u,float z){ vec4 q=iVP*vec4(u*2.-1.,z*2.-1.,1.); return q.xyz/q.w; 
 float far_(vec3 a,vec3 b){ vec3 d=abs(a-b); return d.x+d.y+d.z; }
 // something see-through that moves by itself (smoke, dust) lowers the shadow multiplier evenly in all three colours (the shadow of a kart never does, it is bluer than the sun; the dark place under a kart has .94 in the alpha): see = the least share of the new picture there
 float see=0.;
+// the edge of a kart's shadow on the ground: the ground stays, the shadow travels on, so the old colour is wrong there by just the change of the shadow. pen = how steep the shadow is here
+float pen=0.; float mg(ivec2 t,float g){ vec4 k=texelFetch(tM,t,0); return k.a>.86?k.g:g; }
 // a point in the box of a kart: where was it in the picture before? A, B: middle (xz), cos and sin of the heading, now and before
 bool mov(vec3 X,vec4 A,vec4 B,float k,inout vec3 Q){ vec2 r=X.xz-A.xy,l=vec2(r.x*A.z-r.y*A.w,r.x*A.w+r.y*A.z); if(abs(l.x)>1.25*k||abs(l.y)>.85*k) return false; Q=vec3(B.x+l.x*B.z+l.y*B.w,X.y,B.y+l.y*B.z-l.x*B.w); return true; }
 // where the ray of this pixel passes a kart: for thin and half covered things whose depth the one sample of the depth picture has missed
@@ -17,7 +19,7 @@ vec3 ray(vec3 P,vec2 c){ vec3 d=P-uCam; return uCam+d*(distance(c,uCam.xz)/max(l
 vec3 was(vec2 u,float z,ivec2 t,out float mv){ vec4 mk=texelFetch(tM,t,0); vec3 P=at(u,min(z,1.)),Q=P; mv=0.; bool ok=false;
   if(mk.a<(z>=1.?.80:.86)){ mv=1.; if(mk.a>=.30) for(int i=0;i<uKn&&!ok;i++) ok=mov(P,uKa[i],uKb[i],1.,Q);
     if(!ok){ bool own=length(P.xz-uKo)<1.5; if(!own&&mk.a>.42) for(int i=0;i<uKn&&!ok;i++) ok=mov(ray(P,uKa[i].xy),uKa[i],uKb[i],1.,Q); if(!ok) Q=(kM*vec4(own?P:ray(P,uKo),1.)).xyz; } }
-  else { bool sh=min(mk.g,mk.b)<.994; if(sh) mv=1.;
+  else { bool sh=min(mk.g,mk.b)<.994; if(sh){ mv=1.; float a=mg(t+ivec2(2,0),mk.g),b=mg(t-ivec2(2,0),mk.g),c=mg(t+ivec2(0,2),mk.g),d=mg(t-ivec2(0,2),mk.g); pen=max(pen,smoothstep(.03,.12,max(max(a,b),max(c,d))-min(min(a,b),min(c,d)))); }
     if(sh&&mk.a>.97&&abs(mk.r-mk.b)<.012){ float k=smoothstep(.01,.05,1.-mk.g); see=max(see,k); }      // smoke, dust: nobody knows how they move
     if(z>=1.&&!ok){ float g=mk.a<.95?mk.r*mk.r*.02:.0025; Q=uCam+(P-uCam)*(1./max(g,1e-5)/1500.); } }
   vec4 p=pVP*vec4(Q,1.); return vec3(p.xy/p.w*.5+.5,p.w); }
@@ -44,6 +46,7 @@ void main(){ vec2 x=vU*uIn-.5-uJ,b=floor(x+.5),f=b-x,S=uOut/uIn; float cf=S.x>1.
   // colours the new picture shows around this place. In the still world, known from before, thin things may be missing in one picture: wide limits there, narrow ones where something moves
   vec3 e=m2*mix(uSet.x,uSet.y,still)+vec3(1.,.5,.5)*(.0003+.012*m1.x)*(1.+1.5*still)*(1.-.8*oc); vec3 mc=S.x>1.01?cu2:m1,r=H-mc; float ma=max(abs(r.x)/e.x,max(abs(r.y)/e.y,abs(r.z)/e.z)); if(ma>1.) H=mc+r/ma;      // drawn smaller: the middle of the limits is blended for this very pixel, otherwise a history that is cut off shows the drawn pixels as steps
  
-  n=ok?min(n+1.,15.):0.; if(oc>.5) n=min(n,2.); float go=sg*(1.-mv); if(go>.5) n=0.; float a=max(1./(n+1.),mix(.16,uSet.z,still)); a=mix(a,max(a,.5),wi); a=max(a,.24*fa); if(n>1.5) a*=cf; a=max(a,max(see,smoothstep(36.,60.,sp))); if(!ok) a=1.;
+  n=ok?min(n+1.,15.):0.; if(oc>.5) n=min(n,2.); float go=sg*(1.-mv); if(go>.5||(mv>.5&&sg<.5&&sp>1.)) n=0.; pen*=smoothstep(1.,4.,sp);      // came out of a shadow, or into one: the old colour is worth nothing
+  float a=max(1./(n+1.),mix(.16,uSet.z,still)); a=mix(a,max(a,.5),wi); a=max(a,.24*fa); if(n>1.5) a*=cf; a=max(a,max(max(see,pen),smoothstep(36.,60.,sp))); if(!ok) a=1.;
   float dq=floor(clamp((log2(max(ln,.07))+4.)*8.6,0.,125.)+1.); oC=vec4(toC(mix(H,mix(cur,cu2,S.x>1.01?max(smoothstep(.22,.6,a),fa):smoothstep(.3,.8,a)),a)),      // where only the new picture counts, its own pixels are blended softly instead of standing there as blocks
     (dq*16.+n)*(mv>.5||texelFetch(tM,in_,0).a<.86?-1.:1.)); }`;

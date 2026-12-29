@@ -12,7 +12,7 @@ const followA = (y, a, b, dt, tau) => { const d = wrapA(b - a), r = d / Math.max
 // z height, d further back than chaseD, a the point it looks at (metres in front of the kart) and tz its height, orbit = share of the coming corner by which it swings round the kart, turn = by which it also looks aside
 export const HEIGHTS = { low: { z: 1.60, d: 0, a: 1.7, tz: .72, orbit: .16, turn: 0, fov: 0 }, high: { z: 2.40, d: 1.10, a: 6.5, tz: .25, orbit: .26, turn: .16, fov: 2 } };
 export class Cams {
-  constructor(THREE, s) { this.s = s; this.view = 'eye'; this.v = new THREE.Vector3(); this.lx = 0; this.ly = 0; this.yaw = null; this.hy = 0; this.dy = 0; this.shot = 0; this.sT = 0; this.gl = null; this.t = 0; this.model = 'pit'; this.focus = 5; this.bokeh = 0; this.p = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, fov: 50 }; this.jump = false; this.menu = true; this.over = null; this.wasOver = false; this.high = false; this.hk = null; this.H = { ...HEIGHTS.low }; this.U = HEIGHTS.high; }
+  constructor(THREE, s) { this.s = s; this.view = 'eye'; this.tall = 1.8; this.v = new THREE.Vector3(); this.lx = 0; this.ly = 0; this.yaw = null; this.hy = 0; this.dy = 0; this.shot = 0; this.sT = 0; this.gl = null; this.t = 0; this.model = 'pit'; this.focus = 5; this.bokeh = 0; this.p = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, fov: 50 }; this.jump = false; this.menu = true; this.over = null; this.wasOver = false; this.high = false; this.hk = null; this.H = { ...HEIGHTS.low }; this.U = HEIGHTS.high; }
   cut() { this.yaw = null; }
   // pits: next set-up (the picture jumps, like a cut in a film)
   next(i = this.shot + 1) { this.shot = i % SHOTS.length; this.sT = 0; this.jump = true; }
@@ -48,8 +48,8 @@ export class Cams {
   pose(view, dt, st, o) {
     const s = this.s, b = st.body, h = st.h; let x, y, z, yaw, pitch, fov, roll = 0;
     let rel; if (st.mode === 'drive') { const t = wrapS(st.s + 7 + .25 * st.v); rel = wrapA(Math.atan2(planAt(plan.y, t) - st.y, planAt(plan.x, t) - st.x) - h); } else rel = st.aim || 0; const into = clamp(rel, -.7, .7) * clamp(st.v, 0, 1); if (this.yaw === null) { this.yaw = h; this.hy = this.hy0 = into; this.dy = this.dy0 = 0; this.yaw0 = null; }
-    if (view === 'eye') {
-      const k = s.head, X = -.12 + k * (b.torsoPitch * EYES + b.headX + .12 * b.shake[0]), Y = k * (-b.torsoRoll * EYES + b.headY + .12 * b.shake[1]), c = Math.cos(h), q = Math.sin(h); x = st.x + c * X - q * Y; y = st.y + q * X + c * Y; z = .80 + (s.eyeH || 0) + k * (b.headZ + .12 * b.shake[2]);
+    if (view === 'eye') { // the eyes sit over the middle of seat and wheel, 4 cm left of the kart's middle; tall = height of the driver in metres. Below .70 the rim would hide the track
+      const k = s.head, X = -.12 + k * (b.torsoPitch * EYES + b.headX + .12 * b.shake[0]), Y = .04 + k * (-b.torsoRoll * EYES + b.headY + .12 * b.shake[1]), c = Math.cos(h), q = Math.sin(h); x = st.x + c * X - q * Y; y = st.y + q * X + c * Y; z = Math.max(.70, .80 + .63 * (this.tall / 1.8 - 1)) + k * (b.headZ + .12 * b.shake[2]);
       yaw = h + b.headYaw * s.lookIn - this.lx * 1.9; pitch = -s.eyePitch / 57.3 - k * .5 * (b.headPitch + b.torsoPitch) - this.ly * .45; roll = .5 * k * (b.headRoll + b.torsoRoll + st.roll); fov = s.fovEye;
     } else {
       const slip = st.v > 2 ? clamp(Math.atan2(st.vy, Math.max(1, st.vx)), -.5, .5) : 0; this.hy = follow(this.hy, this.hy0, into, dt, .22); this.hy0 = into; const N = HEIGHTS.low, U = this.U, H = this.H, hu = this.high ? 1 : 0; this.hk = this.hk === null ? hu : this.hk + (hu - this.hk) * ex(dt, .3); for (const j in N) H[j] = N[j] + (U[j] - N[j]) * this.hk; const yt = h + slip * .55 + this.hy * H.orbit, at = clamp(st.ax / 9.81, -.6, .4); this.yaw = followA(this.yaw, this.yaw0 === null ? yt : this.yaw0, yt, dt, .115); this.yaw0 = yt; this.dy = follow(this.dy, this.dy0, at, dt, .28); this.dy0 = at;

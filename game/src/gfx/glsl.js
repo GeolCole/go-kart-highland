@@ -18,7 +18,7 @@ vec4 projFar(vec3 P){ vec4 v=viewMatrix*vec4(P,1.),c=projectionMatrix*v; float n
 export const LIGHT=`uniform vec3 uSmp,uMot;
 uniform mat4 viewMatrix; uniform vec3 cameraPosition; uniform float uTime;
 uniform vec3 uSunDir,uSunE,uSH[9]; uniform sampler2DShadow tSh0,tSh1; uniform mat4 mSh0,mSh1; uniform vec4 uShPx; uniform sampler2D tKSh; uniform mat4 mKSh; uniform vec4 uKSh;
-uniform sampler2D tAmb,tBnc; uniform vec4 uAmbBox; uniform samplerCube tEnv; uniform float uEnvMip; uniform sampler3D tN3; uniform vec4 uKart; uniform vec4 uGhostK; uniform float uSpecK;
+uniform sampler2D tAmb,tBnc; uniform vec4 uAmbBox; uniform samplerCube tEnv; uniform float uEnvMip; uniform sampler3D tN3; uniform vec4 uKart; uniform vec4 uGhostK; uniform float uSpecK; uniform vec3 uFiN,uFiB,uFiG;      // how strongly sky and pale ground light up the shade: standing things from the sky, from the ground, the ground itself
 layout(location=0) out vec4 oC;
 layout(location=1) out vec4 oM;
 vec3 gSun,gAmb,gS0,gA0,gP,gN; float gV;
@@ -36,9 +36,10 @@ float sunStill(vec3 P,vec3 Ng,float rad,float a){
 #ifdef KGND
 float sunKart0(vec3 P,vec3 Ng,float bias,float self){ if(uKSh.x<.5) return 1.; vec2 q=(mKSh*vec4(P,1.)).xy,e=abs(q-.5); return max(e.x,e.y)>.495?1.:textureLod(tKSh,q,0.).r; }
 #else
-uniform sampler2DShadow tKSD;
+uniform sampler2DShadow tKSD; uniform sampler2D tKSG;
 float sunKart0(vec3 P,vec3 Ng,float bias,float self){
   if(uKSh.x<.5) return 1.; vec4 c=mKSh*vec4(P+Ng*bias,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)>.495||c.z>1.) return 1.;
+  if(self<.5){ vec2 g=textureLod(tKSG,c.xy,0.).rg; if(g.g*3.>P.y+.06) return g.r; }      // a wall in front of everything that throws the shadow: the same soft picture as on the ground
   float z=c.z-.0004-uKSh.w,b=0.,n=0.,o=0.,r=.0016,sr=.045*uKSh.y; int m=int(uSmp.y); for(int i=0;i<m;i++){ float d=textureLod(tKSh,c.xy+vogel(i,float(m),.7)*sr,0.).r; if(d<z){ b+=d; n+=1.; } }
   if(n>.5) r=clamp((c.z-b/n)*uKSh.z*.0105+.0012,.0016,.05); if(self>.5) r=max(r,.0024); r*=uKSh.y; m=int(uSmp.z); for(int i=0;i<m;i++) o+=textureLod(tKSD,vec3(c.xy+vogel(i,float(m),1.9)*r,z),0.); return o/float(m); }
 #endif
@@ -52,7 +53,7 @@ vec2 ambUV(vec3 P){ return vec2((P.x-uAmbBox.x)/(uAmbBox.y-uAmbBox.x),(uAmbBox.w
 vec3 bounce(vec3 P){ return texture(tBnc,ambUV(P)).rgb; }
 float open_(vec3 P){ return texture(tBnc,ambUV(P)).a; }
 // light from sky and ground on a surface with normal n
-vec3 ambient(vec3 P,vec3 n,float ao){ float d=.5-.5*n.y; vec3 b=bounce(P); float o=open_(P); return (shE(n)*mix(o,1.,saturate((P.y-.3)*.35))+b*d)*ao; }
+vec3 ambient(vec3 P,vec3 n,float ao){ float d=.5-.5*n.y; vec3 b=bounce(P); float o=open_(P); return (shE(n)*uFiN*mix(o,1.,saturate((P.y-.3)*.35))+b*d*uFiB)*ao; }
 float D_GGX(float nh,float a2){ float d=(nh*a2-nh)*nh+1.; return a2/(PI*d*d); }
 float V_Sm(float nv,float nl,float a2){ return .5/max(nl*sqrt(nv*nv*(1.-a2)+a2)+nv*sqrt(nl*nl*(1.-a2)+a2),1e-5); }
 vec3 F_S(vec3 f0,float u){ float f=pow(1.-u,5.); return f0+(max(vec3(1.)*min(50.*f0.g,1.),f0)-f0)*f; }
@@ -73,15 +74,18 @@ vec3 shade(Surf s,vec3 amb){
   return gSun+gAmb; }
 // colours are written compressed so that the multisample resolve stays smooth on bright edges
 // oC holds the finished colour, oM the square root of what the karts' shadows leave of the light here (its shadow travels with the kart, not with the ground, so it must not be motion-blurred like the ground) + still world 1 / kart 0
+// EPS: where hardly any light arrives (under a stone, inside a tyre) the share of the kart's shadow must come out as "none", not as 0/0: that gave coloured specks
+#define EPS vec3(6e-4)
 vec4 outc(vec3 c,float mask){ oM=vec4(1.,1.,1.,mask); c=min(max(c,vec3(0.)),vec3(60.)); return vec4(c/(1.+max(c.r,max(c.g,c.b))),mask); }
-vec4 outS(vec3 u,vec3 sh){ vec4 o=outc(sh,1.); oM.rgb=sqrt(clamp(sh/max(u,vec3(1e-4)),0.,1.)); return o; }
+vec4 outS(vec3 u,vec3 sh){ vec4 o=outc(sh,1.); oM.rgb=sqrt(clamp((sh+EPS)/(u+EPS),0.,1.)); return o; }
 // under the kart's shadow the still shadows count as they are smeared over the exposure: otherwise a dark spot of the ground, lit up by the blur, shines through as a bright fleck
 #ifndef STILLTAP
 #define STILLTAP sunStill2
 #endif
-vec4 outM(vec3 c,float k,float ao){ float v=gV; vec3 S=gS0*v,q=c*clamp((S*k+gA0*ao)/max(S+gA0,vec3(1e-4)),0.,1.); if(k<.995&&dot(uMot,uMot)>1e-5){ v*=.5; for(int i=0;i<4;i++) v+=STILLTAP(gP+uMot*((float(i)+.5)*.25-.5),gN); v/=4.5; } S=gS0*v; vec4 o=outc(q,1.); oM.rgb=sqrt(clamp((S*k+gA0*ao)/max(S+gA0,vec3(1e-4)),0.,1.)); return o; }
-// small things on the ground or on a belt (dry leaves, stones, bolts): in the blur nearly everything comes from the surface around them, so that is the share of light that counts
-vec4 outL(vec3 c,float k){ vec3 q=c*clamp((gS0*gV*k+gA0)/max(gS0*gV+gA0,vec3(1e-4)),0.,1.); float v=gV; if(k<.995){ v=0.; for(int i=0;i<4;i++) v+=.25*sunStill2(gP+uMot*((float(i)+.5)*.25-.5),vec3(0.,1.,0.)); } vec3 S=uSunE*.2924*v,A=vec3(.405,.70,1.18); vec4 o=outc(q,1.); oM.rgb=sqrt((S*k+A)/(S+A)); return o; }
+vec4 outM(vec3 c,float k,float ao){ float v=gV; vec3 S=gS0*v,q=c*clamp((S*k+gA0*ao+EPS)/(S+gA0+EPS),0.,1.); if(k<.995&&dot(uMot,uMot)>1e-5){ v*=.5; for(int i=0;i<4;i++) v+=STILLTAP(gP+uMot*((float(i)+.5)*.25-.5),gN); v/=4.5; } S=gS0*v; vec4 o=outc(q,1.); oM.rgb=sqrt(clamp((S*k+gA0*ao+EPS)/(S+gA0+EPS),0.,1.)); return o; }
+// small things on the ground or on a belt (dry leaves, stones, bolts): in the blur nearly everything comes from the ground around them, so its share of light counts (A = its light from the sky, ka = dark place under the kart)
+vec4 outL(vec3 c,float k,float ka,vec3 A){ vec3 q=c*clamp((gS0*gV*k+gA0*ka+EPS)/(gS0*gV+gA0+EPS),0.,1.),up=vec3(0.,1.,0.); float v=STILLTAP(gP,up)*.5; for(int i=0;i<4;i++) v+=STILLTAP(gP+uMot*((float(i)+.5)*.25-.5),up); vec3 S=uSunE*.2924*(v/4.5); vec4 o=outc(q,1.); oM.rgb=sqrt(clamp((S*k+A*ka+EPS)/(S+A+EPS),0.,1.)); return o; }
+vec4 outL(vec3 c,float k){ return outL(c,k,1.,shE(vec3(0.,1.,0.))*.5*uFiN); }      // the same on a belt
 vec4 outK(float k,float ao){ return outM(gSun+gAmb,k,ao); }
 `;
 export const HAZE=`

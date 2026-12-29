@@ -9,7 +9,7 @@ import { Input, PADNAME, family } from './input.js';
 import { packGhost, cleanName, keyOf } from './board.js';
 import { DEFAULT, decode, encode } from './avatar.js';
 import { kartHex, randomKart } from './kartlook.js';
-import { lookFor, surprise, STD } from './garage.js';
+import { lookFor, lucky, STD } from './garage.js';
 import { around, EDGE } from './kartcam.js';
 import { wrapA, wrapS, plan, planAt, planH, planT, LAP, L as LEN } from './track.js';
 import { line as medalLine } from './medals.js';
@@ -101,7 +101,7 @@ export class Split {
   }
   name(i) { return i ? this.o.name2 || 'Player 2' : this.g.board.player() || 'Player 1'; }
   real(i) { return i ? !!this.o.name2 : !!this.g.board.player(); }
-  look(i) { const c = this.g.cfg; if (!i) return decode(c.look || STD); const n = this.name(1), q = lookFor(c, n); if (q) return decode(q); const a = this.look(0), v = { ...DEFAULT, ...apart(a, { ...DEFAULT, kc1: 9, kc2: 1, number: 7 }), helmet: 2, hc1: 5, hc2: 3, oc1: 1 }; this.wear(v); return v; }
+  look(i) { const c = this.g.cfg; if (!i) return decode(c.look || STD); const n = this.name(1), q = lookFor(c, n); if (q) return decode(q); const a = this.look(0), v = { ...DEFAULT, ...apart(a, { ...DEFAULT, kc1: 9, kc2: 1, number: 7 }), helmet: 2, hc1: 5, hc2: 3, oc1: 4 }; this.wear(v); return v; }
   pair() { const a = this.look(0); return [a, apart(a, this.look(1))]; }                                   // as they stand on the grid: never twice the same colour or number
   wear(a) { const c = this.g.cfg; if (!c.looks || typeof c.looks !== 'object') c.looks = {}; c.looks[keyOf(this.name(1))] = encode(a); }
   rename(i, n) { const L = this.list.filter(q => keyOf(q) !== keyOf(this.name(1 - i))); if (i) L.push(null); if (!L.length) return; let k = this.real(i) || !i ? L.findIndex(q => q !== null && keyOf(q) === keyOf(this.name(i))) : L.length - 1; k = k < 0 ? 0 : mod(k + n, L.length); if (L[k] === null) { this.o.name2 = ''; this.save(); this.dress(); } else this.called(i, L[k]); }      // the last place of the second person is nobody: there A opens the letters
@@ -126,7 +126,7 @@ export class Split {
   }
   foot() { const ui = this.g.ui, q = ui.its && ui.its[ui.sel], key = ui.fam === 'key', lr = key ? '<kbd>←</kbd><kbd>→</kbd>' : '<i class="pl">◄ ►</i>'; return `<span>${q && q.lr ? `${lr} Change` : `${ui.s('A')} Choose`}</span>${q && q.pl !== undefined ? `<span>${ui.s('A')} New name</span><span>${ui.s('Y')} New colours</span>` : ''}<span>${key ? '<kbd>Esc</kbd>' : ui.s('B')} Back</span>`; }
   feet(back) { const ui = this.g.ui, key = ui.fam === 'key', q = ui.its && ui.its[ui.sel]; return `<span>${q && q.lr ? `${key ? '<kbd>←</kbd><kbd>→</kbd>' : '<i class="pl">◄ ►</i>'} Change` : `${ui.s('A')} Choose`}</span>${back ? `<span>${key ? '<kbd>Esc</kbd>' : ui.s('B')} Continue</span>` : ''}`; }
-  colours(i) { const a = surprise(surprise(this.look(i), 1), 0); if (i) this.wear(a); else if (this.x.garage) this.x.garage.set(a); else this.g.cfg.look = encode(a); this.dress(); this.g.ui.draw(); this.g.hooks.beep('select'); }
+  colours(i) { const a = lucky(this.look(i)); if (i) this.wear(a); else if (this.x.garage) this.x.garage.set(a); else this.g.cfg.look = encode(a); this.dress(); this.g.ui.draw(); this.g.hooks.beep('select'); }
   pages() {
     style(); return {
       split: { title: 'Two players', scrim: 'pit', cls: 's2', items: () => this.items(), html: () => this.card(), foot: () => this.foot(), back: () => { this.undress(); this.g.ui.open('pit'); }, tick: (dt) => this.setupTick(dt) },
@@ -216,7 +216,7 @@ export class Split {
   // below ten pictures a second everything runs in slow motion (a picture is worth .1 s at most), which makes a lap easier: when more than about 3 % of the time is lost that way, the lap does not count
   slow(real, ran) { this.lag = Math.max(0, (this.lag || 0) + Math.min(Math.max(real, 0), 2) - 1.03 * ran); if (this.lag > 2.5) { this.lag = 0; if (!this.L) this.race.spoil('the picture was too slow'); } }
   draw(i, dt, S) {
-    const g = this.g, W = g.world, R = g.renderer, p = this.P[i], s = S[i], b = this.box[i], c = p.cams, page = !!g.ui.page; if (p.done || this.solo !== null) this.orbit(p, s, dt); c.update(dt, s, page ? 0 : p.in.lookX, page ? 0 : -p.in.lookY, p.cam); if (c.jump) { c.jump = false; p.cut = true; } s.view = c.model; s.focus = c.focus; s.bokeh = c.bokeh;
+    const g = this.g, W = g.world, R = g.renderer, p = this.P[i], s = S[i], b = this.box[i], c = p.cams, page = !!g.ui.page; c.tall = p.look && p.look.height || 1.8; if (p.done || this.solo !== null) this.orbit(p, s, dt); c.update(dt, s, page ? 0 : p.in.lookX, page ? 0 : -p.in.lookY, p.cam); if (c.jump) { c.jump = false; p.cut = true; } s.view = c.model; s.focus = c.focus; s.bokeh = c.bokeh;
     if (W.kart.setLook) W.kart.setLook(p.look); W.kart.setView(c.model); const bd = s.body, clip = bd && bd.clip; if (clip && c.model === 'eye') bd.clip = null; W.kart.setPose(s); if (clip) bd.clip = clip; if (W.karts) { W.karts.look(0, this.P[1 - i].look); W.karts.set(0, S[1 - i]); } if (W.line && W.line.setStrength) { W.line.setVisible(!!p.line && !p.done); W.line.setStrength(g.game.lineK < .05 ? 1 : g.game.lineK); }
     W.update(i && this.solo === null ? 0 : dt, s, p.cam); R.setViewport(b.x, this.H - b.y - b.h, b.w, b.h); R.setScissor(b.x, this.H - b.y - b.h, b.w, b.h); R.setScissorTest(true); if (W.cut && (p.cut || W.render.length < 4)) W.cut(i); p.cut = false; W.render(p.cam, dt, s, { i }); if (this.meter) this.meter(i);
   }
