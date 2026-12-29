@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g103-way-phone 106 s 2643729
+exit 0 seconds 106 cores 4
