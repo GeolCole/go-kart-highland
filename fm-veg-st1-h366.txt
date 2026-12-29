@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-st1-h366 179 s 4865411
+exit 0 seconds 179 cores 4
