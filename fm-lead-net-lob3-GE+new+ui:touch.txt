@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-lob3-GE+new+ui:touch 494 s 9800077
+exit 0 seconds 494 cores 4
