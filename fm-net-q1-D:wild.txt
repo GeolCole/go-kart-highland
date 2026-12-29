@@ -1,0 +1,2 @@
+frame 0 farm fm-net-q1-D:wild 974 s 2667
+exit 0 seconds 974 cores 4
