@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-11cp-medium 93 s 606
+exit 0 seconds 93 cores 4
