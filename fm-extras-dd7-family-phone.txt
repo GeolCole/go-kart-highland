@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-dd7-family-phone 68 s 2222437
+exit 0 seconds 68 cores 4
