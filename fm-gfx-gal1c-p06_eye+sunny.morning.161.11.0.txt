@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gal1c-p06_eye+sunny.morning.161.11.0 112 s 12362182
+exit 0 seconds 112 cores 4
