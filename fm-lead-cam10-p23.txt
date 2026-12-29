@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-cam10-p23 90 s 6717148
+exit 0 seconds 90 cores 4
