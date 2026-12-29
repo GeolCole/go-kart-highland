@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-s4-runeye 104 s 6036324
+exit 0 seconds 104 cores 4
