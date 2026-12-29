@@ -1,0 +1,2 @@
+frame 0 farm fm-net-ev6-live 516 s 235681
+exit 0 seconds 516 cores 4
