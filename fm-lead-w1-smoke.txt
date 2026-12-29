@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-w1-smoke 190 s 3424625
+exit 0 seconds 190 cores 4
