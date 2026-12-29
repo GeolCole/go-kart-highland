@@ -1,0 +1,2 @@
+frame 0 farm fm-sound-ser1-snow+goldsnow+melt+frost+night+nightrain 126 s 16244229
+exit 0 seconds 126 cores 4
