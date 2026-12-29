@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K2-GR:6331:menuback 59 s 1331
-exit 0 seconds 59 cores 4

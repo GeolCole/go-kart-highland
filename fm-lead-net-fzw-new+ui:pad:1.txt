@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fzw-new+ui:pad:1 487 s 7235727
-exit 0 seconds 487 cores 4

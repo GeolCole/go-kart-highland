@@ -1,2 +1,0 @@
-frame 0 farm fm-net-f2-each-reload:1201:1 186 s 1845
-exit 0 seconds 186 cores 4

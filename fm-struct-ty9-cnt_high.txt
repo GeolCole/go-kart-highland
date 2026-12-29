@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty9-cnt_high 394 s 6200
-exit 0 seconds 395 cores 4

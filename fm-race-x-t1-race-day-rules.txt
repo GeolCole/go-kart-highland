@@ -1,2 +1,0 @@
-frame 0 farm fm-race-x-t1-race-day-rules 0 s 1511
-exit 0 seconds 0 cores 4

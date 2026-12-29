@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty5-lod_phoneMed_eyeR+eye2 656 s 2030605
-exit 0 seconds 656 cores 4

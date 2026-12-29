@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c103p-d3d-medium 93 s 778
-exit 0 seconds 93 cores 4

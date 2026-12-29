@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-pe2-v_c3+face+back+point 83 s 1938365
-exit 0 seconds 83 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty6-tv_b 28 s 3420352
-exit 0 seconds 29 cores 4

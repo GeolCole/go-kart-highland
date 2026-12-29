@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-a103p-programs-medium 98 s 768
-exit 0 seconds 98 cores 4

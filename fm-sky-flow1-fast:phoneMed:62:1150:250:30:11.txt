@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-flow1-fast:phoneMed:62:1150:250:30:11 32 s 1063220
-exit 0 seconds 32 cores 4
