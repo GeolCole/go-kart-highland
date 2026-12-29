@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w4-phonelow 140 s 2596873
+exit 0 seconds 140 cores 4
