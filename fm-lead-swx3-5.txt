@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-swx3-5 73 s 1022
+exit 0 seconds 73 cores 4
