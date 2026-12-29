@@ -1,0 +1,2 @@
+frame 0 farm fm-net-S1-H:wild 845 s 10167
+exit 0 seconds 845 cores 4
