@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-pole1-chase-1920-1080 84 s 7897692
-exit 0 seconds 84 cores 4

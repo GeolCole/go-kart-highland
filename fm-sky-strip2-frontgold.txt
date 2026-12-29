@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-strip2-frontgold 133 s 286533
-exit 0 seconds 134 cores 4

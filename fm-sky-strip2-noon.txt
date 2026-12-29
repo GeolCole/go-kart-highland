@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-strip2-noon 23 s 331089
-exit 0 seconds 23 cores 4

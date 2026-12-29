@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-film2-p11_chase:20 53 s 2325208
-exit 0 seconds 53 cores 4

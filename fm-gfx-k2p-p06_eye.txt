@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-k2p-p06_eye 47 s 8027643
-exit 0 seconds 47 cores 4

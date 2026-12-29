@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-nan1-p04_chase:26 70 s 4423210
-exit 0 seconds 70 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-net-ev2-film 642 s 311869
-exit 0 seconds 642 cores 4

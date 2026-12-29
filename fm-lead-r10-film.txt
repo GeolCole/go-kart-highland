@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-r10-film 183 s 1199236
-exit 0 seconds 183 cores 4

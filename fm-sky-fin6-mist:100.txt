@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-fin6-mist:100 110 s 622172
-exit 0 seconds 110 cores 4
