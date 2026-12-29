@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-wet1-lastdrops:505:chase 150 s 587787
+exit 0 seconds 150 cores 4
