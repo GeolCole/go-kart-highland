@@ -1,2 +1,0 @@
-frame 0 farm fm-race-x-a5-6 122 s 13718
-exit 0 seconds 122 cores 4

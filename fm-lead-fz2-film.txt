@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2-film 210 s 1387447
-exit 0 seconds 210 cores 4

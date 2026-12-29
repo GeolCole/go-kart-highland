@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty6-ph_b 120 s 7917523
-exit 0 seconds 120 cores 4

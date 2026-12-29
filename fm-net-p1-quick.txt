@@ -1,2 +1,0 @@
-frame 0 farm fm-net-p1-quick 190 s 964
-exit 0 seconds 190 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-kb1-exit 0 s 625
-exit 0 seconds 0 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-net-d1-bad:41:3:4 251 s 1409
-exit 0 seconds 251 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-x3-levels 287 s 1461284
-exit 0 seconds 287 cores 4

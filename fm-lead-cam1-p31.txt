@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam1-p31 2 s 451
-exit 0 seconds 2 cores 4

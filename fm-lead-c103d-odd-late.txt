@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c103d-odd-late 49 s 1124
-exit 0 seconds 49 cores 4

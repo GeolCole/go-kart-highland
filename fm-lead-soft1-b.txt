@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-soft1-b 116 s 451
-exit 0 seconds 116 cores 4

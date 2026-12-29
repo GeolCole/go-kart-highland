@@ -1,2 +1,0 @@
-frame 0 farm fm-net-g1-each-leave:2005:1 198 s 2033
-exit 0 seconds 198 cores 4

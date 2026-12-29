@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-pl2-pits 183 s 6246467
-exit 0 seconds 183 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty7-var_high_p04_eye 987 s 313
-exit 0 seconds 988 cores 4

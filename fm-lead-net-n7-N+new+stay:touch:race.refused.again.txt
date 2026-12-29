@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-n7-N+new+stay:touch:race.refused.again 340 s 1150806
-exit 0 seconds 340 cores 4

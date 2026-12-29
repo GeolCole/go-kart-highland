@@ -1,2 +1,0 @@
-frame 0 farm fm-net-e1-each-host:1002:1 248 s 2082
-exit 0 seconds 248 cores 4

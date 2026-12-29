@@ -1,2 +1,0 @@
-frame 0 farm fm-net-T1-N+new+stay:se 221 s 1089838
-exit 0 seconds 221 cores 4
