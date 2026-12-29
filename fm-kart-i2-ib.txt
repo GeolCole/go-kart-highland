@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-i2-ib 29 s 1201476
+exit 0 seconds 29 cores 4
