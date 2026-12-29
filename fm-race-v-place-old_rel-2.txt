@@ -1,0 +1,2 @@
+frame 0 farm fm-race-v-place-old_rel-2 150 s 2793
+exit 0 seconds 150 cores 4
