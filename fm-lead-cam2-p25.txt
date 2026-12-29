@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-cam2-p25 185 s 12505354
+exit 0 seconds 185 cores 4
