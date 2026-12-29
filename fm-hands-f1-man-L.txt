@@ -1,0 +1,2 @@
+frame 0 farm fm-hands-f1-man-L 0 s 244
+exit 0 seconds 0 cores 4
