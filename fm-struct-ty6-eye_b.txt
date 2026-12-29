@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ty6-eye_b 118 s 2772346
+exit 0 seconds 118 cores 4
