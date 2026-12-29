@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-game2-T300RS 36 s 19969023
+exit 0 seconds 36 cores 4
