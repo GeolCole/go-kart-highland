@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-t1-turn1 10 s 841
+exit 0 seconds 10 cores 4
