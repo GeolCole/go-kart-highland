@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-p3-race-pad 191 s 3701616
+exit 0 seconds 191 cores 4
