@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip4-norw 92 s 546170
+exit 0 seconds 92 cores 4
