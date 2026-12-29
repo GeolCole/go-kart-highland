@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-day3-phone:eye 486 s 33253677
+exit 0 seconds 486 cores 4
