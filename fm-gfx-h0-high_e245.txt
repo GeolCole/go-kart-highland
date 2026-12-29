@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-h0-high_e245 208 s 28151245
-exit 0 seconds 208 cores 4

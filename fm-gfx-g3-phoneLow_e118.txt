@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g3-phoneLow_e118 53 s 17721727
-exit 0 seconds 53 cores 4

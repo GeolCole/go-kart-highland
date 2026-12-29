@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-arch1-b 184 s 2931498
-exit 0 seconds 184 cores 4

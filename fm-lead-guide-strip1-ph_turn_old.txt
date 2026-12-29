@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-strip1-ph_turn_old 0 s 269
-exit 0 seconds 0 cores 4

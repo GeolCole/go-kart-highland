@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-clip2-spin_1 72 s 11068434
-exit 0 seconds 72 cores 4

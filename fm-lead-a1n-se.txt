@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-a1n-se 41 s 2009156
-exit 0 seconds 41 cores 4

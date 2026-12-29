@@ -1,2 +1,0 @@
-frame 0 farm fm-net-B2-A+menu 294 s 200172
-exit 0 seconds 294 cores 4
