@@ -1,0 +1,2 @@
+frame 0 farm fm-net-r3-film 189 s 1489535
+exit 0 seconds 189 cores 4
