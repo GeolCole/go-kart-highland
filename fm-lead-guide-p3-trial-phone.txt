@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-p3-trial-phone 39 s 665552
+exit 0 seconds 39 cores 4
