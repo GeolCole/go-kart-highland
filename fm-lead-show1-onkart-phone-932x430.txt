@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-show1-onkart-phone-932x430 184 s 6523260
+exit 0 seconds 184 cores 4
