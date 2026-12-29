@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cov6-hi 75 s 1536981
+exit 0 seconds 75 cores 4
