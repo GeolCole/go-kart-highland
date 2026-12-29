@@ -1,0 +1,2 @@
+frame 0 farm fm-net-T1-N+new+stay:key 233 s 4378698
+exit 0 seconds 233 cores 4
