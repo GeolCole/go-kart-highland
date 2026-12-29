@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-cam5-h31 247 s 15537062
+exit 0 seconds 247 cores 4
