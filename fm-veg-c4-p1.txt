@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-c4-p1 68 s 2235703
+exit 0 seconds 68 cores 4
