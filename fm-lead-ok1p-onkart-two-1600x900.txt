@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ok1p-onkart-two-1600x900 41 s 512711
+exit 0 seconds 41 cores 4
