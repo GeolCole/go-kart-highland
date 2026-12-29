@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-fl3-6_high 348 s 11735187
+exit 0 seconds 348 cores 4
