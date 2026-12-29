@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ty13-cost_high_p04_eye 636 s 3959165
+exit 0 seconds 636 cores 4
