@@ -1,0 +1,2 @@
+frame 0 farm fm-net-r3-node2 94 s 9743
+exit 0 seconds 94 cores 4
