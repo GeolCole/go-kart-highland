@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh6-phone.low_box+chase_way.f 53 s 1028458
+exit 0 seconds 53 cores 4
