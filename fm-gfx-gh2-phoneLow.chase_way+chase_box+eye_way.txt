@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh2-phoneLow.chase_way+chase_box+eye_way 41 s 760355
+exit 0 seconds 41 cores 4
