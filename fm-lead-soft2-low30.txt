@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-soft2-low30 62 s 436
+exit 0 seconds 62 cores 4
