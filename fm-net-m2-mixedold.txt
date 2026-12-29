@@ -1,2 +1,0 @@
-frame 0 farm fm-net-m2-mixedold 153 s 27732
-exit 0 seconds 153 cores 4

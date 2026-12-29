@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g2-smoke 172 s 3237504
-exit 0 seconds 172 cores 4

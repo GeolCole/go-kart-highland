@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-game2-dusk 137 s 674196
-exit 0 seconds 137 cores 4

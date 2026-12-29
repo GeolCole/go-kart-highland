@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-stc-chase-phone 96 s 27212993
-exit 0 seconds 96 cores 4

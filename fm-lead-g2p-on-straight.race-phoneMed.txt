@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g2p-on-straight.race-phoneMed 58 s 1887184
-exit 0 seconds 58 cores 4

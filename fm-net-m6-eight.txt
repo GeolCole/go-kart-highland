@@ -1,2 +1,0 @@
-frame 0 farm fm-net-m6-eight 228 s 36857
-exit 0 seconds 228 cores 4
