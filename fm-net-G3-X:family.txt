@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G3-X:family 1000 s 2069
+exit 0 seconds 1000 cores 4
