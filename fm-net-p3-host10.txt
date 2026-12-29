@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p3-host10 790 s 1966
+exit 0 seconds 790 cores 4
