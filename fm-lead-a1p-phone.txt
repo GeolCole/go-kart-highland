@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-a1p-phone 77 s 601
+exit 0 seconds 77 cores 4
