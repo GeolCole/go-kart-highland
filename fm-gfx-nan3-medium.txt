@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-nan3-medium 98 s 573225
+exit 0 seconds 98 cores 4
