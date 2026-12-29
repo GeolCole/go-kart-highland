@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p5-mixed 196 s 1446
+exit 0 seconds 196 cores 4
