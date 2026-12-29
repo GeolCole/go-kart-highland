@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-n3-net 210 s 1599
-exit 0 seconds 210 cores 4

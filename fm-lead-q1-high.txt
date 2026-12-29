@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-q1-high 146 s 623
-exit 0 seconds 146 cores 4

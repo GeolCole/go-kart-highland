@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-11b-node1 72 s 7754
-exit 0 seconds 72 cores 4
