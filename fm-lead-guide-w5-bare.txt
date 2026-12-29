@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w5-bare 245 s 4071147
+exit 0 seconds 245 cores 4
