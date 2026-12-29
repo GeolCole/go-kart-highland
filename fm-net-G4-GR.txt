@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G4-GR 171 s 5616
+exit 0 seconds 171 cores 4
