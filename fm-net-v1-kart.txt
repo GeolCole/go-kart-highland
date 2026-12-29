@@ -1,0 +1,2 @@
+frame 0 farm fm-net-v1-kart 746 s 1171
+exit 0 seconds 747 cores 4
