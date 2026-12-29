@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-fz8-new+stay:key:race 283 s 1028449
+exit 0 seconds 283 cores 4
