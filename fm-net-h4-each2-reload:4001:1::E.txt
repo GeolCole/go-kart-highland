@@ -1,0 +1,2 @@
+frame 0 farm fm-net-h4-each2-reload:4001:1::E 450 s 2050
+exit 0 seconds 450 cores 4
