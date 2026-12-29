@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ok10-onkart-phone-800x360 1 s 513
+exit 0 seconds 1 cores 4
