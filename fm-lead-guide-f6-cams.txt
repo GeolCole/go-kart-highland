@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f6-cams 9 s 816
+exit 0 seconds 9 cores 4
