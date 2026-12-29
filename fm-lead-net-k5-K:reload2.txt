@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-k5-K:reload2 505 s 1984
+exit 0 seconds 505 cores 4
