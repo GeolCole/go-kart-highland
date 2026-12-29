@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p3-host7 393 s 1557
+exit 0 seconds 393 cores 4
