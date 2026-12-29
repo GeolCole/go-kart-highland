@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f6-tilt 34 s 1370
+exit 0 seconds 34 cores 4
