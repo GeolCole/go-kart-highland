@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f6-human 8 s 503
+exit 0 seconds 8 cores 4
