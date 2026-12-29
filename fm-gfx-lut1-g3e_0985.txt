@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-lut1-g3e_0985 53 s 2049883
+exit 0 seconds 53 cores 4
