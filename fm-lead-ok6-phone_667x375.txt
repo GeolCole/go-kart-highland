@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ok6-phone_667x375 51 s 859
+exit 0 seconds 51 cores 4
