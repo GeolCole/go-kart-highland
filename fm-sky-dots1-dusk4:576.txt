@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-dots1-dusk4:576 101 s 470455
+exit 0 seconds 101 cores 4
