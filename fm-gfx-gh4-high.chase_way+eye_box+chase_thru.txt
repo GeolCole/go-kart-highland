@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh4-high.chase_way+eye_box+chase_thru 83 s 1073469
+exit 0 seconds 83 cores 4
