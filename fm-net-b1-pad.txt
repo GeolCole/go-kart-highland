@@ -1,2 +1,0 @@
-frame 0 farm fm-net-b1-pad 497 s 1448124
-exit 0 seconds 498 cores 4

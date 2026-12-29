@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h3-on-pit.fence.hands-phone 117 s 2840513
-exit 0 seconds 117 cores 4
