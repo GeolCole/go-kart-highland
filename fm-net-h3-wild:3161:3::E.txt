@@ -1,0 +1,2 @@
+frame 0 farm fm-net-h3-wild:3161:3::E 244 s 2487
+exit 0 seconds 244 cores 4
