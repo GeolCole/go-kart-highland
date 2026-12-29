@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-k2p-p09_chase 49 s 8794381
+exit 0 seconds 49 cores 4
