@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-w2p-phoneLow 47 s 593
+exit 0 seconds 47 cores 4
