@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d3dsame1-phoneMed 6 s 453
+exit 0 seconds 6 cores 4
