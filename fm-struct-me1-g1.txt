@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-me1-g1 176 s 5069734
+exit 0 seconds 177 cores 4
