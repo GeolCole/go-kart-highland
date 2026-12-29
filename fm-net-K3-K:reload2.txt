@@ -1,0 +1,2 @@
+frame 0 farm fm-net-K3-K:reload2 380 s 2296
+exit 0 seconds 380 cores 4
