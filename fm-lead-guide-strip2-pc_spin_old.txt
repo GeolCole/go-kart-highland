@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-strip2-pc_spin_old 65 s 2982978
+exit 0 seconds 65 cores 4
