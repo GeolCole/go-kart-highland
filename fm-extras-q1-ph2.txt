@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-q1-ph2 6 s 804240
+exit 0 seconds 6 cores 4
