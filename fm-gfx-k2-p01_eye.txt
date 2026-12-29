@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-k2-p01_eye 95 s 12632674
+exit 0 seconds 95 cores 4
