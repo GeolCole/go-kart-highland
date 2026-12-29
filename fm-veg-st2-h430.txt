@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-st2-h430 205 s 5472681
+exit 0 seconds 205 cores 4
