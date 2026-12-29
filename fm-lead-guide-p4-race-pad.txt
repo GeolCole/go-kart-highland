@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-p4-race-pad 192 s 3767675
+exit 0 seconds 192 cores 4
