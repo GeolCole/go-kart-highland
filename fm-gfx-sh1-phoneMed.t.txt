@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sh1-phoneMed.t 59 s 2147252
+exit 0 seconds 59 cores 4
