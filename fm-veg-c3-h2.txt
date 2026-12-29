@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-c3-h2 119 s 1306042
+exit 0 seconds 119 cores 4
