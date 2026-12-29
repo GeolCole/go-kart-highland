@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-bend1-new_jumpfps 5 s 481
-exit 0 seconds 5 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-net-look1-B:6017:30:80:menu 43 s 3158
-exit 0 seconds 43 cores 4

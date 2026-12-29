@@ -1,2 +1,0 @@
-frame 0 farm fm-race-z3b-n1-1 107 s 9534
-exit 0 seconds 108 cores 4

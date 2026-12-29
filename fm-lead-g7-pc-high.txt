@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-g7-pc-high 24 s 578
-exit 0 seconds 24 cores 4

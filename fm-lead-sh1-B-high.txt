@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-sh1-B-high 190 s 2836183
-exit 0 seconds 190 cores 4

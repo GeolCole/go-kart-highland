@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-arch2-archfront:460:a 126 s 543242
-exit 0 seconds 127 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-fv1-10_phone 166 s 10704396
-exit 0 seconds 166 cores 4

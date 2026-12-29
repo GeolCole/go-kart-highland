@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g6-phone_c300 93 s 21693570
-exit 0 seconds 93 cores 4

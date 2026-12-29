@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-look-r1-lapph 83 s 4791847
-exit 0 seconds 83 cores 4

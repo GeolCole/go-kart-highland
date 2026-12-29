@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-11b-play 45 s 1207146
-exit 0 seconds 45 cores 4
