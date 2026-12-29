@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ma1-l3 46 s 506192
+exit 0 seconds 46 cores 4
