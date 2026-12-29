@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or4f-f_medium 320 s 3627
+exit 0 seconds 320 cores 4
