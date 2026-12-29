@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-mid1-darkfront:227:1174:225:16:11 29 s 178512
+exit 0 seconds 29 cores 4
