@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-p7-trial-phone 43 s 650216
+exit 0 seconds 43 cores 4
