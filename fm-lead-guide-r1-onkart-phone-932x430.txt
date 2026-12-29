@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-r1-onkart-phone-932x430 77 s 813
+exit 0 seconds 77 cores 4
