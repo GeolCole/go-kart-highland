@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-r1-onkart-pc-1600x900 80 s 767
+exit 0 seconds 80 cores 4
