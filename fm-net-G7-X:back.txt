@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G7-X:back 962 s 10634
+exit 0 seconds 962 cores 4
