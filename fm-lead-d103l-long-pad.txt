@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-d103l-long-pad 87 s 92267
+exit 0 seconds 87 cores 4
