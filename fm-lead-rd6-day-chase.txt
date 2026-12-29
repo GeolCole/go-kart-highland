@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-rd6-day-chase 556 s 5090900
+exit 0 seconds 556 cores 4
