@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-clip0-180 244 s 1472512
+exit 0 seconds 245 cores 4
