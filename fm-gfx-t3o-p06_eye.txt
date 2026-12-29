@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-t3o-p06_eye 86 s 12384616
+exit 0 seconds 86 cores 4
