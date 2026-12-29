@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-p7-race-pad 212 s 3920802
+exit 0 seconds 212 cores 4
