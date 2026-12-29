@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z1n-pc 86 s 2447491
+exit 0 seconds 86 cores 4
