@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G3-GR:handover 377 s 1430
+exit 0 seconds 377 cores 4
