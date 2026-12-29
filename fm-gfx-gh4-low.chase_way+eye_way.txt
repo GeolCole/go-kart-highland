@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh4-low.chase_way+eye_way 54 s 619558
+exit 0 seconds 54 cores 4
