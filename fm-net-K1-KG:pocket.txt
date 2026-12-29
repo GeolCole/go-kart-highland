@@ -1,0 +1,2 @@
+frame 0 farm fm-net-K1-KG:pocket 378 s 2582
+exit 0 seconds 378 cores 4
