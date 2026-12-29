@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-ptime1-phoneHigh 18 s 788
+exit 0 seconds 18 cores 4
