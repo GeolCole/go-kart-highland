@@ -1,0 +1,2 @@
+frame 0 farm fm-net-G7-H:marshal 1300 s 2353
+exit 0 seconds 1300 cores 4
