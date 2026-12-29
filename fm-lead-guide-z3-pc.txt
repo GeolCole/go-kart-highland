@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-z3-pc 25 s 668
+exit 0 seconds 25 cores 4
