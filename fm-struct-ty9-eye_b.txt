@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty9-eye_b 133 s 2606239
-exit 0 seconds 133 cores 4

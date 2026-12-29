@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-o2-touch:normal:0:6:5:2 22 s 300
-exit 0 seconds 22 cores 4

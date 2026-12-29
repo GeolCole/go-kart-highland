@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz1-overlap 25 s 1546322
-exit 0 seconds 25 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-net-g1-mix:2121:2 446 s 1465
-exit 0 seconds 446 cores 4
