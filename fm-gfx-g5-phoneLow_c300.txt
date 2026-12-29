@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g5-phoneLow_c300 43 s 19492066
-exit 0 seconds 43 cores 4

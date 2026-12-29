@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-race2-live:152:600 33 s 711
-exit 0 seconds 33 cores 4

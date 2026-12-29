@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g6-phoneLow_e118 46 s 17644203
-exit 0 seconds 46 cores 4

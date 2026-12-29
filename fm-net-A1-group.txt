@@ -1,2 +1,0 @@
-frame 0 farm fm-net-A1-group 116 s 5287
-exit 0 seconds 116 cores 4

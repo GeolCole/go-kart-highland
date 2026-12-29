@@ -1,2 +1,0 @@
-frame 0 farm fm-race-f3-person-1 298 s 16385
-exit 0 seconds 298 cores 4

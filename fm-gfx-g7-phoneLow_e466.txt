@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g7-phoneLow_e466 44 s 17808299
-exit 0 seconds 44 cores 4

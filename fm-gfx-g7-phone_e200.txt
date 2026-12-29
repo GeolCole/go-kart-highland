@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g7-phone_e200 87 s 19907237
-exit 0 seconds 87 cores 4
