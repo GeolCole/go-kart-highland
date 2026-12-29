@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w5-high 288 s 4097165
+exit 0 seconds 288 cores 4
