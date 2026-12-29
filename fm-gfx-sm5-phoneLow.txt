@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sm5-phoneLow 101 s 2609839
+exit 0 seconds 101 cores 4
