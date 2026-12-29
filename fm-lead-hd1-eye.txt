@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-hd1-eye 34 s 1328229
+exit 0 seconds 34 cores 4
