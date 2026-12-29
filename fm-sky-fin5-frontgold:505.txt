@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-fin5-frontgold:505 123 s 630218
+exit 0 seconds 123 cores 4
