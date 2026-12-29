@@ -1,0 +1,2 @@
+frame 0 farm fm-net-f1-each-die:1109:1 202 s 1683
+exit 0 seconds 202 cores 4
