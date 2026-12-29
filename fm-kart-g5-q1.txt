@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-g5-q1 47 s 2309226
+exit 0 seconds 48 cores 4
