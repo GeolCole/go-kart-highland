@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sm4-low 145 s 3110495
+exit 0 seconds 145 cores 4
