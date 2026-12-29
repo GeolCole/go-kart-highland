@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-h2-fb 54 s 3070230
+exit 0 seconds 54 cores 4
