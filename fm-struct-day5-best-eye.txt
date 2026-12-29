@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-day5-best-eye 393 s 5210591
+exit 0 seconds 393 cores 4
