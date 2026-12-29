@@ -20,7 +20,7 @@ export function makeAir(o){
   const mA=mk(`uniform vec3 cameraPosition;\n`+SKYGL+`uniform sampler2D tD; uniform mat4 iVP,mSh0,mSh1; uniform vec4 uMi; uniform vec2 uMj; uniform float uFr; uniform sampler2DShadow tSh0,tSh1; uniform sampler3D tN3;
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
 float hg(float c,float g){ return (1.-g*g)/(4.*PI*pow(1.+g*g-2.*g*c,1.5)); }
-float sun(vec3 P){ vec4 c=mSh0*vec4(P,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)<.497) return textureLod(tSh0,c.xyz,0.); c=mSh1*vec4(P,1.); e=abs(c.xy-.5); return max(e.x,e.y)<.497?textureLod(tSh1,c.xyz,0.):1.; }
+float sun(vec3 P){ vec4 c=mSh0*vec4(P,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)<.497) return SHC(tSh0,c.xyz); c=mSh1*vec4(P,1.); e=abs(c.xy-.5); return max(e.x,e.y)<.497?SHC(tSh1,c.xyz):1.; }
 // ground mist lies in sheets: long flat layers at different heights, denser and thinner fields between them, an uneven top. 1 = the smooth mean
 float den(vec3 P,float t){ vec2 p=P.xz+uMi.zw; float a=texture(tN3,vec3(p.x*.0012,.31,p.y*.0012)).r,b=texture(tN3,vec3(p.x*.0008,P.y*uMi.y*.095+a*.08,p.y*.0008)).r,c=texture(tN3,vec3(p.x+uMi.z*.6,P.y*3.,p.y+uMi.w*.6)*.013).r; float top=1.-smoothstep(1.5,3.1,P.y*uMi.y+(a-.5)*3.); return mix(1.,(.30+1.4*smoothstep(.36,.62,a))*(.12+1.75*smoothstep(.41,.61,b))*mix(.45+1.1*smoothstep(.34,.66,c),1.,smoothstep(40.,160.,t))*(.10+1.05*top)*smoothstep(1.5,11.,t),uMj.y); }
 void main(){ float z=textureLod(tD,vU,0.).r; vec4 q=iVP*vec4(vU*2.-1.,z*2.-1.,1.); vec3 v=q.xyz/q.w-cameraPosition; float l=length(v); v/=l; l=z>.99999?6000.:min(l,6000.);

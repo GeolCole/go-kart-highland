@@ -1,6 +1,10 @@
 // Shared shader code. World axes: three.js (x east, y up, z south). D(p) gives data axes (x east, y north, z up).
+// Reading a shadow map. On Windows the browser hands the programs to Direct3D, and its translator turns textureLod() on a shadow map into a read with derivatives. A vertex shader may not have one: the program is refused at its first
+// draw, and the browser then takes the whole graphics context away (a white page). textureGrad() with zero gradients becomes the plain read that is allowed everywhere; it also spares the loops in the pixel shaders their derivatives. All other systems keep what they have
+const D3D=typeof navigator!=='undefined'&&/Windows/.test(navigator.userAgent||'')||typeof location!=='undefined'&&/[?&]d3d=1/.test(location.search||'');
+export const SHCM=D3D?'#define SHC(s,c) textureGrad(s,c,vec2(0.),vec2(0.))\n#define SHT(s,c) textureGrad(s,c,vec2(0.),vec2(0.))\n':'#define SHC(s,c) textureLod(s,c,0.)\n#define SHT(s,c) texture(s,c)\n';
 export const HEAD=`
-precision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DShadow; precision highp sampler3D; precision highp samplerCube; precision highp usampler2D; precision highp sampler2DArray;
+${SHCM}precision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DShadow; precision highp sampler3D; precision highp samplerCube; precision highp usampler2D; precision highp sampler2DArray;
 #define PI 3.14159265359
 #define D(p) vec3((p).x,-(p).z,(p).y)
 #define saturate(x) clamp(x,0.,1.)
@@ -27,7 +31,7 @@ float n3o(vec3 p,float s){ return texture(tN3,p*s*.0625).r; }       // about one
 uniform vec2 uNz; float ign(vec2 p){ return fract(52.9829189*fract(dot(p+uNz,vec2(.06711056,.00583715)))); }
 vec2 vogel(int i,float n,float a){ float r=sqrt((float(i)+.5)/n),t=float(i)*2.39996323+a; return r*vec2(cos(t),sin(t)); }
 // sun visibility through the still scene: two depth maps rendered once at start
-float shTap(sampler2DShadow s,vec3 c,vec2 r,float n,float a){ float o=0.; for(int i=0;i<int(n);i++) o+=texture(s,vec3(c.xy+vogel(i,n,a)*r,c.z)); return o/n; }
+float shTap(sampler2DShadow s,vec3 c,vec2 r,float n,float a){ float o=0.; for(int i=0;i<int(n);i++) o+=SHT(s,vec3(c.xy+vogel(i,n,a)*r,c.z)); return o/n; }
 float sunStill(vec3 P,vec3 Ng,float rad,float a){
   vec3 Q=P+Ng*(.012+rad*.6)+uSunDir*.02; vec4 c=mSh0*vec4(Q,1.); vec2 e=abs(c.xy-.5);
   if(max(e.x,e.y)<.497) return shTap(tSh0,c.xyz,rad*uShPx.xy,uSmp.x,a);
@@ -41,13 +45,13 @@ float sunKart0(vec3 P,vec3 Ng,float bias,float self){
   if(uKSh.x<.5) return 1.; vec4 c=mKSh*vec4(P+Ng*bias,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)>.495||c.z>1.) return 1.;
   if(self<.5){ vec2 g=textureLod(tKSG,c.xy,0.).rg; if(g.g*3.>P.y+.06) return g.r; }      // a wall in front of everything that throws the shadow: the same soft picture as on the ground
   float z=c.z-.0004-uKSh.w,b=0.,n=0.,o=0.,r=.0016,sr=.045*uKSh.y; int m=int(uSmp.y); for(int i=0;i<m;i++){ float d=textureLod(tKSh,c.xy+vogel(i,float(m),.7)*sr,0.).r; if(d<z){ b+=d; n+=1.; } }
-  if(n>.5) r=clamp((c.z-b/n)*uKSh.z*.0105+.0012,.0016,.05); if(self>.5) r=max(r,.0024); r*=uKSh.y; m=int(uSmp.z); for(int i=0;i<m;i++) o+=textureLod(tKSD,vec3(c.xy+vogel(i,float(m),1.9)*r,z),0.); return o/float(m); }
+  if(n>.5) r=clamp((c.z-b/n)*uKSh.z*.0105+.0012,.0016,.05); if(self>.5) r=max(r,.0024); r*=uKSh.y; m=int(uSmp.z); for(int i=0;i<m;i++) o+=SHC(tKSD,vec3(c.xy+vogel(i,float(m),1.9)*r,z)); return o/float(m); }
 #endif
 // all other karts: one map around the camera
 uniform sampler2DShadow tFSh; uniform mat4 mFSh; uniform vec4 uFSh;
-float sunFleet(vec3 P,vec3 Ng){ if(uFSh.x<.5) return 1.; vec4 c=mFSh*vec4(P+Ng*.022,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)>.499) return 1.; c.z-=uFSh.w; float o=0.; for(int i=0;i<4;i++) o+=textureLod(tFSh,vec3(c.xy+vogel(i,4.,.4)*uFSh.yz,c.z),0.); return o*.25; }
+float sunFleet(vec3 P,vec3 Ng){ if(uFSh.x<.5) return 1.; vec4 c=mFSh*vec4(P+Ng*.022,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)>.499) return 1.; c.z-=uFSh.w; float o=0.; for(int i=0;i<4;i++) o+=SHC(tFSh,vec3(c.xy+vogel(i,4.,.4)*uFSh.yz,c.z)); return o*.25; }
 float sunKart(vec3 P,vec3 Ng,float bias,float self){ return sunKart0(P,Ng,bias,self)*sunFleet(P,Ng); }
-float sunStill2(vec3 P,vec3 Ng){ vec4 c=mSh0*vec4(P+Ng*.03+uSunDir*.02,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)<.497) return texture(tSh0,c.xyz); return sunStill(P,Ng,.02,0.); }
+float sunStill2(vec3 P,vec3 Ng){ vec4 c=mSh0*vec4(P+Ng*.03+uSunDir*.02,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)<.497) return SHT(tSh0,c.xyz); return sunStill(P,Ng,.02,0.); }
 vec3 shE(vec3 n){ n=D(n); return max(uSH[0]*.282095+.488603*(uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x)+1.092548*(uSH[4]*n.x*n.y+uSH[5]*n.y*n.z+uSH[7]*n.x*n.z)+.315392*uSH[6]*(3.*n.z*n.z-1.)+.546274*uSH[8]*(n.x*n.x-n.y*n.y),vec3(0.)); }
 vec2 ambUV(vec3 P){ return vec2((P.x-uAmbBox.x)/(uAmbBox.y-uAmbBox.x),(uAmbBox.w+P.z)/(uAmbBox.w-uAmbBox.z)); }
 vec3 bounce(vec3 P){ return texture(tBnc,ambUV(P)).rgb; }
