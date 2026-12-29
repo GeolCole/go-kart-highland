@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-fen1-p09_eye 84 s 12726491
+exit 0 seconds 84 cores 4
