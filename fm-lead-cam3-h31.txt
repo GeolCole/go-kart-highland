@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam3-h31 330 s 18609696
-exit 0 seconds 330 cores 4

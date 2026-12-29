@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fz5-new+stay:key:race 153 s 619205
-exit 0 seconds 153 cores 4

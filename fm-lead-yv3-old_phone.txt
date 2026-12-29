@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-yv3-old_phone 59 s 1089939
-exit 0 seconds 59 cores 4

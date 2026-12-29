@@ -1,2 +1,0 @@
-frame 0 farm fm-race-x-t1-race-contact 11 s 1758
-exit 0 seconds 11 cores 4

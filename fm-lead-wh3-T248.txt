@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-wh3-T248 42 s 21827331
-exit 0 seconds 42 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-rd4-low 540 s 4936046
-exit 0 seconds 540 cores 4

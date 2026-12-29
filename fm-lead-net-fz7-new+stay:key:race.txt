@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fz7-new+stay:key:race 276 s 906866
-exit 0 seconds 276 cores 4

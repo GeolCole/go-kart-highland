@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty6-cnt_phoneLow 90 s 4419
-exit 0 seconds 90 cores 4

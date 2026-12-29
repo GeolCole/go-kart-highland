@@ -1,2 +1,0 @@
-frame 0 farm fm-race-r-club-0 204 s 10301
-exit 0 seconds 204 cores 4

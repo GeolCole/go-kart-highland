@@ -1,2 +1,0 @@
-frame 0 farm fm-net-d2-two:1:2:4 257 s 1634
-exit 0 seconds 257 cores 4
