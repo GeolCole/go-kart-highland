@@ -1,0 +1,2 @@
+frame 0 farm fm-net-d2-wild:141:3:4 530 s 1948
+exit 0 seconds 530 cores 4
