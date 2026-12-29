@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-c103-long-stick 119 s 104904
+exit 0 seconds 119 cores 4
