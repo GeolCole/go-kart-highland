@@ -1,0 +1,2 @@
+frame 0 farm fm-hands-f2-child-R 134 s 3313325
+exit 0 seconds 134 cores 4
