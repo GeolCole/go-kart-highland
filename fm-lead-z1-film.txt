@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z1-film 184 s 1197963
+exit 0 seconds 184 cores 4
