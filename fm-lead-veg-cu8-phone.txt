@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cu8-phone 147 s 2359
+exit 0 seconds 147 cores 4
