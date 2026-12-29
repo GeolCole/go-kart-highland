@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-wet1-dusk:505:chase 129 s 461422
+exit 0 seconds 130 cores 4
