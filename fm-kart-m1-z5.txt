@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-m1-z5 39 s 1523220
+exit 0 seconds 39 cores 4
