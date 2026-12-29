@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-s3-lapeye 178 s 5109252
+exit 0 seconds 178 cores 4
