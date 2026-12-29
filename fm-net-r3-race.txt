@@ -1,0 +1,2 @@
+frame 0 farm fm-net-r3-race 58 s 1790
+exit 0 seconds 58 cores 4
