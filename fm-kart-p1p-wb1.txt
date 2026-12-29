@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-p1p-wb1 20 s 197733
-exit 0 seconds 20 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-k1-G29 40 s 20284428
-exit 0 seconds 40 cores 4

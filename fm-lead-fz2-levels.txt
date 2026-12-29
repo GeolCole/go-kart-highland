@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2-levels 328 s 1501110
-exit 0 seconds 328 cores 4

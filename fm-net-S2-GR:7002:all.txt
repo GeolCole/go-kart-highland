@@ -1,2 +1,0 @@
-frame 0 farm fm-net-S2-GR:7002:all 67 s 942
-exit 0 seconds 67 cores 4

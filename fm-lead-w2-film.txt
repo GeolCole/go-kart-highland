@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-w2-film 177 s 1479600
-exit 0 seconds 177 cores 4

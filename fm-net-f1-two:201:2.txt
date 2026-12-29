@@ -1,2 +1,0 @@
-frame 0 farm fm-net-f1-two:201:2 395 s 1315
-exit 0 seconds 395 cores 4

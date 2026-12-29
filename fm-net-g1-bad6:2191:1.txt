@@ -1,2 +1,0 @@
-frame 0 farm fm-net-g1-bad6:2191:1 364 s 1442
-exit 0 seconds 364 cores 4

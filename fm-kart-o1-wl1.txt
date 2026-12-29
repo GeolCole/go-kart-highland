@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-o1-wl1 30 s 1078324
-exit 0 seconds 30 cores 4

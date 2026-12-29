@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c103d-day-phone 225 s 2763712
-exit 0 seconds 225 cores 4

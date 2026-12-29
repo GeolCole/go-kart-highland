@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2p-programs-high 128 s 780
-exit 0 seconds 128 cores 4

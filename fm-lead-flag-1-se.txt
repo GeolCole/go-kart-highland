@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-flag-1-se 34 s 4696487
-exit 0 seconds 34 cores 4

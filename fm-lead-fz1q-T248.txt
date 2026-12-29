@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz1q-T248 41 s 19524414
-exit 0 seconds 41 cores 4
