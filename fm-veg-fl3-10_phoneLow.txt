@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-fl3-10_phoneLow 72 s 5717697
+exit 0 seconds 72 cores 4
