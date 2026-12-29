@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sm1-high 209 s 1584588
+exit 0 seconds 209 cores 4
