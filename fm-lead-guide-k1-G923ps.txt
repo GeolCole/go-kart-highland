@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-k1-G923ps 36 s 20285865
-exit 0 seconds 36 cores 4

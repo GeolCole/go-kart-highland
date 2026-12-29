@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-n7-N+new+line 256 s 153695
-exit 0 seconds 256 cores 4

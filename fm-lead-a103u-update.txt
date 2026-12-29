@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-a103u-update 443 s 2301
-exit 0 seconds 443 cores 4

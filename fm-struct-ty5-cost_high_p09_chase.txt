@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty5-cost_high_p09_chase 751 s 4594921
-exit 0 seconds 751 cores 4

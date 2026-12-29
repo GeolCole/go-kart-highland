@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-rd1-eye 218 s 4562589
-exit 0 seconds 218 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-w4p-medium 91 s 611
-exit 0 seconds 91 cores 4

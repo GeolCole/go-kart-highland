@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2-play 45 s 1172725
-exit 0 seconds 45 cores 4

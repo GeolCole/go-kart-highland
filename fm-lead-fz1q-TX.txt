@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz1q-TX 37 s 19521081
-exit 0 seconds 37 cores 4
