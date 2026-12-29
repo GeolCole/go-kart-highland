@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-b103-phone 150 s 3897536
+exit 0 seconds 150 cores 4
