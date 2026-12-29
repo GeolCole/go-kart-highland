@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-s5-exitph 131 s 3321923
+exit 0 seconds 131 cores 4
