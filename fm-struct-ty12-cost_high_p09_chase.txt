@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ty12-cost_high_p09_chase 729 s 4471860
+exit 0 seconds 729 cores 4
