@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f6-net-fake 19 s 607
+exit 0 seconds 19 cores 4
