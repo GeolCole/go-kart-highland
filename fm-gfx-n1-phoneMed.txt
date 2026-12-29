@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n1-phoneMed 100 s 3814877
+exit 0 seconds 100 cores 4
