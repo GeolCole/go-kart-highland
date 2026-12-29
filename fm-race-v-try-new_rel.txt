@@ -1,0 +1,2 @@
+frame 0 farm fm-race-v-try-new_rel 80 s 1484
+exit 0 seconds 80 cores 4
