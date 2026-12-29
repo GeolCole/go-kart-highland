@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-flow2-lastdrops:phoneMed:161:664:245:14:13 47 s 958031
-exit 0 seconds 47 cores 4

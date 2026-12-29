@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-x1-look-phoneMed 60 s 881155
-exit 0 seconds 60 cores 4

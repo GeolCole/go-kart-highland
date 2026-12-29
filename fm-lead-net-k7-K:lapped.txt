@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-k7-K:lapped 848 s 1827
-exit 0 seconds 848 cores 4

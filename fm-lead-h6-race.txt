@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-h6-race 127 s 4675813
-exit 0 seconds 127 cores 4

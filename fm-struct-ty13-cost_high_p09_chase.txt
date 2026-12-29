@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty13-cost_high_p09_chase 756 s 4471412
-exit 0 seconds 756 cores 4

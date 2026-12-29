@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-same102b-phoneLow 43 s 464
-exit 0 seconds 43 cores 4

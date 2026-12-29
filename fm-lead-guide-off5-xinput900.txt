@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-off5-xinput900 29 s 7791920
-exit 0 seconds 29 cores 4

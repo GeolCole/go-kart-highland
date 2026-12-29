@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-fz2p-programs-phoneMed 54 s 762
-exit 0 seconds 54 cores 4

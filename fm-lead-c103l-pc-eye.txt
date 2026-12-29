@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-c103l-pc-eye 119 s 2909002
-exit 0 seconds 119 cores 4

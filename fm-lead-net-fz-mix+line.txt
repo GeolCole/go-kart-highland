@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fz-mix+line 267 s 150158
-exit 0 seconds 267 cores 4

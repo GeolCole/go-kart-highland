@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-n1p-z4 17 s 194049
-exit 0 seconds 17 cores 4

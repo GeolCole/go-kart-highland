@@ -1,2 +1,0 @@
-frame 0 farm fm-net-f1-mix:221:2 270 s 1329
-exit 0 seconds 270 cores 4

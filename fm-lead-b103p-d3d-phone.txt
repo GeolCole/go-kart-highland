@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-b103p-d3d-phone 75 s 793
-exit 0 seconds 75 cores 4
