@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r-average-0 185 s 9906
+exit 0 seconds 185 cores 4
