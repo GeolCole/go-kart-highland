@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-b103n-ph 35 s 2980910
+exit 0 seconds 35 cores 4
