@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z1-node1 54 s 7642
+exit 0 seconds 54 cores 4
