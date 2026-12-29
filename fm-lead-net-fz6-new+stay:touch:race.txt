@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-net-fz6-new+stay:touch:race 154 s 489625
+exit 0 seconds 154 cores 4
