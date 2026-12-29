@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-lev1-medium 247 s 2025
+exit 0 seconds 247 cores 4
