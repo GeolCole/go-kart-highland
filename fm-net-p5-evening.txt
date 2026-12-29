@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p5-evening 1572 s 3890
+exit 0 seconds 1572 cores 4
