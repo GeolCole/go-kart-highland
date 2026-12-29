@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or6-medium 994 s 1729534
+exit 0 seconds 994 cores 4
