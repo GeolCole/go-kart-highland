@@ -1,0 +1,2 @@
+frame 0 farm fm-hands-fist2-man-CD 178 s 2106802
+exit 0 seconds 178 cores 4
