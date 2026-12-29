@@ -1,2 +1,0 @@
-frame 0 farm fm-veg-fr3-d 370 s 3544504
-exit 0 seconds 370 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-k3-human 7 s 506
-exit 0 seconds 7 cores 4

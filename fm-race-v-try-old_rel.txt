@@ -1,2 +1,0 @@
-frame 0 farm fm-race-v-try-old_rel 71 s 1737
-exit 0 seconds 71 cores 4

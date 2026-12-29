@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cam7-p25 2 s 406
-exit 0 seconds 2 cores 4

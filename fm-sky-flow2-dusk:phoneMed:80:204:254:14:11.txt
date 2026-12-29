@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-flow2-dusk:phoneMed:80:204:254:14:11 40 s 1337138
-exit 0 seconds 40 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty5-act_b 218 s 3944446
-exit 0 seconds 218 cores 4

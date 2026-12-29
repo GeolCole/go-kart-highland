@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-rd2-person 73 s 471300
-exit 0 seconds 73 cores 4

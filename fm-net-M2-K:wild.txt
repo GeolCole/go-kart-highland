@@ -1,2 +1,0 @@
-frame 0 farm fm-net-M2-K:wild 826 s 2508
-exit 0 seconds 826 cores 4

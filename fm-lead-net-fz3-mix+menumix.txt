@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-net-fz3-mix+menumix 254 s 205706
-exit 0 seconds 254 cores 4

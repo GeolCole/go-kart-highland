@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hr6-small 70 s 755801
-exit 0 seconds 71 cores 4
