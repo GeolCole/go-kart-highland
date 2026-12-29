@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f1-TX 41 s 20282884
+exit 0 seconds 41 cores 4
