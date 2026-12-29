@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-c103q-G923x 39 s 21646743
+exit 0 seconds 39 cores 4
