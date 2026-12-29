@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh3-high.eye_in 188 s 1398483
+exit 0 seconds 188 cores 4
