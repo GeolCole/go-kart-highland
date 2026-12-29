@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-cpu2-phone=1&q=low 70 s 543
+exit 0 seconds 70 cores 4
