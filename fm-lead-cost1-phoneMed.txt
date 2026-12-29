@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-cost1-phoneMed 17 s 809
+exit 0 seconds 17 cores 4
