@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or6-low 459 s 1751706
+exit 0 seconds 459 cores 4
