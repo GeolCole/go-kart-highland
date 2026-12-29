@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n1-medium 157 s 3128313
+exit 0 seconds 157 cores 4
