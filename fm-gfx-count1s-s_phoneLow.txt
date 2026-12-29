@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-count1s-s_phoneLow 24 s 407
+exit 0 seconds 24 cores 4
