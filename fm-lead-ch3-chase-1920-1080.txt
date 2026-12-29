@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ch3-chase-1920-1080 379 s 9808381
+exit 0 seconds 380 cores 4
