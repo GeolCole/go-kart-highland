@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-dd7-twoday-lr 174 s 6598600
+exit 0 seconds 174 cores 4
