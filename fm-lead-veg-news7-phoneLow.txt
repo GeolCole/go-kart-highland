@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-news7-phoneLow 5 s 1265
+exit 0 seconds 5 cores 4
