@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-fr2-c 192 s 6071684
+exit 0 seconds 192 cores 4
