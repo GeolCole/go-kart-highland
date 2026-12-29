@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w3-bare 225 s 4047179
+exit 0 seconds 225 cores 4
