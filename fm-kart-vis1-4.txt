@@ -1,0 +1,2 @@
+frame 0 farm fm-kart-vis1-4 56 s 61939
+exit 0 seconds 56 cores 4
