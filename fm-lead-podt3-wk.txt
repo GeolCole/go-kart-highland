@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-podt3-wk 8 s 1340
+exit 0 seconds 8 cores 4
