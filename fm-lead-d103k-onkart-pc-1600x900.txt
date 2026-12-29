@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-d103k-onkart-pc-1600x900 53 s 773
+exit 0 seconds 53 cores 4
