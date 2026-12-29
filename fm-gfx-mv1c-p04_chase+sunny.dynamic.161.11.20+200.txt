@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-mv1c-p04_chase+sunny.dynamic.161.11.20+200 282 s 5295854
+exit 0 seconds 282 cores 4
