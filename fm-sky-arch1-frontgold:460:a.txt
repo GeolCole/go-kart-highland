@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-arch1-frontgold:460:a 136 s 574849
+exit 0 seconds 136 cores 4
