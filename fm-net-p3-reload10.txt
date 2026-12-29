@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p3-reload10 787 s 1781
+exit 0 seconds 787 cores 4
