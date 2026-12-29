@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-g1-z 36 s 1653208
-exit 0 seconds 36 cores 4

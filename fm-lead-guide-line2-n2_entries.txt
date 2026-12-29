@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-line2-n2_entries 1 s 840
-exit 0 seconds 1 cores 4

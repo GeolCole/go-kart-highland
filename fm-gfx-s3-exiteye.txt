@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-s3-exiteye 329 s 5708618
-exit 0 seconds 329 cores 4

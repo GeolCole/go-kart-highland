@@ -1,2 +1,0 @@
-frame 0 farm fm-race-f1-wild-2 505 s 15707
-exit 0 seconds 505 cores 4

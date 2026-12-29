@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-q1-phone 74 s 615
-exit 0 seconds 74 cores 4

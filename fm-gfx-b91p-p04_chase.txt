@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-b91p-p04_chase 50 s 8723690
-exit 0 seconds 50 cores 4

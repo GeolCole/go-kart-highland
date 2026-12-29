@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-f1p-phone 64 s 596
-exit 0 seconds 64 cores 4

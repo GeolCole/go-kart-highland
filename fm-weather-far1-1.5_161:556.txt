@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-far1-1.5_161:556 149 s 1309
-exit 0 seconds 149 cores 4

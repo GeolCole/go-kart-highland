@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cpu1-q=high 177 s 539
-exit 0 seconds 177 cores 4
