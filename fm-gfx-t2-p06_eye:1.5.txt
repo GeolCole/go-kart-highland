@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-t2-p06_eye:1.5 85 s 12406909
+exit 0 seconds 85 cores 4
