@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-news2-t-low-windows 5 s 407
+exit 0 seconds 5 cores 4
