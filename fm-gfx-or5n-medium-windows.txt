@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or5n-medium-windows 8 s 686
+exit 0 seconds 8 cores 4
