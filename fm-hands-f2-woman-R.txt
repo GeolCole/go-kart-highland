@@ -1,0 +1,2 @@
+frame 0 farm fm-hands-f2-woman-R 165 s 5331030
+exit 0 seconds 165 cores 4
