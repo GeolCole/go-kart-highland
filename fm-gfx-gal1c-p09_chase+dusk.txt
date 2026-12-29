@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gal1c-p09_chase+dusk 203 s 13726935
+exit 0 seconds 203 cores 4
