@@ -1,0 +1,2 @@
+frame 0 farm fm-net-H1-H:5 150 s 2652
+exit 0 seconds 150 cores 4
