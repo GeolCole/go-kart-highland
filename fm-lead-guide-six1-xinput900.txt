@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-six1-xinput900 46 s 20048779
+exit 0 seconds 46 cores 4
