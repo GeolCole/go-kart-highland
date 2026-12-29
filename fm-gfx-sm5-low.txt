@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-sm5-low 132 s 3109893
+exit 0 seconds 132 cores 4
