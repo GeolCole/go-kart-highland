@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-lut1-p11_chase:20 48 s 2313943
+exit 0 seconds 48 cores 4
