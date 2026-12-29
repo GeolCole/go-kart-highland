@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-film1-17 76 s 11306187
-exit 0 seconds 76 cores 4

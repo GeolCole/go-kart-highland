@@ -1,2 +1,0 @@
-frame 0 farm fm-sound-abl2-0 309 s 820
-exit 0 seconds 309 cores 4

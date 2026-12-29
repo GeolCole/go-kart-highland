@@ -1,2 +1,0 @@
-frame 0 farm fm-race-st-z3e-0 128 s 10170
-exit 0 seconds 128 cores 4

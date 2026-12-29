@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g5-phone_e118 113 s 19724832
-exit 0 seconds 113 cores 4

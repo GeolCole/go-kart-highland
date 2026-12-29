@@ -1,2 +1,0 @@
-frame 0 farm fm-net-next4-next:family 1000 s 2124
-exit 0 seconds 1000 cores 4

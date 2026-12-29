@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g6-phone_e118 113 s 19734456
-exit 0 seconds 113 cores 4

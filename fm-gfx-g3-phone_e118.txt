@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g3-phone_e118 118 s 19741038
-exit 0 seconds 118 cores 4

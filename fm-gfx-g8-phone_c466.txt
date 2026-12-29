@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-g8-phone_c466 116 s 21505649
-exit 0 seconds 116 cores 4
