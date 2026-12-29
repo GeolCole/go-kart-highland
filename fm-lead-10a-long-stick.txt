@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-10a-long-stick 73 s 97697
+exit 0 seconds 73 cores 4
