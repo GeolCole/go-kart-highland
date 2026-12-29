@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-cost-medium 6 s 467
+exit 0 seconds 6 cores 4
