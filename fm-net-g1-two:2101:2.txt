@@ -1,0 +1,2 @@
+frame 0 farm fm-net-g1-two:2101:2 265 s 1442
+exit 0 seconds 265 cores 4
