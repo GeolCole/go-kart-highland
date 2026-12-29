@@ -1,0 +1,2 @@
+frame 0 farm fm-weather-look4-p6:150:chase 200 s 596188
+exit 0 seconds 200 cores 4
