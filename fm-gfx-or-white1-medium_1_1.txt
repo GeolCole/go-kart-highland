@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white1-medium_1_1 724 s 2017042
+exit 0 seconds 724 cores 4
