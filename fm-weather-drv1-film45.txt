@@ -1,2 +1,0 @@
-frame 0 farm fm-weather-drv1-film45 35 s 991
-exit 0 seconds 35 cores 4

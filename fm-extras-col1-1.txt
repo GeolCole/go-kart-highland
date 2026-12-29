@@ -1,2 +1,0 @@
-frame 0 farm fm-extras-col1-1 157 s 11196355
-exit 0 seconds 157 cores 4

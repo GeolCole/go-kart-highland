@@ -1,2 +1,0 @@
-frame 0 farm fm-look4-chase-phone 39 s 2521217
-exit 0 seconds 39 cores 4
