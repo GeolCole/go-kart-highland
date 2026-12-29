@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-ev11c-p04_chase 177 s 26457265
+exit 0 seconds 177 cores 4
