@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-strip4-heaps 71 s 496001
+exit 0 seconds 71 cores 4
