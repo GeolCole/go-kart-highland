@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-t1-touch 7 s 1779
+exit 0 seconds 7 cores 4
