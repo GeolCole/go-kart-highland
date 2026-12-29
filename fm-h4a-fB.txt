@@ -1,0 +1,2 @@
+frame 0 farm fm-h4a-fB 36 s 931311
+exit 0 seconds 36 cores 4
