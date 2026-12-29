@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-gh5-high.chase_way+chase_in+low_way.f 109 s 974487
+exit 0 seconds 109 cores 4
