@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or2s-high 308 s 4193237
+exit 0 seconds 308 cores 4
