@@ -1,0 +1,2 @@
+frame 0 farm fm-net-small1-mix 19 s 1323
+exit 0 seconds 19 cores 4
