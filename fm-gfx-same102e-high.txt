@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-same102e-high 201 s 17339576
+exit 0 seconds 201 cores 4
