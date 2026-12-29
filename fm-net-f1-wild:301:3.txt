@@ -1,2 +1,0 @@
-frame 0 farm fm-net-f1-wild:301:3 249 s 1851
-exit 0 seconds 249 cores 4

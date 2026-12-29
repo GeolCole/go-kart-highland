@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-cost1-high 19 s 806
-exit 0 seconds 19 cores 4

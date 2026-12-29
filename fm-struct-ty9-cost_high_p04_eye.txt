@@ -1,2 +1,0 @@
-frame 0 farm fm-struct-ty9-cost_high_p04_eye 612 s 3959166
-exit 0 seconds 612 cores 4

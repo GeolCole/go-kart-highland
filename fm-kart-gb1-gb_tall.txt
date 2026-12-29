@@ -1,2 +1,0 @@
-frame 0 farm fm-kart-gb1-gb_tall 48 s 1644965
-exit 0 seconds 48 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-pg1-pc 26 s 372111
-exit 0 seconds 26 cores 4

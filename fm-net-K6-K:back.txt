@@ -1,2 +1,0 @@
-frame 0 farm fm-net-K6-K:back 975 s 10634
-exit 0 seconds 975 cores 4

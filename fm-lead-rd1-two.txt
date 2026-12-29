@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-rd1-two 32 s 1365
-exit 0 seconds 32 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-net-M2-K:marshal 1100 s 2737
-exit 0 seconds 1100 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-gfx-news1-high_windows_medium 7 s 888
-exit 0 seconds 7 cores 4
