@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-s4-lapph 81 s 4748548
+exit 0 seconds 81 cores 4
