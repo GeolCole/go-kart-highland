@@ -1,0 +1,2 @@
+frame 0 farm fm-net-g1-each-reload:2001:1 193 s 1918
+exit 0 seconds 193 cores 4
