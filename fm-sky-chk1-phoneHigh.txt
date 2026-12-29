@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-chk1-phoneHigh 77 s 787585
+exit 0 seconds 77 cores 4
