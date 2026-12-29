@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-size1-T300firefox@932x430 37 s 10351460
+exit 0 seconds 37 cores 4
