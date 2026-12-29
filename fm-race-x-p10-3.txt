@@ -1,0 +1,2 @@
+frame 0 farm fm-race-x-p10-3 65 s 5433
+exit 0 seconds 65 cores 4
