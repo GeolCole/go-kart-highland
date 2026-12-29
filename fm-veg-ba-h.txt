@@ -1,0 +1,2 @@
+frame 0 farm fm-veg-ba-h 336 s 3781972
+exit 0 seconds 336 cores 4
