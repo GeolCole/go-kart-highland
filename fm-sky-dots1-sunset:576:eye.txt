@@ -1,0 +1,2 @@
+frame 0 farm fm-sky-dots1-sunset:576:eye 95 s 476742
+exit 0 seconds 95 cores 4
