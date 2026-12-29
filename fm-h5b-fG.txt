@@ -1,0 +1,2 @@
+frame 0 farm fm-h5b-fG 48 s 938188
+exit 0 seconds 48 cores 4
