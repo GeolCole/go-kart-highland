@@ -1,2 +1,0 @@
-frame 0 farm fm-net-tw1-tworooms 306 s 68515
-exit 0 seconds 306 cores 4

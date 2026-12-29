@@ -1,2 +1,0 @@
-frame 0 farm fm-net-m6-four 279 s 33070
-exit 0 seconds 280 cores 4

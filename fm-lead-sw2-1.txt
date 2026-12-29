@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-sw2-1 254 s 999
-exit 0 seconds 254 cores 4

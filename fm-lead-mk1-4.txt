@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-mk1-4 28 s 679
-exit 0 seconds 28 cores 4

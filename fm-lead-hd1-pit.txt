@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-hd1-pit 52 s 3676943
-exit 0 seconds 53 cores 4
