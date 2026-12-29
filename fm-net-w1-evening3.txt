@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w1-evening3 1488 s 4368
+exit 0 seconds 1488 cores 4
