@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-z1-T248 38 s 19474154
+exit 0 seconds 38 cores 4
