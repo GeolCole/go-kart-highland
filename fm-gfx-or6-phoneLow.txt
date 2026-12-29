@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or6-phoneLow 225 s 787049
+exit 0 seconds 225 cores 4
