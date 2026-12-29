@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-f2-T300ps4 71 s 28601258
+exit 0 seconds 71 cores 4
