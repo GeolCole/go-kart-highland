@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p5-bad 407 s 1544
+exit 0 seconds 408 cores 4
