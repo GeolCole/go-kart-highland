@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-e103-day-phoneeye 245 s 2288322
+exit 0 seconds 245 cores 4
