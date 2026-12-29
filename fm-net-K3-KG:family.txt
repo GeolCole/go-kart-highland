@@ -1,0 +1,2 @@
+frame 0 farm fm-net-K3-KG:family 1451 s 2610
+exit 0 seconds 1451 cores 4
