@@ -1,0 +1,2 @@
+frame 0 farm fm-h6a-mE 50 s 1419088
+exit 0 seconds 50 cores 4
