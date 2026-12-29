@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-k3-eye-phone 115 s 3169268
-exit 0 seconds 115 cores 4

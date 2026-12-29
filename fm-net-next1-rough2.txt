@@ -1,2 +1,0 @@
-frame 0 farm fm-net-next1-rough2 830 s 1954
-exit 0 seconds 831 cores 4

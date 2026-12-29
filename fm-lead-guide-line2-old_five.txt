@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-line2-old_five 2 s 1048
-exit 0 seconds 2 cores 4

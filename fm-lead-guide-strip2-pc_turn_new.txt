@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-strip2-pc_turn_new 61 s 2911089
-exit 0 seconds 61 cores 4

@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-arch2-archheaps:460:a 106 s 538130
-exit 0 seconds 106 cores 4

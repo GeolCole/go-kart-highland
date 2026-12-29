@@ -1,2 +1,0 @@
-frame 0 farm fm-sky-fin5-golden:505 93 s 580399
-exit 0 seconds 93 cores 4

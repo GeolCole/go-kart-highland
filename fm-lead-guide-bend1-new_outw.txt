@@ -1,2 +1,0 @@
-frame 0 farm fm-lead-guide-bend1-new_outw 1 s 1289
-exit 0 seconds 1 cores 4
