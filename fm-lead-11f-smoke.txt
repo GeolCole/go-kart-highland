@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-11f-smoke 192 s 3250477
+exit 0 seconds 192 cores 4
