@@ -1,0 +1,2 @@
+frame 0 farm fm-net-p5-leave 394 s 1347
+exit 0 seconds 394 cores 4
