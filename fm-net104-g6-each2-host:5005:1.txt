@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g6-each2-host:5005:1 416 s 2379
+exit 0 seconds 416 cores 4
