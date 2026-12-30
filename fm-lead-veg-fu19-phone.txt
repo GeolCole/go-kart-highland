@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-fu19-phone 80 s 1912081
+exit 0 seconds 80 cores 4
