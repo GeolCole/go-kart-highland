@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg2-still-high-eye-stop 389 s 1984558
+exit 0 seconds 389 cores 4
