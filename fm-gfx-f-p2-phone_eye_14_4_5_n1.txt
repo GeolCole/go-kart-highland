@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-f-p2-phone_eye_14_4_5_n1 42 s 4250100
+exit 0 seconds 42 cores 4
