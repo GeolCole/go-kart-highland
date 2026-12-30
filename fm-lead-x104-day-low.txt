@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-x104-day-low 508 s 4718887
+exit 0 seconds 508 cores 4
