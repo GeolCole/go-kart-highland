@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k12-spinph 81 s 2477508
+exit 0 seconds 81 cores 4
