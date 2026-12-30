@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-onkart-pc-1600x900 58 s 724
+exit 0 seconds 58 cores 4
