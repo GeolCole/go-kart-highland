@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r9-a-7 168 s 3044
+exit 0 seconds 168 cores 4
