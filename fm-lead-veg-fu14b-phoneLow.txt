@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-fu14b-phoneLow 44 s 2054000
+exit 0 seconds 44 cores 4
