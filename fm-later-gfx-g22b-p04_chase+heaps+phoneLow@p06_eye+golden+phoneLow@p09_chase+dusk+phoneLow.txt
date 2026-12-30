@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-g22b-p04_chase+heaps+phoneLow@p06_eye+golden+phoneLow@p09_chase+dusk+phoneLow 88 s 664332
+exit 0 seconds 88 cores 4
