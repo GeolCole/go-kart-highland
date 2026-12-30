@@ -1,0 +1,2 @@
+frame 0 farm fm-def-eye-470:560 100 s 707314
+exit 0 seconds 100 cores 4
