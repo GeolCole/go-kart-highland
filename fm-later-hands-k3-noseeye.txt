@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k3-noseeye 184 s 3420915
+exit 0 seconds 184 cores 4
