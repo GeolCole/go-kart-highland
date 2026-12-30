@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-sm6-phone 175 s 3643429
+exit 0 seconds 175 cores 4
