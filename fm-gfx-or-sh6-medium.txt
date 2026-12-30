@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-sh6-medium 256 s 632886
+exit 0 seconds 256 cores 4
