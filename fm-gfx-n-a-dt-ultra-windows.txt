@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-dt-ultra-windows 21 s 870
+exit 0 seconds 21 cores 4
