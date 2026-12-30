@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z103b-start-phone 198 s 3403918
+exit 0 seconds 198 cores 4
