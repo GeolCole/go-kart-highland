@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n11-spineye 200 s 4034870
+exit 0 seconds 200 cores 4
