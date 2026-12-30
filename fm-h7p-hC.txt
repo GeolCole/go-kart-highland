@@ -1,0 +1,2 @@
+frame 0 farm fm-h7p-hC 20 s 366566
+exit 0 seconds 20 cores 4
