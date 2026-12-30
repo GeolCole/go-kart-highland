@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-v104c-phone 21 s 800
+exit 0 seconds 21 cores 4
