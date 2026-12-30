@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cvm7-medium 54 s 1645
+exit 0 seconds 54 cores 4
