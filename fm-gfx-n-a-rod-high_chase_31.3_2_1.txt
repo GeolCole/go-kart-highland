@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-rod-high_chase_31.3_2_1 75 s 20601285
+exit 0 seconds 75 cores 4
