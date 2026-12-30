@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g3-q-stuck:9701:10 477 s 2193
+exit 0 seconds 477 cores 4
