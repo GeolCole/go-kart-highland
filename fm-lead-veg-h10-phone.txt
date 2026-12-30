@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-h10-phone 181 s 7681195
+exit 0 seconds 181 cores 4
