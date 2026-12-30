@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103q-G920 57 s 21780901
+exit 0 seconds 57 cores 4
