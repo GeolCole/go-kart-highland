@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-day-dhc 879 s 7776047
+exit 0 seconds 879 cores 4
