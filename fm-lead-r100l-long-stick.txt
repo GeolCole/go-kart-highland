@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100l-long-stick 98 s 106033
+exit 0 seconds 98 cores 4
