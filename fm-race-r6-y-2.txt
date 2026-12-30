@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r6-y-2 122 s 24290
+exit 0 seconds 122 cores 4
