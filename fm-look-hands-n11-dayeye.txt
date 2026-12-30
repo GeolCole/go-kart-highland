@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n11-dayeye 876 s 6957252
+exit 0 seconds 876 cores 4
