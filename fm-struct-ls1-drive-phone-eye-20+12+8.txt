@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ls1-drive-phone-eye-20+12+8 52 s 1271623
+exit 0 seconds 52 cores 4
