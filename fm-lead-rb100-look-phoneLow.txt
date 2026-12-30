@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-rb100-look-phoneLow 60 s 917290
+exit 0 seconds 60 cores 4
