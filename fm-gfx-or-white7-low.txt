@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white7-low 145 s 1554522
+exit 0 seconds 145 cores 4
