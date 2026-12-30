@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white9-phoneLow 84 s 1534517
+exit 0 seconds 84 cores 4
