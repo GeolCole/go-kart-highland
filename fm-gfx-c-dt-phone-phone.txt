@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-c-dt-phone-phone 7 s 570
+exit 0 seconds 7 cores 4
