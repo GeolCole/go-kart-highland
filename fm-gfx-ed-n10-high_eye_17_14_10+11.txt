@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-ed-n10-high_eye_17_14_10+11 117 s 57985105
+exit 0 seconds 117 cores 4
