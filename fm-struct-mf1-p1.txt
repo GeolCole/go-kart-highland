@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-mf1-p1 64 s 1016354
+exit 0 seconds 64 cores 4
