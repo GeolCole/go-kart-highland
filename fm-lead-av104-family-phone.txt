@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-family-phone 70 s 2255467
+exit 0 seconds 70 cores 4
