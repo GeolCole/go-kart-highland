@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-sm6-high 256 s 3168109
+exit 0 seconds 256 cores 4
