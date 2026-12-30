@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-black 192 s 1376
+exit 0 seconds 192 cores 4
