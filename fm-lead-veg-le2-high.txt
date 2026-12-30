@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-le2-high 338 s 2092
+exit 0 seconds 338 cores 4
