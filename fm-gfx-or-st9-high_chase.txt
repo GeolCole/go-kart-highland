@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-st9-high_chase 79 s 3827207
+exit 0 seconds 79 cores 4
