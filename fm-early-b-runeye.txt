@@ -1,0 +1,2 @@
+frame 0 farm fm-early-b-runeye 125 s 5789242
+exit 0 seconds 125 cores 4
