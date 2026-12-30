@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-g22b-p06_eye+sunny.morning.161.11.0+high@p10_chase+sunny.noon.161.11.0+high 197 s 707498
+exit 0 seconds 197 cores 4
