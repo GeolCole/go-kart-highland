@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-cp9-high 1273 s 400
+exit 0 seconds 1273 cores 4
