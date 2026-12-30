@@ -1,12 +1,12 @@
 // Sound of the kart simulator. Everything is synthesised; there is no recorded audio in here.
 //   const snd = await createSound(ctx, assets)      ctx: AudioContext (or OfflineAudioContext); assets: { arrayBuffer(name), text(name) }
-//   snd.update(state, dt)    once per frame; state as in CONTRACT.md. Extras used when present: lawn, lock (0..1), hitY (m, + left), side (+1 left, -1 right). No update for .7 s: fades out
+//   snd.update(state, dt)    once per frame; state: fields as in blank() of game.js. Extras used when present: lawn, lock (0..1), hitY (m, + left), side (+1 left, -1 right). No update for .7 s: fades out
 //   snd.setView(view)        'eye', 'bare' = inside the helmet, 'chase', 'low' = outside behind the kart, 'bumper' = on the kart in the open air, 'high' = outside, further away. Unknown names: helmet
 //   snd.setMaster(0..1)      volume;  snd.beep(kind): lift brake full count go lap best sector warn menu select back click;  snd.stop()
 //   In the pits: state.mode 'pit' | 'out' | 'drive' | 'in' and state.pit 0..1 bring up the yard (neighbours idling, a kart passing on the track, far voices, tools, air line, birds). snd.traffic() = karts heard on the track
 //   just now [{ id, x, y, h, v, thr }], snd.idlers = [[x, y], ...] places of the parked karts whose engines run, so that the picture can show the same.
 //   Other karts later on: state.others = [{ id, x, y, h, v, thr, brk, rpm? }] is all that is needed. beep('best') = own best, beep('record') = new record on the board, beep('win') = race won.
-//   Race day (RACEDAY.md), all of it optional: state.pz 1 = in the pits, where the speed limiter holds the kart at 20 km/h (2 = past the barrier of the way out, 0 = track). state.part and others[i].part = PART of raceday.js:
+//   Race day (raceday.js), all of it optional: state.pz 1 = in the pits, where the speed limiter holds the kart at 20 km/h (2 = past the barrier of the way out, 0 = track). state.part and others[i].part = PART of raceday.js:
 //   10 = parked, the engine is switched off a moment later. state.others = everybody whose engine runs, on the start page too, where they wait in the lanes. state.still = parked karts of the hot laps [{ z: [x, y, h], id }]:
 //   in ids 7 and 10 somebody sits and the engine runs. state.gate, state.gout 0..1 = the barriers of the way in and the way out. snd.beep('light') makes the drivers on the grid nervous, 'go' ends it
 // Files: snd/kart.worklet.js (the engine room, runs on the audio thread), snd/snd.bin + snd/snd.json (filters, track table, one lap), snd/karts.bin (engine loops for the other karts, made with this same engine)

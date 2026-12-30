@@ -21,7 +21,7 @@ uniform mat4 viewMatrix,projectionMatrix,modelMatrix; uniform vec3 cameraPositio
 vec4 proj(vec3 P){ return projectionMatrix*(viewMatrix*vec4(P,1.)); }
 vec4 projFar(vec3 P){ vec4 v=viewMatrix*vec4(P,1.),c=projectionMatrix*v; float n=uFarZ.x,f=uFarZ.y; c.z=(-(f+n)/(f-n))*v.z-2.*f*n/(f-n); return c; }
 `;
-export const LIGHT=`uniform vec3 uSmp,uMot;
+export const LIGHT=`uniform vec3 uSmp,uMot; uniform vec2 uKmv;      // uKmv: 1 = the own kart moves, one of the others moves
 uniform mat4 viewMatrix; uniform vec3 cameraPosition; uniform float uTime;
 uniform vec3 uSunDir,uSunE,uSH[9]; uniform sampler2DShadow tSh0,tSh1; uniform mat4 mSh0,mSh1; uniform vec4 uShPx; uniform sampler2D tKSh; uniform mat4 mKSh; uniform vec4 uKSh;
 uniform sampler2D tAmb,tBnc; uniform vec4 uAmbBox; uniform samplerCube tEnv; uniform float uEnvMip; uniform sampler3D tN3; uniform vec4 uKart; uniform vec4 uGhostK; uniform float uSpecK; uniform vec3 uFiN,uFiB,uFiG;      // how strongly sky and pale ground light up the shade: standing things from the sky, from the ground, the ground itself
@@ -50,9 +50,14 @@ float sunKart0(vec3 P,vec3 Ng,float bias,float self){
   if(n>.5) r=clamp((c.z-b/n)*uKSh.z*.0105+.0012,.0016,.05); r=max(r,.0024*self); r*=uKSh.y; m=int(uSmp.z); for(int i=0;i<m;i++) o+=SHC(tKSD,vec3(c.xy+vogel(i,float(m),1.9)*r,z)); return o/float(m); }
 #endif
 // all other karts: one map around the camera
-uniform sampler2DShadow tFSh; uniform mat4 mFSh; uniform vec4 uFSh;
+uniform sampler2DShadow tFSh; uniform mat4 mFSh; uniform vec4 uFSh,uMan,uMk;
+// the shadow of somebody who stands belongs to the still ground too (uMan: the nearest marshal, how long his shadow is up to the shoulders, half its width)
+float man_(vec2 P,vec2 o,float a0,float a1,float w){ vec2 d=P-o,s=normalize(uSunDir.xz+vec2(1e-5)); float a=-dot(d,s); return min(min(a-a0,a1-a),w-abs(d.x*s.y-d.y*s.x)); }      // P lies a0 to a1 metres behind o, seen from the sun, and not more than w beside it: how many metres inside that place, less than 0 outside
+float manF(vec3 P){ if(uMan.w>=0.||man_(P.xz,uMan.xy,.3*uMan.z,2.6*uMan.z,2.6)<0.) return 0.; float k=saturate(2.*max(man_(P.xz,uMk.xy,-.7,1.25*uMan.z,1.5),man_(P.xz,uMk.zw,-.7,1.25*uMan.z,1.5))); if(k>0.){ vec4 c=mFSh*vec4(P,1.); k*=SHC(tFSh,vec3(c.xy,c.z-.0345)); } return 1.-k; }      // where the shadow of his flag can fall (uMan.w < 0: he waves it), without the shadows of the two nearest karts that drive there (uMk): from its side towards the sun (-.7) on, nothing of it falls on the ground before that. Behind a kart the map says whose shadow it is: what takes the light away more than 1.4 m above the ground (.0345 of 139 m along the ray at 17 degrees) is the flag
+float manS(vec3 P){ return uMan.z>0.?saturate(1.+2.5*man_(P.xz,uMan.xy,-.4,uMan.z,abs(uMan.w))):0.; }      // with a soft border of 40 cm outside: in the shadow of the pole at the finish, where it lies across the strip of the marshal, a hard one made two neighbouring points differ in what travels, and the smoothing drew a bright jagged line there
 float sunFleet(vec3 P,vec3 Ng){ if(uFSh.x<.5) return 1.; vec4 c=mFSh*vec4(P+Ng*.022,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)>.499) return 1.; c.z-=uFSh.w; float o=0.; for(int i=0;i<4;i++) o+=SHC(tFSh,vec3(c.xy+vogel(i,4.,.4)*uFSh.yz,c.z)); return o*.25; }
-float sunKart(vec3 P,vec3 Ng,float bias,float self){ return sunKart0(P,Ng,bias,self)*sunFleet(P,Ng); }
+// gKm: the part of it that travels with a kart. The shadow of karts that stand belongs to the still ground: it must be smeared with it when only the camera moves, and the smoothing may trust what it saw before
+float gKm=1.; float sunKart(vec3 P,vec3 Ng,float bias,float self){ float a=sunKart0(P,Ng,bias,self),b=sunFleet(P,Ng); gKm=mix(1.,a,uKmv.x)*(b<.999?mix(1.,b,uKmv.y*(1.-max(manS(P),manF(P)))):1.); return a*b; }
 float sunStill2(vec3 P,vec3 Ng){ vec4 c=mSh0*vec4(P+Ng*.03+uSunDir*.02,1.); vec2 e=abs(c.xy-.5); float o; if(max(e.x,e.y)<.497) o=SHT(tSh0,c.xyz); else o=sunStill(P,Ng,.02,0.); return o; }
 vec3 shE(vec3 n){ n=D(n); return max(uSH[0]*.282095+.488603*(uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x)+1.092548*(uSH[4]*n.x*n.y+uSH[5]*n.y*n.z+uSH[7]*n.x*n.z)+.315392*uSH[6]*(3.*n.z*n.z-1.)+.546274*uSH[8]*(n.x*n.x-n.y*n.y),vec3(0.)); }
 vec2 ambUV(vec3 P){ return vec2((P.x-uAmbBox.x)/(uAmbBox.y-uAmbBox.x),(uAmbBox.w+P.z)/(uAmbBox.w-uAmbBox.z)); }
@@ -69,7 +74,7 @@ struct Surf{ vec3 P,N,Ng,V,alb; float rough,metal,f0,coat,coatR,ao,trans,vis,spa
 Surf surf0(vec3 P,vec3 N){ Surf s; s.P=P; s.N=N; s.Ng=N; s.V=normalize(cameraPosition-P); s.alb=vec3(.5); s.rough=.6; s.metal=0.; s.f0=.04; s.coat=0.; s.coatR=.08; s.ao=1.; s.trans=0.; s.vis=1.; s.spao=1.; s.tcol=vec3(1.); return s; }
 float specAA(vec3 N,float r){ vec3 x=dFdx(N),y=dFdy(N); float v=.25*(dot(x,x)+dot(y,y)),a=r*r; return sqrt(sqrt(saturate(a*a+min(2.*v,.18)))); }
 vec3 shade(Surf s,vec3 amb){
-  vec3 L=uSunDir,H=normalize(L+s.V); float nl=dot(s.N,L),nv=max(dot(s.N,s.V),.02),nh=saturate(dot(s.N,H)),lh=saturate(dot(L,H)); vec3 dif=s.alb*(1.-s.metal),f0=mix(vec3(s.f0),s.alb,s.metal);
+  vec3 L=uSunDir,H=normalize(L+s.V); float nl=dot(s.N,L),nv=clamp(dot(s.N,s.V),.02,1.),nh=saturate(dot(s.N,H)),lh=saturate(dot(L,H)); vec3 dif=s.alb*(1.-s.metal),f0=mix(vec3(s.f0),s.alb,s.metal);
   float r=specAA(s.N,s.rough),a=r*r,a2=a*a,sn=saturate(nl)*s.vis; vec3 c=dif*uSunE*sn,emi_=dif*amb;
   if(s.trans>0.) c+=s.tcol*s.trans*uSunE*saturate(-nl*.9+.1)*s.vis;
   vec3 F=F_S(f0,lh); vec3 sp=D_GGX(nh,a2)*V_Sm(nv,max(nl,1e-3),a2)*F*(PI*uSunE)*sn;
@@ -99,9 +104,9 @@ vec4 outM(vec3 c,float k,float ao){ float v=gV; vec3 S=gS0*v,q=c*clamp((S*k+gA0*
 #else
   vec3 A=gA0; S=gS0*v;
 #endif
-  oM.rgb=sqrt(clamp((S*k+A*ao+EPS)/(S+A+EPS),0.,1.)); return o; }
+  oM.rgb=sqrt(clamp((S*gKm+A*mix(1.,ao,uKmv.x)+EPS)/(S+A+EPS),0.,1.)); return o; }
 // small things on the ground or on a belt (dry leaves, stones, bolts): in the blur nearly everything comes from the ground around them, so its share of light counts (A = its light from the sky, ka = dark place under the kart)
-vec4 outL(vec3 c,float k,float ka,vec3 A){ vec3 q=c*clamp((gS0*gV*k+gA0*ka+EPS)/(gS0*gV+gA0+EPS),0.,1.),up=vec3(0.,1.,0.); float v=STILLTAP(gP,up)*.5; for(int i=0;i<4;i++) v+=STILLTAP(gP+uMot*((float(i)+.5)*.25-.5),up); vec3 S=uSunE*.2924*(v/4.5); vec4 o=outc(q,1.); oM.rgb=sqrt(clamp((S*k+A*ka+EPS)/(S+A+EPS),0.,1.)); return o; }
+vec4 outL(vec3 c,float k,float ka,vec3 A){ vec3 q=c*clamp((gS0*gV*k+gA0*ka+EPS)/(gS0*gV+gA0+EPS),0.,1.),up=vec3(0.,1.,0.); float v=STILLTAP(gP,up)*.5; for(int i=0;i<4;i++) v+=STILLTAP(gP+uMot*((float(i)+.5)*.25-.5),up); vec3 S=uSunE*.2924*(v/4.5); vec4 o=outc(q,1.); oM.rgb=sqrt(clamp((S*gKm+A*mix(1.,ka,uKmv.x)+EPS)/(S+A+EPS),0.,1.)); return o; }
 vec4 outL(vec3 c,float k){ return outL(c,k,1.,shE(vec3(0.,1.,0.))*.5*uFiN); }      // the same on a belt
 vec4 outK(float k,float ao){ return outM(gSun+gAmb,k,ao); }
 `;

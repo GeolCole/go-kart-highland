@@ -1,4 +1,4 @@
-// Two players through a whole race day (RACEDAY.md). Everybody has a DayRun of his own (dayrun.js: the words, the metres, his box, the marshal, the lap back) that sees the game through a small window of its own: his half of the picture, his controller, his camera.
+// Two players through a whole race day (rules: raceday.js). Everybody has a DayRun of his own (dayrun.js: the words, the metres, his box, the marshal, the lap back) that sees the game through a small window of its own: his half of the picture, his controller, his camera.
 // What there is only once is here: the race object and the change to the second one, both gates, the time that may run faster while both only wait, and the end when both are parked. split.js draws.
 import { Race } from './race.js';
 import { DayRun } from './dayrun.js';

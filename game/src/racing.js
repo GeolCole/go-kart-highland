@@ -9,7 +9,7 @@ import { Joy } from './joy.js';
 import { solid } from './raceday.js';
 export const LEVELS = { mixed: ['Mixed', 'From first-timers to champions, like on a holiday afternoon.'], novice: ['Easy', 'They brake too early and spin now and then.'], club: ['Club', 'People who come every week.'], elite: ['Champions', 'Hardly a mistake. Every tenth counts.'] };
 export const GRID = { last: ['Last', 'Everybody is in front of you.'], middle: ['Middle', 'Half of them in front, half behind.'], quali: ['Qualifying lap', 'All drive one lap at the same time. The times decide the grid.'] };
-// full = the whole day of a race without a cut, from the lanes of the pits back into them (RACEDAY.md, dayrun.js). quick = straight to the grid
+// full = the whole day of a race without a cut, from the lanes of the pits back into them (raceday.js, dayrun.js). quick = straight to the grid
 export const RUN = { full: ['Full race', 'Out of the pits, a warm-up lap, one qualifying lap, to your box on the grid, race, podium.'], quick: ['Quick race', 'Straight to the grid.'] };
 export const RACE0 = { run: 'full', level: 'mixed', laps: 5, karts: 12, grid: 'last', close: true };
 // what was kept by an older version or came in broken must not stop the page or the race
@@ -74,7 +74,7 @@ export class Racing {
     return this.out(r.state(me));
   }
   out(s) { // the player's state with everything sound and picture want to know about the others
-    const r = this.race, W = this.A.world.karts, O = this.others; O.length = 0; this.dots.length = 0; let j = 0; const D = []; if (s.dent) D.push(s.dent); for (let i = 0; i < r.n; i++) if (i !== this.me) { const q = r.state(i); q.id = i; q.part = this.day && r.K && r.K[i] ? r.K[i].p : undefined; q.gh = r.day && !solid(r.day.K[this.me], r.day.K[i]) ? 1 : 0; if (this.net) q.z = q.gone || q.hide ? -40 : 0; q.slip = Math.max(q.slipF, q.slipR); q.w4 = r.karts[i].kart.w4; if (W) W.set(j, q); j++; O.push(q); if (!q.gone) this.dots.push({ x: q.x, y: q.y, c: r.karts[i].colour, fin: r.mode === 'race' && r.karts[i].done }); if (q.dent && D.length < 4) D.push(q.dent); }
+    const r = this.race, W = this.A.world.karts, O = this.others; O.length = 0; this.dots.length = 0; let j = 0; const D = []; if (s.dent) D.push(s.dent); for (let i = 0; i < r.n; i++) if (i !== this.me) { const q = r.state(i); q.id = i; q.part = this.day && r.K && r.K[i] ? r.K[i].p : undefined; q.gh = r.day && !solid(r.day.K[this.me], r.day.K[i]) ? 1 : 0; if (this.net) q.z = q.gone || q.hide ? -40 : 0; q.slip = Math.max(q.slipF, q.slipR); q.w4 = r.karts[i].kart.w4; if (W) W.set(j, q); j++; O.push(q); if (!q.gone) this.dots.push({ x: q.x, y: q.y, c: r.karts[i].colour, fin: r.mode === 'race' && r.karts[i].done && !r.karts[this.me].done /* flags as long as he is still racing himself; on the way home all are dots again */ }); if (q.dent && D.length < 4) D.push(q.dent); }
     const held = this.day ? this.D.held() : false; if (r.phase === 'grid' || this.late > 0 || held) { this.rev += ((this.phase === 'race' || held ? this.A.input.thr : 0) - this.rev) * .25; s.thr = this.rev; if (!held) s.brk = 1; s.rpm = 1450 + 1100 * this.rev; } s.others = O; s.w4 = this.mine.kart.w4; s.bog = this.mine.kart.bog; s.dents = D; s.me = this.me; s.bumps = this.bumps; s.mode = 'drive'; s.gate = 0; s.pit = 0; s.paused = false; s.id = this.me; if (this.day) this.D.out(s); return s;
   }
   pull() { // what happened since the last picture

@@ -1,4 +1,4 @@
-// The state of the track: water film, soaked concrete, snow, packed snow, and how the wheels change it (WEATHER.md, section 2). Pure JS, no DOM, runs in node.
+// The state of the track: water film, soaked concrete, snow, packed snow, and how the wheels change it. Pure JS, no DOM, runs in node.
 //
 //   const g = new Ground(); g.fill(weather, t, 12);                 a believable state at once (start, lock, somebody joins late); 12 = karts that have been driving
 //   g.step(dt, weather.at(t), karts);                               once per picture; stands still when t does

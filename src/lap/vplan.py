@@ -1,4 +1,4 @@
-"""Lap at the user's weight with the engine and top speed measured from the on-board video. Styles as in styles.py; simulator check with the same human-timing noise."""
+"""Lap with 219 kg (kart and driver), engine and top speed as measured from the on-board video. Styles as in styles.py; simulator check with the same human-timing noise."""
 import sys; sys.path.insert(0,'/work/py')
 import numpy as np, pickle, json, os
 W='/work/work/'

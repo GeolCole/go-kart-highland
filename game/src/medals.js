@@ -34,5 +34,5 @@ export function box(M, name) {
   const b = M.best(name), have = MEDALS.indexOf(medalOf(b)), i0 = have < 0 ? 9 : have, n = nextOf(b), row = MEDALS.slice().reverse().map((m) => { const on = MEDALS.indexOf(m) >= i0; return `<span style="display:flex;flex-direction:column;align-items:center;gap:calc(var(--k)*7px);flex:1">${disc(m, on, 'calc(var(--k)*46px)')}<b style="font:800 calc(var(--k)*27px)/1 InterT,InterX,sans-serif">${secs(m)}</b><span style="font-size:calc(var(--k)*22px);font-weight:500;color:rgba(255,255,255,.82);white-space:nowrap">${m.name}</span></span>`; }).join('');
   return `<h3 class="mdh">Medals</h3><div class="mdr" style="display:flex;padding-top:calc(var(--k)*6px)">${row}</div><div class="${b === null ? 'mdh' : 'mdn'}" style="margin-top:calc(var(--k)*14px);font-size:calc(var(--k)*25px);font-weight:500;color:rgba(255,255,255,.86)">${b === null ? 'For one clean lap, also in a race.' : !n ? 'All medals won.' : `${missing(b).toFixed(2)} s to ${n.id === 'plan' ? 'the perfect lap' : n.name.toLowerCase()}`}</div>`;
 }
-// after the lap: one quiet line below the lap time
-export const line = (m) => `${disc(m, true, '1.25em')}<span>${m.id === 'plan' ? 'As fast as the perfect lap' : m.name + ' medal'}</span>`;
+// after the lap: one quiet line below the lap time. ms = that lap
+export const line = (m, ms) => `${disc(m, true, '1.25em')}<span>${m.id === 'plan' ? `${Math.round(ms) < m.ms ? 'Faster than' : 'As fast as'} the perfect lap` : m.name + ' medal'}</span>`;

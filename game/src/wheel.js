@@ -1,6 +1,6 @@
 // Steering wheels with pedals. A wheel is not a stick: the wheel in the picture stands exactly like the one in the hands, nothing is bent, slowed down or smoothed on the way.
 // The set-up measures the range, the middle and both pedals once, so it does not matter what the software of the wheel is set to. Runs in node too.
-// No real wheel was available here: what could not be tried is written down in NOTES.md.
+// No real wheel was available: everything here was tried with simulated ones only (test/fakewheel.js).
 import { Pad, vendorOf } from './input.js';
 import { DT, a as LF, clamp, sst } from './phys.js';
 
@@ -178,7 +178,7 @@ export class Setup {
   live() { const D = this.dev.get(this.w.i); if (!D || !this.wheel) return; this.wheel.bind(D.g, '', this.set, this.now || this.list()); this.wheel.read(); }
 }
 
-// ------------------------------------------------------------------ what the hands would feel. Only the signal, -1 to 1, + = pushes the wheel to the left. There is no output yet: how it reaches the motor depends on the wheel (NOTES.md)
+// ------------------------------------------------------------------ what the hands would feel. Only the signal, -1 to 1, + = pushes the wheel to the left. There is no output yet: how it reaches the motor depends on the wheel
 // Side force of the front tyres behind the kingpin, the weight that the caster lifts, and knocks: joints in the concrete, tyre walls, other karts.
 export const FULLNM = 18;                                 // Nm at the rim of the real kart that count as full force: the largest value of a fast lap
 const EASE = .45;                                         // so much lighter when the front slides. The real kart loses only 7 %, too little to feel on a small motor

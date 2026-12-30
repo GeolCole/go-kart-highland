@@ -1,4 +1,4 @@
-// What is in the air between the eye and the land (WEATHER.md, section 7). Owner: SKY
+// What is in the air between the eye and the land
 //
 //   const air = makeAir({ THREE, renderer, U, sky, profile })     U = the uniforms of the game (still shadows tSh0 tSh1 mSh0 mSh1, noise tN3), sky = makeSky(...)
 //   air.mist(w)                    once per frame after sky.update(): decides whether there is mist to draw and tells the sky (mist is then left out of skyHaze and of the panorama)

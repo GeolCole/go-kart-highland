@@ -20,7 +20,7 @@ vec3 was(vec2 u,float z,ivec2 t,out float mv){ vec4 mk=texelFetch(tM,t,0); vec3 
   if(mk.a<(z>=1.?.80:.86)){ mv=1.; if(mk.a>=.30) for(int i=0;i<uKn&&!ok;i++) ok=mov(P,uKa[i],uKb[i],1.,Q);
     if(!ok){ bool own=length(P.xz-uKo)<1.5; if(!own&&mk.a>.42) for(int i=0;i<uKn&&!ok;i++) ok=mov(ray(P,uKa[i].xy),uKa[i],uKb[i],1.,Q); if(!ok) Q=(kM*vec4(own?P:ray(P,uKo),1.)).xyz; } }
   else { bool sh=min(mk.g,mk.b)<.994; if(sh){ mv=2.; float a=mg(t+ivec2(2,0),mk.g),b=mg(t-ivec2(2,0),mk.g),c=mg(t+ivec2(0,2),mk.g),d=mg(t-ivec2(0,2),mk.g); pen=max(pen,smoothstep(.03,.12,max(max(a,b),max(c,d))-min(min(a,b),min(c,d)))); }
-    if(sh&&mk.a>.97&&abs(mk.r-mk.b)<.012){ float k=smoothstep(.01,.05,1.-mk.g); see=max(see,k); }      // smoke, dust: nobody knows how they move
+    if(sh&&(mk.a>.97||(abs(mk.a-.88)<.008&&mk.g<.96))&&abs(mk.r-mk.b)<.012){ float k=smoothstep(.01,.05,1.-mk.g); see=max(see,k); }      // smoke, dust: nobody knows how they move
     if(z>=1.&&!ok){ float g=mk.a<.95?mk.r*mk.r*.02:.0025; Q=uCam+(P-uCam)*(1./max(g,1e-5)/1500.); } }
   vec4 p=pVP*vec4(Q,1.); return vec3(p.xy/p.w*.5+.5,p.w); }
 void main(){ vec2 x=vU*uIn-.5-uJ,b=floor(x+.5),f=b-x,S=uOut/uIn; float cf=S.x>1.01?clamp(exp(-1.5*dot(f*S,f*S))*1.2,.08,1.):1.;      // cf: how near the new sample lies to this pixel (only matters when the picture is drawn smaller)

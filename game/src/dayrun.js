@@ -1,9 +1,9 @@
-// The race day as the player sees it (RACEDAY.md): the field sits in the lanes on the start page already; wave, warm-up lap, qualifying lap, the way to the own box with the metres to its line, lights, race, lap back, parked, podium.
+// The race day as the player sees it (rules: raceday.js): the field sits in the lanes on the start page already; wave, warm-up lap, qualifying lap, the way to the own box with the metres to its line, lights, race, lap back, parked, podium.
 // What happens when is decided in raceday.js and carried out by day.js inside the race object. Here are the picture, the words and the change from the first race object to the second one. racing.js hands over to this file as long as racing.day is there.
 import { Race, prepare } from './race.js';
 import * as D from './raceday.js';
 import { Gaze, foothold } from './pit.js';
-import { laneOf } from './yard.js';
+import { laneOf, spot } from './yard.js';
 import { raceSet, nth } from './racing.js';
 import { fmt } from './hud.js';
 import { L, wrapA, planH } from './track.js'; import { stands } from './phys.js';
@@ -11,14 +11,17 @@ const P = D.PART, RULE = D.RULE, SIDE = ['', 'left', 'middle', 'right'], ONES = 
 
 export class DayRun {
   constructor(R) { this.R = R; this.A = R.A; this.pad = null; this.key = this.key0 = ''; this.kt = 0; this.seed = 0; this.ac = 0; this.seats0 = null; this.told = 0; this.cars = []; this.cast = []; this.zero(); }
-  zero() { this.fast = this.flew = false; this.big = 0; this.fin = false; this.step = ''; this.slow = null; this.hT = 0; this.shown = this.waits = false; this.bT = 0; this.b = null; this.near = null; this.time = null; this.lane_ = 0; this.sT = 0; this.jump = false; this.go_ = 0; }
+  zero() { this.fast = this.flew = false; this.big = 0; this.fin = false; this.step = ''; this.slow = null; this.hT = 0; this.shown = this.waits = false; this.bT = 0; this.b = null; this.near = null; this.time = null; this.lane_ = 0; this.sT = 0; this.jump = false; this.go_ = this.goIn = 0; }
 
   // ================================================================ the start page: the field of the next race sits in the lanes already
   get full() { return raceSet(this.A.cfg.race).run === 'full'; }
   get want() { const A = this.A, g = A.game; return g.kind === 'pit' && !this.R.on && A.cfg.mode === 'race' && this.full; }
   keyOf() { const A = this.A, o = raceSet(A.cfg.race), a = A.game.at; return [o.level, o.karts, A.board.player(), A.cfg.look, a.x.toFixed(2), a.y.toFixed(2)].join('|'); }
   // what stands around the own kart, for the pit cameras
-  still() { const r = this.pad || this.R.day && this.R.race, y = this.A.game.yard.still; if (!r) return y; const me = this.pad ? 0 : this.R.me; return [...y, ...r.karts.filter(q => q.i !== me && q.kart.pz === 1).map(q => ({ z: q.kart.z, id: 7 }))]; }
+  still() { const r = this.pad || this.R.day && this.R.race, y = this.A.game.yard.still; if (!r) return y; const me = this.pad ? 0 : this.R.me; if (this.pad || !['back', 'home'].includes(this.R.phase)) return [...y, ...r.karts.filter(q => q.i !== me && q.kart.pz === 1).map(q => ({ z: q.kart.z, id: 7 }))];
+    /* after the race: people who wave, and whoever rolls in already counts where he is going to stand */ const c = [0, 0, 0, 0], O = [...y], put = (z) => O.push({ z, id: 7, man: 1 }), K = r.K, on = (p) => r.karts.filter(q => K[q.i].p === p && !K[q.i].gone && q.kart.pz === 1); for (const q of on(P.parked)) { const w = K[q.i]; c[w.lane || 3] = Math.max(c[w.lane || 3], w.place || 1); if (q.i !== me) put(q.kart.z); } for (const q of on(P.in).filter(q => K[q.i].lane && q.i !== me).sort((a, b) => b.kart.z[1] - a.kart.z[1])) { const l = K[q.i].lane, o = spot(l, Math.min(8, ++c[l])); put([o.x, o.y, o.h]); } return O; }
+  // is the picture still free? As soon as one more has come into the lanes
+  watch(dt) { if (!this.A.atHome) return; /* two players: splitday.js does it for its halves */ if ((this.wT = (this.wT || 0) + dt) < .4 || this.A.cams.view !== 'pit') return; this.wT = 0; const r = this.R.race, n = r.K.reduce((s, w) => s + (w.gone ? 0 : w.p === P.parked ? 100 : w.p === P.in && w.lane ? 1 : 0), 0); if (n === this.wN) return; this.wN = n; this.A.atHome(true); }
   // every picture of the start page. Who changes the race sees the field change with him, a third of a second after the last touch and with a cut of the camera, so that nobody appears out of nowhere
   tick(dt) {
     if (!this.want) { if (this.pad) { this.clear(true); this.A.cut(); } this.key0 = ''; return; }
@@ -65,7 +68,7 @@ export class DayRun {
   // ---------------------------------------------------------------- what the race object says. true = dealt with here
   take(e, r) {
     const R = this.R, A = this.A, H = A.hud, mine = e.i === R.me, F = A.world.people; if (F && e.k === 'wave') { const z = r.karts[e.i].kart.z; F.wave(z[0], z[1]); } switch (e.k) {
-      case 'wave': if (mine) { this.go_ = 1e9; H.toast('Go', 0); A.input.rumble.pulse('light'); } return true;
+      case 'wave': if (mine) this.goIn = .6; return true;      // first the marshal points at him, then his arm sweeps: that is the moment for the word
       case 'part': if (mine) this.turn(e, r); return true;
       case 'place': if (mine) this.placed(e, r); return true;
       case 'finish': if (r.mode !== 'quali') return false; if (mine) { const t = this.time = fmt(R.mine.best), f = r.box(R.me).final; this.big = 2.5; this.fin = f; H.lap(`P${e.place}`, f ? t : `so far, ${t}`, e.place === 1 ? 'good' : '', 2.5); H.popV.hush = true; } return true;
@@ -90,15 +93,15 @@ export class DayRun {
   frame(dt) {
     const R = this.R, A = this.A, g = A.game, H = A.hud, r = R.race, me = R.me, q = R.mine, k = q.kart, z = k.z, p = R.part, d = r.day, I = A.input;
     g.way = p <= P.race || k.pz === 2 ? 'out' : 'in'; g.lane = k.pz === 1 && z[1] > 44.6 && z[1] < 64 && !(g.way === 'out' && z[0] < -61.4) ? laneOf(z[0], z[1]) : r.K[me].lane || 3; this.cars.length = 0; for (const c of d.cars) if (c !== k) this.cars.push(c); g.cars = this.cars; g.near(dt);
-    if (this.big > 0 && (this.big -= dt) <= 0 || this.flew && H.popT <= 0) { H.flyIn = true; this.flew = false; } if (this.go_ > 0) { const F = A.world.people, E = H.toastEl; if ((this.go_ -= dt) <= 0 || k.v > 1.2 || R.phase !== 'day') { this.go_ = 0; H.untoast(); if (E && E.style.left) setTimeout(() => { if (!(this.go_ > 0)) E.style.left = ''; }, 260); } else if (F && F.beside && E) { const x = F.beside(.036, H.tch ? .38 : .12); if (E.style.left !== x) E.style.left = x; } }      // "Go" stands until he goes
-    /* what he has to do now: one small line at the top centre, together with the button that he may hold */ { let t = '', q_ = I.device !== 'touch' && this.idle === 1 ? `Hold ${A.ui.s('B')} to speed up` : ''; if (p === P.pits) { const n = D.order(r.K).indexOf(me); if (n > 0) t = `Wait for the wave. ${ONES(n)} before you`; else q_ = ''; } else if (this.near) t = this.near.line; else if (p === P.set && this.big <= 0) t = q.best === null ? 'Qualifying is over. Drive to your box' : 'Drive round to your box'; else if (R.phase === 'back' && (this.sT += dt) > 4.6) { t = this.lane_ ? `Park in the ${SIDE[this.lane_]} lane` : 'Drive round and into the pits'; if (I.device !== 'touch' && this.sT < 20) q_ = `Hold ${A.ui.s('B')} to skip to the podium`; } { const F = A.world.people, E = H.stepEl; if (F && F.shows && E) { if (t && R.phase === 'back' && H.tch && F.shows(z[0], z[1], z[2])) t = ''; const x = p === P.pits && t ? F.beside(H.tch ? .15 : .12, H.tch ? .24 : .1) : ''; if (E.style.left !== x) E.style.left = x; } } this.step = (t ? `<span>${t}</span>` : '') + (q_ ? `<small>${q_}</small>` : ''); }
+    if (this.big > 0 && (this.big -= dt) <= 0 || this.flew && H.popT <= 0) { H.flyIn = true; this.flew = false; } if (this.goIn > 0 && (this.goIn -= dt) <= 0 && k.v < 1.2 && R.phase === 'day') { this.go_ = 1e9; H.toast('Go', 0); I.rumble.pulse('light'); } if (this.go_ > 0) { const F = A.world.people, E = H.toastEl; if ((this.go_ -= dt) <= 0 || k.v > 1.2 || R.phase !== 'day') { this.go_ = 0; H.untoast(); if (E && E.style.left) setTimeout(() => { if (!(this.go_ > 0)) E.style.left = ''; }, 260); } else if (F && F.beside && E) { const x = F.beside(.036, H.tch ? .38 : .12); if (E.style.left !== x) E.style.left = x; } }      // "Go" stands until he goes
+    /* what he has to do now: one small line at the top centre, together with the button that he may hold */ { let t = '', q_ = I.device !== 'touch' && this.idle === 1 ? `Hold ${A.ui.s('B')} to speed up` : ''; if (p === P.pits) { const n = D.order(r.K).indexOf(me); if (n > 0) t = `Wait for the wave. ${ONES(n)} ahead of you`; else q_ = ''; } else if (this.near) t = this.near.line; else if (p === P.set && this.big <= 0) t = q.best === null ? 'Qualifying is over. Drive to your grid box' : 'Drive to your grid box'; else if (R.phase === 'back' && (this.sT += dt) > 4.6) { t = this.lane_ ? `Park in the ${SIDE[this.lane_]} lane` : 'Drive round and into the pits'; if (I.device !== 'touch' && this.sT < 20) q_ = `Hold ${A.ui.s('B')} to skip to the podium`; } { const F = A.world.people, E = H.stepEl; if (F && F.shows && E) { if (t && R.phase === 'back' && H.tch && F.shows(z[0], z[1], z[2])) t = ''; const x = p === P.pits && t ? F.beside(H.tch ? .15 : .12, H.tch ? .24 : .1) : ''; if (E.style.left !== x) E.style.left = x; } } this.step = (t ? `<span>${t}</span>` : '') + (q_ ? `<small>${q_}</small>` : ''); }
     if (R.phase === 'back') { const st = k.stall; if (st && st.lane && st.still > .7 && st.still - dt <= .7 && !st.ok) H.toast('Close up to the kart in front', 2600); }
     // stands still although he wants to drive, or drives the wrong way
     if (A.ui.page || !R.live || q.marshal > 0 || p === P.pits || p === P.box || r.phase === 'grid') { R.stuck = q.marshal > 0 ? -3 : 0; /* just put back: no hint for the first seconds */ R.wrong = 0; } else {
       const wait = k.pz ? d.waits(me) : p === P.set && Math.abs(r.box(me).d) < 5.5, ask = p === P.race && !q.done || I.thr > .3; R.stuck = stands(k, dt, .7) && ask && !wait && r.t - (r.tGo || 0) > 2 ? R.stuck + dt : Math.min(0, R.stuck + dt); R.wrong = !k.pz && Math.abs(wrapA(z[2] - planH(k.loc.s))) > 1.9 && k.v > 1 ? R.wrong + dt : 0; }
     if (R.phase === 'back' && p === P.parked) this.home();          // his kart has been put into a lane (online)
     this.boxes(dt, r, p);
-    if (R.phase === 'home' && !this.shown) { this.hT += dt; if (this.hT > .8) { if (this.known) { this.shown = true; A.done(R); } else if (!this.waits) { this.waits = true; A.fade(() => { if (R.phase === 'home') { A.atHome(); A.ui.open('result', false); } }); } } }
+    if (R.phase === 'home') this.watch(dt); if (R.phase === 'home' && !this.shown) { this.hT += dt; if (this.hT > .8) { if (this.known) { this.shown = true; A.done(R); } else if (!this.waits) { this.waits = true; A.fade(() => { if (R.phase === 'home') { A.atHome(); A.ui.open('result', false); } }); } } }
     return R.out(r.state(me));
   }
   // the podium is known: the first three have finished, or the race is closed
@@ -153,7 +156,7 @@ export class DayRun {
   metres(b, r) {
     const d = b.d, a = Math.abs(d), v = this.R.mine.kart.v, o = { t: a.toFixed(a < RULE.two ? 2 : a < RULE.one ? 1 : 0), u: 'm', tone: 0, line: '', in: !!b.in }; const wide = Math.abs(b.side) > RULE.side, way = b.side > 0 ? 'Further to the right' : 'Further to the left'; if (b.how === 1) { o.tone = 1; o.line = b.in ? this.others(r) : v > .3 && d < .6 ? 'Stop' : ''; } else if (d < -RULE.free) { o.tone = 2; o.line = v < .5 ? 'Over the line. Hold the brake to roll back' : 'Over the line'; } else if (b.how === 3) { o.tone = 3; o.line = wide ? way : 'Straighten up'; } else if (d < 14 && wide) o.line = way; else if (b.how === 4 || d < 6 && d > RULE.deep && v < .3) o.line = 'Roll up to the line'; return o;
   }
-  others(r) { let n = 0; for (const w of r.K) if (!w.gone && w.p !== P.box) n++; return n ? `${ONES(n)} still to come` : 'All in their boxes'; }
+  others(r) { let n = 0; for (const w of r.K) if (!w.gone && w.p !== P.box) n++; return n ? `${ONES(n)} still to come` : 'All on the grid'; }
   // the one line at the lights that says why his throttle opens later
   get why() { const e = this.slow; return e ? `${e.d === null || e.d === undefined ? 'Not in your box' : `${e.d.toFixed(2)} m over your line`}: ${e.sec.toFixed(1)} s late` : ''; }
   title() { return ['In the pits', 'In the pits', 'In the pits', 'Warm-up lap', 'Qualifying', 'To the grid', 'To the grid', 'The race', 'Lap back', 'Lap back', 'Result'][Math.max(0, this.R.part)]; }

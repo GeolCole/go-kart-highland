@@ -2,8 +2,9 @@
 import {VHEAD,HEAD,LIGHT} from './glsl.js';
 import {GND,GMAIN} from './gnd.js';
 import {NZ,NEAR,FAR,side} from '../guide.js';
+// Seen exactly from its edge a surface has det = 0, then g is 0 too and there is nothing to normalize (0/0): it keeps its own normal
 const BUMP=`
-vec3 bump(vec3 P,vec3 N,float h,float k){ vec3 sx=dFdx(P),sy=dFdy(P); vec3 r1=cross(sy,N),r2=cross(N,sx); float det=dot(sx,r1); vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*k; return normalize(abs(det)*N-g); }
+vec3 bump(vec3 P,vec3 N,float h,float k){ vec3 sx=dFdx(P),sy=dFdy(P); vec3 r1=cross(sy,N),r2=cross(N,sx); float det=dot(sx,r1); vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*k,v=abs(det)*N-g; float l=dot(v,v); return l>0.?v*inversesqrt(l):N; }
 `;
 const RELIEF=`
 // normal of a height picture (blue channel) laid on flat ground: k = height in metres, s = picture repeats per metre
@@ -31,13 +32,22 @@ float hash2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); ret
 vec3 mul(vec3 a,float b){ return a*b; }
 in vec3 vP; in vec4 vA,vB;
 void main(){
-  float ln=vA.x,ls=vA.y,ju=vA.z,jw=vA.w,js=vB.x,jn=vB.y,ed=vB.z; vec3 p=D(vP); vec2 uv=vec2((p.x+60.)/140.,1.-(p.y+92.)/176.);
+  float ln=vA.x,ls=vA.y,ju=vA.z,jw=vA.w,js=vB.x,jn=vB.y,ed=vB.z; vec3 p=D(vP);
+#ifndef LINE
+  // the closed piece of road between two tyre walls beside metre 505 (the dinosaur lies at its end): joints of its own every three metres and its own edges, so that dust and gravel lie along them. It lies exactly under the sun, seen flat: the reflection was 40 times brighter than the concrete, a white sheet. Dusty concrete that nobody drives on has none (zz)
+  float zz=0.; { vec2 z=p.xy-vec2(6.6,30.8); z=vec2(z.x*.69+z.y*.724,z.y*.69-z.x*.724); float e=min(min(2.4+.057*z.x-.0215*z.x*z.x-z.y,z.y+1.68-.152*z.x+.016*z.x*z.x),min(z.x+5.1,(5.7-z.x-z.y)*.707)); if(e>-.3){ zz=1.; ed=max(e,0.); ju=z.x/3.05+.37; jw=3.05; } }
+#endif
+ vec2 uv=vec2((p.x+60.)/140.,1.-(p.y+92.)/176.);
   float tone=pow(texture(tTone,uv).r*2.,1.25),film=texture(tFilm,uv).r,skid=uSkidOn>.5?texture(tSkid,uv).r:0.;
   float u=ju+jn*.20/jw,cell=floor(u); vec2 cc=vec2(cell,step(.15,jn)); float sl=hash2(cc+7.3); vec2 off=vec2(hash2(cc+1.7),hash2(cc*1.37+9.1));
   vec2 t1=p.xy/13.+off, g1x=dFdx(p.xy)/13.,g1y=dFdy(p.xy)/13.; vec3 c1=textureGrad(tC1,t1,g1x,g1y).rgb; float dark=textureGrad(tC1a,t1,g1x,g1y).r; vec3 c2=texture(tC2,p.xy/2.6).rgb,c3=texture(tC3,p.xy/70.).rgb,c4=texture(tC4,vec2(ln/8.,ls/100.)).rgb;
   float cloud=c1.r,stain=c1.g,mid=c1.b,fine=c2.r,grit=c2.g,dn2=c2.b,big=c3.r,pale=c3.g,st1=c4.r,st2=c4.g,st0=c4.b;
   vec3 c=mix(vec3(.318,.278,.219),vec3(.448,.398,.322),rng(big,.30,.70,0.,1.)); c*=rng(cloud,.30,.70,.90,1.09)*rng(mid,.3,.7,.92,1.07)*tone;
   c=mix(c,vec3(.215,.187,.148),srng(stain,.55,.72,0.,1.)*.34); c=mix(c,vec3(.52,.475,.40),srng(pale,.57,.72,0.,1.)*.30); c*=rng(sl,0.,1.,.915,1.06);
+#ifndef LINE
+  c=mix(c,vec3(.225,.215,.200),zz*srng(cloud+(mid-.5)*.5,.46,.68,0.,1.)*.45); c*=1.+zz*(sl-.5)*.16;
+#endif
+
   float fr=abs(fract(u)-.5),d1=(.5-fr)*jw,d2=abs(jn-.15)+step(.55,fract(js/41.))*9.,dj=min(d1,d2); float fw=max(length(fwidth(p.xy))*.5,1e-4); dj+=(dn2-.5)*.010*(1.-smoothstep(.003,.010,fw));
   float j=srng(dj,.0035-min(fw,.003),.0085+fw,1.,0.)*min(1.,.012/(.004+fw)),halo=srng(dj,0.,.11,1.,0.)*rng(mid,.35,.65,.15,.9); c=mix(c,vec3(.185,.165,.135),halo*.34); c=mix(c,vec3(.042,.037,.031),j*.9); c=mix(c,vec3(.072,.063,.052),dark*.66);
   float st=rng(st1,.34,.66,.12,1.10)*rng(st2,.30,.70,.55,1.2)*rng(st0,.35,.65,.75,1.2),rub=min(pow(film,.85)*st,1.); c=mix(c,vec3(.092,.085,.077),rub*.62); c=mix(c,vec3(.036,.035,.034),skid*rng(fine,.3,.7,.30,.76));
@@ -46,7 +56,11 @@ void main(){
   c*=rng(grit,.28,.72,.84,1.16)*rng(fine,.30,.70,.87,1.12)*rng(dn2,.25,.75,.94,1.06);
   c*=vec3(.90,.92,.98); float r=rng(cloud,.30,.70,.47,.62)-rub*.15+max(dust,sand)*.30+j*.3+rng(mid,.3,.7,-.05,.05)+rng(fine,.3,.7,-.05,.05);
   float h=fine*(.6+1.6*sand)+grit*.45+stain*2.2+mid*1.1-j*6.*(1.-smoothstep(.0008,.0026,fw))-dark*2.; vec3 N0=vec3(0.,1.,0.),N=bump(vP,N0,h,.00098);
-  Surf s=surf0(vP,N); s.Ng=N0; s.alb=c; s.rough=clamp(r,.2,1.); s.f0=.0336; s.vis=sunGround(vP,N0); vec3 col=shade(s,ambGround(vP,N)); float kK=sunKart(vP,N0,.002,0.),kA=kartAO(vP);
+  Surf s=surf0(vP,N); s.Ng=N0; s.alb=c; s.rough=clamp(r,.2,1.); s.f0=.0336;
+#ifndef LINE
+  s.f0*=1.-zz*.992;
+#endif
+  s.vis=sunGround(vP,N0); vec3 col=shade(s,ambGround(vP,N)); float kK=sunKart(vP,N0,.002,0.),kA=kartAO(vP);
 #ifdef LINE
   // ds = metres along the road ahead of the kart, an = metres beside the painted line. The line lies still: ln is written into the road, and vB.w = how far beside it the line of the driving help runs. uLine: strength, place of the kart, 1 = only amber and red are painted, 1 = line of the driving help
   // uAct: foot off, full throttle, brake on, brake off, as distances ahead (-50 = not there). uBar: how still foot off and brake lie (one that moves has a soft edge and no bar across the road), how much of the amber and of the red is there. Against the sun the paint darkens the road (yr = brightness of the road, yp = what is left of it under the paint), otherwise it would drown in the glare
@@ -101,22 +115,26 @@ void main(){
 // Every single tyre picks its cross-section out of six in the vertex shader (width, outer size, rim, shoulder), by chance from its fixed number; tread and side wall come from the picture "tyre"
 // outer radius, width, radius of the rim (m), share of the tread in the width, roundness of the shoulder (m)
 const TY=[[.2735,.157,.165,.80,.030],[.288,.178,.165,.78,.036],[.290,.190,.178,.84,.024],[.288,.205,.1905,.90,.016],[.2945,.209,.203,.93,.012],[.285,.217,.165,.76,.046]];
-export const TYDEF=[{TK:21,TCLOSED:1,DETAIL:1},{TK:11,TCLOSED:1,DETAIL:1},{TK:6},{TK:5}];      // DETAIL: tread and letters from the picture; world.js adds FINE (one more noise read) on the nearest level of the computer; a phone reads no more pictures per pixel than with the old tyres
+export const TYDEF=[{TK:21,TCLOSED:1,DETAIL:1},{TK:11,TCLOSED:1,DETAIL:1},{TK:6},{TK:5},{TK:21,TCLOSED:1,DETAIL:1}];      // the fifth: like the first with twice as many sides, for the stacks at the start (computers). DETAIL: tread and letters from the picture; world.js adds FINE (one more noise read) on the nearest level of the computer; a phone reads no more pictures per pixel than with the old tyres
 // cross-section from the lower side over the tread to the upper side and round the inside: r, height over the lower side, place in the picture (0 to 1 lower side wall, 1 to 2 tread, 2 to 3 upper side wall, above 3 inside)
 function tyreCut([R,w,rb,tw,sh],lod){ const b=w/2,S=R-rb,t=tw*b,c=(.004+.10*sh)*(lod?.35:1),U=lod===0?[[rb,.74,3],[rb+.010,.85,2.93],[rb+.24*S,.955,2.75],[rb+.50*S,1,2.5],[rb+.76*S,.95,2.22],[R-c-.30*sh,(t+(.95*b-t)*.62)/b,2],[R-c,t/b,1.9]]:lod===1?[[rb+.004,.80,3],[rb+.46*S,1,2.5],[R-c-.28*sh,(t+(.95*b-t)*.62)/b,2],[R-c,t/b,1.9]]:[[rb+.004,.84,3],[rb+.46*S,1,2.5],[R-c-.28*sh,(t+(.95*b-t)*.62)/b,2],[R-c,t/b,1.9]],P=(q)=>[q[0],b+b*q[1],q[2]];
   if(lod===3) return [[R-c,-1,1],P(U[2]),P(U[1]),P(U[0]),[rb+.01,b*.6,3.5]]; if(lod===2) return [[R-c,b*.08,1],P(U[3]),P(U[2]),P(U[1]),P(U[0]),[rb+.01,b*.5,3.5]];
   const lo=U.map(q=>[q[0],b-b*q[1],3-q[2]]),hi=U.slice().reverse().map(P),mid=lod?[]:[[R,b,1.5]],inn=lod?[[R-.016,b*1.5,3.5],[R-.016,b*.5,3.75]]:[[rb+.012,b*1.66,3.2],[R-.014,b*1.5,3.6],[R-.014,b*.5,3.7],[rb+.5*S,b*.14,3.8],[rb+.012,b*.34,3.95]]; return [...lo,...mid,...hi,...inn,[lo[0][0],lo[0][1],4]]; }
-const TSEG=[32,20,12,8];
-export function tyreU(THREE,lod){ const k=2/(1+Math.cos(Math.PI/TSEG[lod])),V=[]; for(const s of TY) tyreCut(s,lod).forEach((p,i)=>V.push(new THREE.Vector4(p[0]*k,p[1],p[2],s[i]||0))); return {value:V}; }      // k: the corners of a ring with few sides stand out a little, so that every level looks equally large
+const TSEG=[32,20,12,8,64],TCUT=[0,1,2,3,0];
+export function tyreU(THREE,lod){ const k=2/(1+Math.cos(Math.PI/TSEG[lod])),V=[]; for(const s of TY) tyreCut(s,TCUT[lod]).forEach((p,i)=>V.push(new THREE.Vector4(p[0]*k,p[1],p[2],s[i]||0))); return {value:V}; }      // k: the corners of a ring with few sides stand out a little, so that every level looks equally large
 export function tyreGeometry(THREE,lod){ const seg=TSEG[lod],K=TYDEF[lod].TK,P=[],T=[],I=[]; for(let l=lod===3?1:0,b=0;l<2;l++,b+=seg*K){ for(let j=0;j<seg;j++){ const t=j/seg*Math.PI*2; for(let i=0;i<K;i++){ P.push(Math.cos(t),l,-Math.sin(t)); T.push(i); } } for(let j=0;j<seg;j++) for(let i=0;i<K-1;i++){ const a=b+j*K+i,c=b+((j+1)%seg)*K+i; I.push(a,c,c+1,a,c+1,a+1); } }
   const g=new THREE.InstancedBufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3)); g.setAttribute('aT',new THREE.BufferAttribute(new Float32Array(T),1)); g.setIndex(I); return g; }
 const fr1=x=>x-Math.floor(x);
 function near2(P,n,cell){ const M=new Map(),key=(a,b)=>(Math.floor(a/cell)+4096)*8192+Math.floor(b/cell)+4096; for(let i=0;i<n;i++){ const k=key(P[i*2],P[i*2+1]); let c=M.get(k); if(!c) M.set(k,c=[]); c.push(i); } return (x,y,f)=>{ for(let a=-1;a<2;a++) for(let b=-1;b<2;b++){ const c=M.get(key(x+a*cell,y+b*cell)); if(c) for(const i of c) f(i,Math.hypot(P[i*2]-x,P[i*2+1]-y)); } }; }
 // numbers of every stack: place, turn, tilt, and in one number how much room the neighbours leave (rings never cut into each other), where the belt lies and how far away it is
-export function tyreData(pk){ const p=pk.f('ty_pos'),r=pk.f('ty_rot'),n=p.length/2,d=new Float32Array(n*8),rd=i=>((i*.61803398875)%1)*.98+.01,sz=new Float32Array(n); for(let i=0;i<n;i++) sz[i]=Math.max(TY[fr1(rd(i)*37.71+.13)*6|0][0],TY[fr1(rd(i)*37.71+.5442)*6|0][0]);
+// the pits (the still scene had coarse ones here): 64 kart tyres on their sides between the boards of the lanes, two of them to a number (kind 1), and two wide ones on top of each other round the last posts of the roof (kind 2). Places as in the outlines of the pits (yarddata.js: rail_w, rail_e, big_tyre_roof_w and _e). iB.z: no belt (255), kind where the angle of the belt would be.
+// Each entry: the eight numbers, how much farther away it counts for its level (squared), the first level it may take
+const PITR=[[-60.891,52.004],[-61.005,54.793],[-61.114,57.303],[-61.221,59.811],[-56.646,52.188],[-56.768,54.971],[-56.873,57.481],[-56.984,59.989]],PITS=[[-61.330,62.200,.6,.006,-.004,.64244],[-57.085,62.390,2.9,-.005,.006,.29847]],PITM={small:[1.15,.9],stack:[.35,.12]};
+function pitTyres(phone){ const X=[],z=k=>63+64*k+65536*255; PITR.forEach(([x,y],r)=>{ for(let p=0;p<4;p++){ const i=r*4+p,u=2*p; X.push([[x-.0124*u,.052,-(y+.2786*u),i*2.399%6.283,0,0,z(1),(i*.61803398875+.37)%1*.98+.01],PITM.small[phone?1:0],1]); } }); for(const [x,y,a,u,v,rd] of PITS) X.push([[x,0,-y,a,u,v,z(2),rd],PITM.stack[phone?1:0],0]); return X; }
+export function tyreData(pk,phone){ const p=pk.f('ty_pos'),r=pk.f('ty_rot'),n=p.length/2,d=new Float32Array(n*8),rd=i=>((i*.61803398875)%1)*.98+.01,sz=new Float32Array(n); for(let i=0;i<n;i++) sz[i]=Math.max(TY[fr1(rd(i)*37.71+.13)*6|0][0],TY[fr1(rd(i)*37.71+.5442)*6|0][0]);
   const kk=pk.meta.belt_ring,F=fitBelt(pk),b=F.p,m=b.length/3/kk,Q=new Float32Array(m*2),last=new Uint8Array(m); { let r=0; for(const q of F.piece){ r+=q; last[r-1]=1; } } for(let i=0;i<m;i++){ Q[i*2]=b[(i*kk+kk-1)*3]; Q[i*2+1]=b[(i*kk+kk-1)*3+1]; } const oc=l=>{ const o=new Float32Array(n*2); for(let i=0;i<n;i++){ const h=rd(i),a=r[i*3+2],c=Math.cos(a),s=Math.sin(a),u=(fr1(h*13+l*.61)-.5)*.034,v=(fr1(h*91+l*.23)-.5)*.034; o[i*2]=p[i*2]+c*u+s*v; o[i*2+1]=p[i*2+1]+s*u-c*v; } return o; },c0=oc(0),c1=oc(1),nt=near2(p,n,.7),nb=near2(Q,m,.7);
   for(let i=0;i<n;i++){ const x=p[i*2],y=p[i*2+1]; let room=.31; nt(x,y,(j,e)=>{ if(j===i||e>.66) return; for(const c of [c0,c1]) room=Math.min(room,Math.max(.240,(Math.hypot(c[j*2]-c[i*2],c[j*2+1]-c[i*2+1])+.012)*sz[i]/(sz[i]+sz[j]))); }); let bd=9,bx=0,by=0; nb(x,y,(j)=>{ if(last[j]) return; for(let k=1;k<3;k++){ const u=(j*kk+kk-k)*3,v=u+kk*3,dx=b[v]-b[u],dy=b[v+1]-b[u+1],f=Math.max(0,Math.min(1,((x-b[u])*dx+(y-b[u+1])*dy)/(dx*dx+dy*dy+1e-9))),ex=b[u]+dx*f-x,ey=b[u+1]+dy*f-y,e=Math.hypot(ex,ey); if(e<bd){ bd=e; bx=ex; by=ey; } } }); let c=255,a=0; if(bd<.37){ a=Math.round(fr1(Math.atan2(by,bx)/6.283185307)*1024)%1024; c=Math.max(0,Math.min(250,Math.floor((bd-.2)/.0008))); }
-    d.set([x,0,-y,r[i*3+2],r[i*3],r[i*3+1],Math.floor((room-.235)/.075*63)+64*a+65536*c,rd(i)],i*8); } return {n,data:d}; }
+    d.set([x,0,-y,r[i*3+2],r[i*3],r[i*3+1],Math.floor((room-.235)/.075*63)+64*a+65536*c,rd(i)],i*8); } const X=pitTyres(phone),m_=n+X.length,D=new Float32Array(m_*8),mul=new Float32Array(m_).fill(1),from=new Uint8Array(m_).fill(1); D.set(d); X.forEach(([q,u,f],i)=>{ D.set(q,(n+i)*8); mul[n+i]=u; from[n+i]=f; }); return {n:m_,data:D,mul,from}; }
 // the belt lies flat on every tyre and gives way between two of them: moves the points of p (stride st: x, y, ...) up to 34 mm towards the tyres
 export function wave(pk,p,st){ const s=pk.f('ty_pos'),n=s.length/2,nt=near2(s,n,.7); for(let i=0;i<p.length;i+=st){ const x=p[i],y=p[i+1]; let a=-1,b=-1,da=9,db=9; nt(x,y,(j,e)=>{ if(e<da){ b=a; db=da; a=j; da=e; } else if(e<db){ b=j; db=e; } }); if(da>.46||db>.66) continue; let tx=s[b*2]-s[a*2],ty=s[b*2+1]-s[a*2+1]; const L=Math.hypot(tx,ty); if(L<.35||L>.8) continue; tx/=L; ty/=L; const u=(x-s[a*2])*tx+(y-s[a*2+1])*ty,k=.034*Math.max(0,Math.min(1,(u-FLAT)/(L/2-FLAT))); let nx=s[a*2]+tx*u-x,ny=s[a*2+1]+ty*u-y; const l=Math.hypot(nx,ny)||1; p[i]+=nx/l*k; p[i+1]+=ny/l*k; } }
 const FLAT=.095;
@@ -145,19 +163,26 @@ uniform vec4 uPr[TK*6];
 in vec3 position; in float aT; in vec4 iA,iB; out vec3 vP,vN,vT; out vec4 vA; out vec2 vL; flat out vec3 vR;
 ${DENT}mat3 rotY(float a){ float c=cos(a),s=sin(a); return mat3(c,0.,-s,0.,1.,0.,s,0.,c); }
 void tyre(out vec3 P,out vec3 N){ float rd=RD_,lay=position.y; vec2 h0=fract(rd*vec2(37.71,91.17)+.13),h1=fract(rd*vec2(37.71,91.17)+vec2(.5442,.8621)); int s0=int(h0.x*6.),s1=int(h1.x*6.),s=lay>.5?s1:s0; float f0=(.955+.08*h0.y),f1=(.965+.08*h1.y),fw=lay>.5?f1:f0,w0=uPr[s0*TK+1].w*f0,H=w0+uPr[s1*TK+1].w*f1;
-  float room=.235+.075*mod(iB.z,64.)/63.,ba=mod(floor(iB.z/64.),1024.)*.006135923,bc=floor(iB.z/65536.),bd=bc>254.?9.:.2+bc*.0008; int i=int(aT+.5),a=i-1,b=i+1;
+  float room=.235+.075*mod(iB.z,64.)/63.,ba=mod(floor(iB.z/64.),1024.)*.006135923,bc=floor(iB.z/65536.),bd=bc>254.?9.:.2+bc*.0008,kd=bc>254.?mod(floor(iB.z/64.),1024.):0.; bool sm=kd==1.; int i=int(aT+.5),a=i-1,b=i+1;
 #ifdef TCLOSED
   if(a<0) a=TK-2; if(b>TK-1) b=1;
 #else
   a=max(a,0); b=min(b,TK-1);
 #endif
-  vec4 p=uPr[s*TK+i],pa=uPr[s*TK+a],pb=uPr[s*TK+b]; vec3 S=vec3(uPr[s*TK].w,uPr[s*TK+1].w,uPr[s*TK+2].w); float Ro=min(S.x*(.985+.03*fract(rd*53.+lay*.37)),room),k=(Ro-S.z)/(S.x-S.z),r=S.z+(p.x-S.z)*k; vec2 tg=vec2((pb.x-pa.x)*k,(max(pb.y,0.)-max(pa.y,0.))*fw),nn=normalize(vec2(tg.y,-tg.x));
+  vec4 p=uPr[s*TK+i],pa=uPr[s*TK+a],pb=uPr[s*TK+b]; vec3 S=vec3(uPr[s*TK].w,uPr[s*TK+1].w,uPr[s*TK+2].w); float ri=S.z,Ro=min(S.x*(.985+.03*fract(rd*53.+lay*.37)),room);
+  if(kd>.5){ ri=sm?.066:.2286; Ro=(sm?.1345:.345)*(.985+.03*fract(rd*53.+lay*.37)); H=sm?.135:.673; fw=(sm?.131+.008*fract(rd*29.+lay*.7):.347)/S.y; w0=sm?.003:.329; }      // the pits: a kart tyre with its small hole, a wide one of 18 inches
+  float k=(Ro-ri)/(S.x-S.z),r=ri+(p.x-S.z)*k; vec2 tg=vec2((pb.x-pa.x)*k,(max(pb.y,0.)-max(pa.y,0.))*fw),nn=normalize(vec2(tg.y,-tg.x));
   float y=p.y<0.?0.:p.y*fw+(lay>.5?w0-.003:0.),t=atan(-position.z,position.x),sq=fract(rd*17.+lay*.43); r*=1.+(.021*cos(2.*(t-rd*37.)-lay*2.1)+.010*cos(3.*(t-rd*71.)+lay))*(.4+1.5*sq*sq*sq);
-  vec3 q=vec3(position.x*r,y,position.z*r); vec2 o=vec2(fract(rd*13.+lay*.61)-.5,fract(rd*91.+lay*.23)-.5)*.034; q.xz+=o; q.y+=(q.x*(fract(rd*131.+lay*.5)-.5)+q.z*(fract(rd*17.3+lay*.7)-.5))*(lay>.5&&fract(rd*211.)<.16?.18:.070);
-  mat3 R=rotY(iA.w); P=R*q; N=R*vec3(position.x*nn.x,nn.y,position.z*nn.x); vT=R*vec3(-position.z,0.,position.x);
+  vec3 q=vec3(position.x*r,y,position.z*r); vec2 o=vec2(fract(rd*13.+lay*.61)-.5,fract(rd*91.+lay*.23)-.5)*(sm?.007:.034); q.xz+=o; q.y+=(q.x*(fract(rd*131.+lay*.5)-.5)+q.z*(fract(rd*17.3+lay*.7)-.5))*(sm?.11:lay>.5&&fract(rd*211.)<.16?.18:.070);
+  mat3 R=rotY(kd>.5?iA.w+lay*2.3:iA.w); P=R*q; N=R*vec3(position.x*nn.x,nn.y,position.z*nn.x); vT=R*vec3(-position.z,0.,position.x);
   if(bd<1.){ vec2 e=vec2(cos(ba),-sin(ba)); P.xz+=e*clamp(bd-Ro,0.,.030); P.xz-=e*max(0.,dot(P.xz,e)-bd+(p.z>3.05&&p.z<3.99?.019:.004)); }      // it touches the belt and is pressed flat by it
-  float pc=p.z,dz=max(0.,H-y),ao; if(pc>2.88||pc<.12){ ao=max(.02,.55*S.z*S.z/(S.z*S.z+(dz+.02)*(dz+.02)*2.2)); if(pc>3.05) ao*=.35; } else if(pc>1.95) ao=lay>.5?1.:.20; else if(pc<1.05&&p.y>=0.) ao=lay>.5?.12:.10; else ao=max(.10,.62-dz*1.25);
-  vA=vec4(ao,pc,lay,y); vL=vec2(position.x,position.z); vR=vec3(rd,fract(rd*vec2(113.7,71.3)+lay*vec2(.3819,.7071)));
+  float pc=p.z,dz=max(0.,H-y),ao; if(pc>2.88||pc<.12){ ao=max(.02,.55*ri*ri/(ri*ri+(dz+.02)*(dz+.02)*2.2)); if(pc>3.05) ao*=.35; } else if(pc>1.95) ao=sm?.85:lay>.5?1.:.20; else if(pc<1.05&&p.y>=0.) ao=lay>.5?.12:.10; else ao=sm?max(.10,.34-dz*1.8):kd>.5?.60-dz*.36:max(.10,.62-dz*1.25);
+  vA=vec4(ao,pc,lay,sm?y+.07:y); vL=vec2(position.x,position.z); vR=vec3(rd,fract(rd*vec2(113.7,71.3)+lay*vec2(.3819,.7071)));
+#if TK==5
+  if(sm) P.xz+=step(P.z,0.)*vec2(-.0124,-.2786);      // far away one ring drawn long stands for the two
+#else
+  if(sm) P.xz+=lay*vec2(-.0124,-.2786);
+#endif
   P.y+=P.x*iB.x+P.z*iB.y; vec3 dn=dent(iA.xyz+vec3(0.,.2,0.),.35); P.y+=dot(P.xz,dn.xz)*.5; P+=iA.xyz+dn; }
 `;
 export const TYREF=`uniform sampler2D tC2,tTy; in vec3 vP,vN,vT; in vec4 vA; in vec2 vL; flat in vec3 vR;

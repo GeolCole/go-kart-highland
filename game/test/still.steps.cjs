@@ -1,6 +1,7 @@
 // While the kart stands, the picture out of the own head does not turn by itself (only for something: the way out, the marshal who waves).  env VIEW=eye|bare or TWO=1 (left eye, right bare); Q='q=low&grey=1'
 module.exports = async (p, T) => {
   const V = process.env, E = (s) => p.evaluate(s), { ok, log } = T, TWO = !!V.TWO, view = V.VIEW || 'eye', MAX = 2;
+  await E('window.__game.cfg.lookIn = 1; window.__game.cfg.head = 1; null');      // somebody who has switched on that the head turns and leans; with the start values the picture is still anyway
   // one line per place, view and direction in which he looks for a reason: largest turn from the smallest to the largest value, without the first 2.5 s after a change
   await E(`window.R0 = {}; window.L0 = {}; window.note = (id, key, st, c, aim, dt) => { const w = L0[id] ||= {}, k = key + ' ' + c.view + ' ' + Math.round((aim || 0) * 57.3), deg = 57.296; if (Math.abs(st.v) > .05 || c.over || c.gl || !/^(eye|bare)$/.test(c.view)) { w.k = ''; return; } if (w.k !== k) { w.k = k; w.t = 0; } if ((w.t += dt) < 2.5) return;
       const a = Math.atan2(Math.sin(c.p.yaw - st.h), Math.cos(c.p.yaw - st.h)) * deg, q = R0[key + ' ' + c.view] ||= { s: 0, d: 0, n: {} }, o = q.n[Math.round((aim || 0) * 57.3)] ||= [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]; q.s += dt; [a, c.p.pitch * deg, c.p.roll * deg].forEach((x, i) => { o[2 * i] = Math.min(o[2 * i], x); o[2 * i + 1] = Math.max(o[2 * i + 1], x); q.d = Math.max(q.d, o[2 * i + 1] - o[2 * i]); }); };

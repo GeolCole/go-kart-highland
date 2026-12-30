@@ -72,7 +72,7 @@ export class Garage {
   // digits one after the other: 2, then 7 within two seconds = 27
   digit(n) { const t = this.clock || 0, b = t - (this.tD || -9) < 2 ? this.a.number * 10 + n : n; this.tD = t; const v = b >= 1 && b <= 99 ? b : n; if (v) this.set({ number: v }); }
 
-  // ---------------------------------------------------------------- the page (plug points of ui.js / main.js, see NOTES.md)
+  // ---------------------------------------------------------------- the page (plug points of ui.js / main.js)
   page() { return { title: 'Kart and look', head: () => this.head(), items: () => this.items(), html: () => '<div class="gpal"></div>', foot: () => this.foot(), scrim: 'pit', cls: 'garage', open: () => this.open(), close: () => this.close() }; }
   open() { this.g.hooks.home && this.g.hooks.home(); this.on = true; this.key = ''; this.fresh = 1; this.az = this.el = this.ph = this.go = this.hand = 0; style(); this.ears(); this.show(); }
   close() { this.on = false; this.show(); if (this.g.cams.over === this.over) this.g.cams.over = null; if (this.dirty) { this.dirty = false; this.g.hooks.save(); } }

@@ -1,6 +1,6 @@
 // Invented steering wheels for the tests. Names and layouts are the ones that browsers are said to report; no real wheel was available here.
 const btn = (n) => Array.from({ length: n }, () => ({ pressed: false, touched: false, value: 0 }));
-// One invented wheel for every mode of the wheels that matter most (T248, T300 RS, TX, G29, G920, G923). [S] = numbers, axes and rest of the pedals come from a public source (NOTES.md), [A] = assumed.
+// One invented wheel for every mode of the wheels that matter most (T248, T300 RS, TX, G29, G920, G923). [S] = numbers, axes and rest of the pedals come from a public source (SDL, the Linux drivers, Oversteer, a driver database), [A] = assumed.
 // On Windows the browser takes axis number = usage of the axis - 0x30 (X 0, Y 1, Z 2, Rx 3, Ry 4, Rz 5, slider 6, dial 7, cross 9), 0 until the first report, and leaves the cross at rest beyond 1.
 const TM = { na: 10, steer: 0, thr: [5, 1, -1], brk: [1, 1, -1], more: { 6: 1 }, hat: [9, 1.2857], b: { A: 5, MENU: 9, Y: 3 } };      // Thrustmaster: throttle Rz, brake Y, clutch slider, released = +1
 const LG = { na: 10, nb: 25, deg: 900, bits: 16, steer: 0, thr: [2, 1, -1], brk: [5, 1, -1], more: { 1: 1 }, hat: [9, 1.2857], b: { A: 0, MENU: 9, Y: 3 } };      // G29, G923 for PlayStation: throttle Z, brake Rz, clutch Y

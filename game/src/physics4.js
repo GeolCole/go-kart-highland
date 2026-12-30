@@ -1,4 +1,4 @@
-// Kart dynamics with four single tyres. Same exports, same Kart, same fields as physics.js (see NOTES.md, section PHYSICS4); everything new is an addition.
+// Kart dynamics with four single tyres. Same exports, same Kart, same fields as physics.js; everything new is an addition.
 //
 //   loads     no suspension: weight, forward and sideways load transfer, the frame as a torsion bar between the axles, and the kart's own trick: caster and kingpin
 //             lift the frame when the front wheels are turned, the inside rear wheel gets light. Without lock it stays down and the solid axle pushes straight on.
@@ -50,7 +50,7 @@ export const P4 = {
 export const PEAK = P4.pF;                       // slip angle at which a front tyre pulls hardest (rad)
 
 // ------------------------------------------------------------------ rain. opt.wet or k.wet = 0 (dry) .. 1 (wet through), may change while driving. None of this is measured on these karts (the video is dry):
-// "given" = range handed over by the lead, middle taken; "estimate" = simple physics written beside it; "assumption" = my judgement, change it here if the client says it feels wrong
+// "given" = middle of a range assumed beforehand; "estimate" = simple physics written beside it; "assumption" = a judgement, change it here if it feels wrong
 export const WET = {
   mu: .56,                   // peak friction on wet smooth concrete, share of dry. Given: .50 to .62
   c: 1.28,                   // curve shape instead of 1.5: once it slides, a wet tyre keeps 97 % of its peak instead of about 90 %. Given in words (sliding falls less far below the peak)
@@ -68,7 +68,7 @@ export const WET = {
   push: .5 * 1000 * .16 * .7 // N per (m/s)2 and metre of depth for one wheel: half of water density x tyre width x .7. Estimate
 };
 // The state of the ground wheel by wheel: k.road = a Ground (src/ground.js) or anything with dry, pool and wheel(x, y, out). Film, hollows and snow under every single wheel, all of it as share of the dry grip in the same place, never more than 1.
-// Without a road, or while it is dry, nothing of this is worked out and every number stays what it was. "given" = WEATHER.md, section 3 (assumptions of the team, nothing of it is measured)
+// Without a road, or while it is dry, nothing of this is worked out and every number stays what it was. "given" = assumed beforehand, nothing of it is measured
 export const ROAD = {
   soak: .10,                 // dark concrete whose film has gone. Given: .90 left
   f1: .48, f2: .16, full: .4,  // film of u x .4 mm takes f1 u - f2 u2: .1 mm leaves .79, .2 mm .70, .4 mm and more .58. Given: .80, .70, .58
@@ -402,7 +402,7 @@ export class Kart {
 }
 
 // ------------------------------------------------------------------ wheel angle that keeps this kart on the plan line: the plan's own angle comes from the single-track model, this is the difference, learned by
-// driving the line (work/phys4/ilc.mjs), one value per metre, 0.1 mrad. For everything that steers by the plan (demo, ghost, simulated person); must be learned again when P4 changes
+// driving the line (tools/learn_steer.mjs), one value per metre, 0.1 mrad. For everything that steers by the plan (demo, ghost, simulated person); must be learned again when P4 changes
 const DSTEER = [0, -1, -1, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -2, -2, -3, -4, -5, -8, -10, -14, -21, -34, -53, -79, -111, -146, -179, -210, -238, -259, -267, -264, -254, -238, -218, -196, -176, -161, -154, -154, -161, -168, -171, -173, -178, -189, -204, -216, -224, -229, -231, -227, -218, -207, -195, -181, -163, -141, -115, -89, -66, -46, -29, -17, -11, -10, -12, -15, -15, -13, -8, -3, 2, 7, 11, 16, 22, 34, 52, 74, 99, 124, 149, 175, 199, 219, 228, 218, 187, 144, 104, 75, 54, 36, 19, 7, 1, -1, -1, 0, 0, 0, 2, 10, 34, 80, 147, 218, 273, 305, 310, 292, 257, 210, 156, 103, 56, 20, -3, -17, -24, -25, -23, -18, -13, -7, -3, 1, 4, 6, 7, 7, 7, 7, 6, 6, 5, 4, 2, 1, 1, 1, 3, 4, 6, 8, 10, 13, 15, 14, 9, 3, -3, -8, -10, -11, -12, -15, -22, -33, -49, -73, -105, -138, -169, -195, -215, -222, -214, -192, -161, -122, -79, -38, -4, 23, 40, 52, 59, 67, 77, 94, 112, 121, 107, 75, 38, 14, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -6, -20, -54, -114, -198, -288, -365, -410, -418, -393, -346, -287, -223, -159, -102, -58, -25, -3, 11, 17, 17, 13, 8, 3, -2, -6, -9, -10, -10, -9, -7, -5, -3, -1, 1, 2, 4, 4, 5, 5, 5, 5, 5, 5, 6, 8, 10, 12, 13, 15, 22, 40, 64, 80, 76, 55, 30, 12, 3, 0, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 2, 9, 31, 75, 140, 216, 286, 333, 347, 329, 286, 232, 173, 111, 54, 7, -24, -39, -43, -40, -33, -24, -15, -6, 0, 5, 8, 9, 9, 8, 7, 5, 3, 1, -1, -2, -3, -3, -3, -3, -3, -3, -2, -2, -1, -1, -1, -1, -1, -1, -2, -3, -5, -8, -12, -15, -20, -29, -43, -58, -66, -61, -43, -21, -3, 6, 8, 6, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0, -1, -5, -20, -58, -123, -210, -298, -361, -382, -362, -306, -228, -139, -54, 15, 67, 109, 151, 195, 240, 280, 308, 321, 323, 315, 301, 279, 246, 201, 144, 80, 16, -43, -99, -158, -219, -273, -311, -332, -340, -335, -320, -296, -264, -223, -178, -132, -90, -51, -18, 5, 17, 20, 17, 11, 3, -4, -10, -14, -16, -16, -14, -12, -9, -6, -3, 0, 2, 3, 4, 4, 5, 4, 4, 3, 2, 1, -1, -2, -3, -3, -2, 0, 1, 1, 1, 2, 3, 4, 4, 5, 5, 6, 7, 7, 7, 5, 3, 2, 0, -1, -3, -5, -6, -7, -8, -8, -8, -8, -8, -10, -14, -20, -23, -23, -20, -17, -13, -9, -6, -4, -1, 2, 3, 3, 3, 4, 6, 6, 6, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 2, 3, 3, 3, 3, 1, 0, -2, -3, -4, -4, -5, -6, -8, -9, -11, -14, -18, -21, -19, -12, -2, 7, 14, 24, 38, 60, 90, 127, 170, 212, 250, 279, 298, 305, 299, 275, 225, 151, 75, 22, -3, -10, -10, -7, -4, -3, -2, -2, -2, -5, -16, -37, -70, -114, -162, -207, -248, -279, -297, -294, -273, -239, -201, -161, -120, -80, -45, -17, 3, 14, 18, 17, 12, 6, 0, -4, -7, -9, -10, -9, -8, -6, -4, -2, -1];
 export const planSteer = (s) => { const n = DSTEER.length, q = s / planLen * n, i0 = Math.floor(q), u = q - i0, i = ((i0 % n) + n) % n; return planAt(plan.steer, s) + (DSTEER[i] + (DSTEER[(i + 1) % n] - DSTEER[i]) * u) * 1e-4; };
 

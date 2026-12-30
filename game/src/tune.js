@@ -19,11 +19,12 @@ export function guessPhone({ gpu = '', w = 0, h = 0, dpr = 3, ios = false, memor
   if (memory && memory <= 3) g = 0; else if (memory && memory <= 4) g = Math.min(g, 1);
   return g;
 }
-// what the browser says about the graphics card -> { name, own }: a name a person knows from the box of the computer. own = false: graphics built into the processor, a laptop may have a stronger card beside it that Windows does not give to the browser by itself
+// what the browser says about the graphics card -> { name, own }: a name a person knows (Firefox tells only one of a kind: "or similar"). own = false: graphics built into the processor, a laptop may have a stronger card beside it that Windows does not give to the browser by itself
 export function cardName(gpu = '') {
-  let s = String(gpu).replace(/,? or similar$/i, ''), m = /^ANGLE \((.*)\)$/.exec(s.trim()); if (m) { const a = m[1].split(', '); s = a.length > 1 ? a[1] : a[0]; }
-  s = s.replace(/^ANGLE Metal Renderer: /i, '').replace(/\((?:R|TM|C)\)/gi, '').replace(/\(0x[0-9a-f]+\)/gi, '').replace(/\s*(?:Direct3D|D3D|OpenGL|Vulkan)[\d ].*$/i, '').replace(/\/(?:PCIe|SSE2).*$/i, '').replace(/^(?:Mesa\s+)/i, '').replace(/ (?:Generation|Laptop GPU|Mobile)\b/gi, '').replace(/^(Intel .*\S) Graphics$/, '$1').replace(/\s+/g, ' ').trim();
-  const own = !/intel|\buhd\b|iris|radeon(?:\(tm\)|™)? (?:vega \d+ )?graphics|vega \d+ graphics|swiftshader|llvmpipe|basic render|software/i.test(s) || /\barc\b.*\b[ab]\d{3}/i.test(s); return { name: s.slice(0, 32), own };
+  const like = /,? or similar$/i; let s = String(gpu).replace(like, ''), m = /^ANGLE \((.*)\)$/.exec(s.trim()); if (m) { const a = m[1].split(', '); s = a.length > 1 ? a[1] : a[0]; }
+  s = s.replace(/^ANGLE Metal Renderer: /i, '').replace(/\((?:R|TM|C)\)/gi, '').replace(/\(0x[0-9a-f]+\)/gi, '').replace(/\s*(?:Direct3D|D3D|OpenGL|Vulkan)[\d ].*$/i, '').replace(/\/(?:PCIe|SSE2).*$/i, '').replace(/^(?:Mesa\s+)/i, '').replace(/\s+/g, ' ').trim();
+  // built in: Intel except its Arc cards (A380, B580; Arc 140V and B390 sit in the processor), Radeon Graphics, Vega 8 Graphics, R7 Graphics, 780M. Radeon RX 6700M, RX Vega 56 and R7 M370 are cards of their own
+  const own = !/intel|\buhd\b|iris|\bradeon™? (?:(?:rx )?vega (?:\d+ )?|r\d )?graphics|vega \d+ graphics|\bradeon™? (?:6[1-8]|7[4-8]|8[4-9])0m\b|swiftshader|llvmpipe|basic render|software/i.test(s) || /\barc\b.*\b(?:a\d{3}|b[5-7]\d\d|pro)/i.test(s); return { name: s.slice(0, 48) + (s && like.test(gpu) ? ' or similar' : ''), own };
 }
 export class Tune {
   // o.phone; o.level() and o.set(name): the level of the graphics; o.size(): the size has changed; o.key: this device; o.mem: what was kept last time; o.save(mem); o.guess: first level of a phone; o.tired(): even the smallest picture is slow

@@ -1,4 +1,4 @@
-// Weather and time of day: one truth for picture, sound, physics and network (WEATHER.md, sections 1 and 12). Pure JS, no DOM, runs in node.
+// Weather and time of day: one truth for picture, sound, physics and network. Pure JS, no DOM, runs in node.
 //
 //   const w = new Weather({ seed: 7, weather: 'dynamic', time: 'dynamic' }), o = w.at(t);        t = seconds since this weather began. The same object o comes back every time: read it, do not keep it
 //
@@ -43,7 +43,7 @@ export const sunPower = (el) => { if (el <= 0) return 0; const x = sn(el); retur
 // locked times: az, el, second of the day (for the temperature). The mountains stand 4 to 6 degrees high in the east and in the west: at 5.5 the sun is just clear of them
 const U = SHORT.when, LOCKT = { sunrise: [azOf(-hourOf(5.5)), 5.5, U(5.5, 45, 155)], morning: [azOf(-hourOf(20)), 20, U(20, 100, 250)], noon: [azOf(14), elOf(14), 270], evening: [254, 17, SHORT.T0], sunset: [azOf(hourOf(5.5)), 5.5, U(5.5, 355, 530)], dusk: [azOf(hourOf(-3)), -3, 552], night: [azOf(172), elReal(172), 630] };
 
-// ================================================================ skies. cover, dens, type, high, base as in WEATHER.md; open = how free the sky is where the sun stands (the picture keeps a gap there), gust = wind at the ground
+// ================================================================ skies. cover = share of the sky with clouds, dens = how dark they are, type = their kind (0 single heaps, .5 broken sheets, 1 one closed layer), high = thin streaks high up, base = height of their lower edge (m); open = how free the sky is where the sun stands (the picture keeps a gap there), gust = wind at the ground
 const CH = 9;                                                                         // cover dens type high base open gust rain snow
 export const SKIES = {
   clear: [.06, .35, 0, .35, 1700, 1, .12], few: [.24, .45, .05, .30, 1500, .92, .18], broken: [.55, .60, .35, .15, 1250, .62, .28], grey: [.93, .70, .78, 0, 1000, .06, .28],

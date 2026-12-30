@@ -1,4 +1,4 @@
-// The living sky: air, clouds, their shadows, and the light they leave for everything else (WEATHER.md, section 4). Owner: SKY
+// The living sky: air, clouds, their shadows, and the light they leave for everything else
 //
 //   const sky = makeSky({ THREE, renderer, FT, profile, weather })   weather = the Weather object itself, so that a front can be seen coming (sky.weather can be changed later)
 //                                                                      profile: 'phoneLow' | 'phoneMed' | 'phoneHigh' | 'pc'
@@ -12,7 +12,7 @@
 //
 //   Numbers (the same objects all the time, new values every frame, all smooth):
 //     sky.sunDir  Vector3  towards the light, three.js axes           sky.sunE  Vector3  sun on a white surface facing it, without clouds, like uSunE
-//     sky.sh      9 x Vector3, like uSH (the art director's tint is in it already)
+//     sky.sh      9 x Vector3, like uSH (the tint that world.js gives it is in it already)
 //     sky.env, sky.envMip   reflection cube with rough levels, like tEnv / uEnvMip (null until setLand() or finish())
 //     sky.tint    vec3     colour of the light (sun + sky on flat ground, largest part = 1): the last pass measures against it how pure a paint is
 //     sky.sunHere 0..1     share of the sun at the camera, through the clouds and over the mountains (glare, exposure)         sky.ev   how much brighter the scene is than today's evening, in stops; sky.expo = what to add to the exposure (dusk stays darker than day); sky.toe = how much the eye sees into dark places then (0 by day)

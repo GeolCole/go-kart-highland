@@ -51,7 +51,7 @@ export class Guide {
   // the colours of the plan, for nobody's speed
   plain(s) { if (this.on) this.fresh(); let j = this.clear(); s = mod(s); for (const a of ACT) { if (this.snap && a.kind === 'half') continue; const f = mod(a.full - s), l = f - (a.full - a.lift), b = a.on !== undefined; if (l > FAR + 2 || j >= NZ) continue; this.put(j++, l, f, b ? f - (a.full - a.on) : NONE, b ? f - (a.full - a.off) : NONE, 1, 1, 1, b ? 1 : 0); } return this; }
 
-  // st = state of the kart in this picture (CONTRACT.md); aid = level of the steering help, 0 = none; st.snap = the throttle knows only on and off
+  // st = state of the kart in this picture (fields: blank() in game.js); aid = level of the steering help, 0 = none; st.snap = the throttle knows only on and off
   update(st, aid = 0) {
     this.snap = !!st.snap; const q = base(), Z = this.snap ? q.Z1 : q.Z, s = mod(st.s || 0), v = Math.max(st.v, 0), sp = Math.hypot(st.vx, st.vy); let dt = st.t - this.t;
     // put somewhere else (round arrow, restart, marshal): further away than the kart can have driven since the last picture

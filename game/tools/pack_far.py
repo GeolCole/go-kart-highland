@@ -49,7 +49,7 @@ for n in ('BG_Buildings','BG_CircuitWalls','BG_OvalFence','BG_Kerbs','BG_PolesHu
         nl=len(c); nt=len(t); 
         if nl==nt*3: col=c[:,:3].reshape(-1,3,3).mean(1)
         elif nl==nt*2: col=np.repeat(c[:,:3].reshape(-1,4,3).mean(1),2,0)
-        elif nl==len(v): col=c[t[:,0],:3]      # one corner per point: mixed three-, four- and many-sided faces are no problem then (found by STRUCTURES)
+        elif nl==len(v): col=c[t[:,0],:3]      # one corner per point: mixed three-, four- and many-sided faces are no problem then
         else: col=np.tile(c[:,:3].mean(0),(nt,1)); print('  mixed polygons in',n,nl,nt)
     if n in HARD: 
         kk=np.where(mi==2,4,np.where(mi==1,5,1)) if n=='BG_Buildings' else None; add(v,t,col,mi,HARD[n]); 

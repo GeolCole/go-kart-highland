@@ -1,2 +1,16 @@
 node_modules/
 .wrangler/
+
+# made by game/build/restore.mjs and game/build/build.mjs
+/game/assets/
+/game/dist/
+/game/build/restored.txt
+/game/build/version.txt
+/game/build/podium_small.mp4
+/game/build/phone/tex/
+/game/build/start/art_*
+/game/build/web/*.png
+/game/build/web/favicon.ico
+# made by game/tools/
+track_export.json
+struct.obj

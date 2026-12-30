@@ -1,5 +1,5 @@
-// The boxes of the starting grid as light on the ground (race day, RACEDAY.md). The own one is a bright field with its number, a low curtain of light around it and a sign above it that can be read from far away; the others are only thin lines.
-// Two draw calls, and none while nobody looks for his box. First version, GUIDE owns the look.
+// The boxes of the starting grid as light on the ground (race day, rules: raceday.js). The own one is a bright field with its number, a low curtain of light around it and a sign above it that can be read from far away; the others are only thin lines.
+// Two draw calls, and none while nobody looks for his box.
 import { HEAD, VHEAD, LIGHT } from './gfx/glsl.js';
 import { B, M, DS } from './lines.js';
 import { slot, NOSE } from './raceday.js';

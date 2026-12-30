@@ -83,7 +83,7 @@ export class Help {
   }
   point(s) { this.tipU = performance.now() + s * 1000; }      // somebody hits the tyres again and again: a word at the button itself, for s seconds
   sw(drive, run) {
-    const g = this.g, d = g.input.device, T = d === 'touch', pit = g.ui.page === 'pit', tc = g.touch, on = (pit || drive && (!T || !tc || tc.vis)) && (T || d === 'key'), q = T && !pit && tc && tc.th.L ? tc.th.L.icons[3] : null, hot = run && (this.as.act > .35 || this.as.sl > .4), now = performance.now(); if (hot) this.hot = now; const amber = run && now - (this.hot || -9e9) < 450;
+    const g = this.g, d = g.input.device, T = d === 'touch', pit = g.ui.page === 'pit', tc = g.touch, on = (pit || drive && !(g.cams && g.cams.gl) && (!T || !tc || tc.vis)) && (T || d === 'key'), q = T && !pit && tc && tc.th.L ? tc.th.L.icons[3] : null, hot = run && (this.as.act > .35 || this.as.sl > .4), now = performance.now(); if (hot) this.hot = now; const amber = run && now - (this.hot || -9e9) < 450;
     const k = `hbt${T ? ' t' : ' k'}${on ? ' on' : ''}${pit ? ' pit' : ''}${this.lv ? ' y' : ''}${amber ? ' a' : ''}${drive && !this.lv && now < (this.tipU || 0) ? ' tip' : ''}`, p = q ? [q.x, q.y, q.w, q.h].join() : ''; if (k === this.bk && p === this.bp) return; if (this.bk !== k) { this.bt.className = k; this.bt.lastChild.textContent = amber && !T ? 'Help is braking' : `Help ${this.lv ? 'on' : 'off'}`; } this.bk = k;
     if (p !== this.bp) { const s = this.bt.style; for (const [a, b] of [['left', q && q.x], ['top', q && q.y], ['width', q && q.w], ['height', q && q.h]]) s[a] = q ? b + 'px' : ''; s.right = q ? 'auto' : ''; this.bp = p; }
   }

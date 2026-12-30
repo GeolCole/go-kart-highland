@@ -33,4 +33,7 @@ if (!only || only === '5') { // a race over the network: two computers, every on
 if (!only || only === '6') { // a person joins and leaves
   const r = new Race({ karts: makeField({ count: 12, level: 'mixed', seed: 3 }), laps: 2, seed: 3 }); run(r, 20); const v0 = r.karts[4].kart.v; const p = person('X', 'club', 8, { i: 4 }); p.race = r; r.setKind(4, 'human', { drive: p.drive, name: 'X' }); run(r, 32); const v1 = r.karts[4].kart.v; r.setKind(4, 'ai'); run(r, 44); ok(v0 > 2 && v1 > 2 && r.karts[4].kart.v > 2, 'computer driver -> person -> computer driver while driving'); 
 }
+if (!only || only === '7') { // one computer driver alone, and karts that are no obstacle for each other
+  for (const [n, contact] of [[1, true], [4, false]]) { const r = new Race({ karts: makeField({ count: n, level: 'club', seed: 5 }), laps: 2, seed: 5, contact }); run(r, 20); ok([...r.S].every(s => s > 60), `${n} computer driver${n > 1 ? 's' : ''}, contact ${contact}: ${[...r.S].map(s => s.toFixed(0)).join(' ')} m after 20 s`); }
+}
 process.exit(bad ? 1 : 0);
