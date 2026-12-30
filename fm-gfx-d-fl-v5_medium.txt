@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d-fl-v5_medium 125 s 3079307
+exit 0 seconds 126 cores 4
