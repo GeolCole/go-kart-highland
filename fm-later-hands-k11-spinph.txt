@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k11-spinph 105 s 2478052
+exit 0 seconds 105 cores 4
