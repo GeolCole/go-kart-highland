@@ -1,0 +1,2 @@
+frame 0 farm fm-look-r4b-lapeye 230 s 4890999
+exit 0 seconds 230 cores 4
