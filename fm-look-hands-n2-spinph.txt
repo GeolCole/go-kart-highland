@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n2-spinph 79 s 2506715
+exit 0 seconds 79 cores 4
