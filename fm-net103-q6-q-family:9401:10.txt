@@ -1,0 +1,2 @@
+frame 0 farm fm-net103-q6-q-family:9401:10 1243 s 2608
+exit 0 seconds 1243 cores 4
