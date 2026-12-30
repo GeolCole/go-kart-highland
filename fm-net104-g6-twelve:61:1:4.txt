@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g6-twelve:61:1:4 604 s 1723
+exit 0 seconds 604 cores 4
