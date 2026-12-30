@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-l-sj-b_high_eye_few 260 s 5892256
+exit 0 seconds 260 cores 4
