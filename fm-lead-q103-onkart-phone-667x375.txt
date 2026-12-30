@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-onkart-phone-667x375 45 s 785
+exit 0 seconds 45 cores 4
