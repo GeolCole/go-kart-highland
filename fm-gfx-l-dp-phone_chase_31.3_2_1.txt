@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-l-dp-phone_chase_31.3_2_1 42 s 19262620
+exit 0 seconds 42 cores 4
