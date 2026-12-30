@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-st1-q-wild:9788:1:1 180 s 5525
+exit 0 seconds 180 cores 4
