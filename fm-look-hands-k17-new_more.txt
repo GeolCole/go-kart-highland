@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-k17-new_more 168 s 3117901
+exit 0 seconds 168 cores 4
