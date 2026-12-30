@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-x104k-onkart-two-1600x900 36 s 596
+exit 0 seconds 36 cores 4
