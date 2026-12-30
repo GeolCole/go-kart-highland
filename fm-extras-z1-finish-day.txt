@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-z1-finish-day 433 s 4397657
+exit 0 seconds 433 cores 4
