@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-h-dt-low-windows 20 s 860
+exit 0 seconds 20 cores 4
