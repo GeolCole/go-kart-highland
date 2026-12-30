@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-j-du-phone-phone 13 s 1098
+exit 0 seconds 13 cores 4
