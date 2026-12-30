@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-an104-d3d-phoneLow 58 s 790
+exit 0 seconds 58 cores 4
