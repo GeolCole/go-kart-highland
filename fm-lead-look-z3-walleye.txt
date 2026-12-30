@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-look-z3-walleye 227 s 3869871
+exit 0 seconds 227 cores 4
