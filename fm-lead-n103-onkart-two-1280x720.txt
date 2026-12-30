@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-n103-onkart-two-1280x720 6 s 625
+exit 0 seconds 6 cores 4
