@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k6-wallph 77 s 2357318
+exit 0 seconds 77 cores 4
