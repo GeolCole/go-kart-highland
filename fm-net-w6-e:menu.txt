@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w6-e:menu 268 s 204370
+exit 0 seconds 268 cores 4
