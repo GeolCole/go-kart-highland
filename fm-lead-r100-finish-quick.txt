@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-finish-quick 372 s 4514298
+exit 0 seconds 372 cores 4
