@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-b104c-start-all-eye 383 s 1765
+exit 0 seconds 383 cores 4
