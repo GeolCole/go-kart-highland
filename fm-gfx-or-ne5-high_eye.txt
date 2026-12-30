@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-ne5-high_eye 45 s 311
+exit 0 seconds 45 cores 4
