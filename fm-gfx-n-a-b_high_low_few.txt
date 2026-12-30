@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-b_high_low_few 250 s 5650521
+exit 0 seconds 250 cores 4
