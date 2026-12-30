@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-lc4-phoneMed-eye 295 s 1334
+exit 0 seconds 295 cores 4
