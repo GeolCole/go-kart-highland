@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-d3d-phoneMed 71 s 777
+exit 0 seconds 71 cores 4
