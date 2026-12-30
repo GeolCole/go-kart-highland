@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100l-long-pad 104 s 90961
+exit 0 seconds 104 cores 4
