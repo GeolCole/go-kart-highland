@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-dc4-medium-windows 18 s 866
+exit 0 seconds 18 cores 4
