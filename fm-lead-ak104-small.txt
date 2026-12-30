@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ak104-small 217 s 2533723
+exit 0 seconds 217 cores 4
