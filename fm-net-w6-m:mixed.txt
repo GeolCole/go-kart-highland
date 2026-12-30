@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w6-m:mixed 251 s 1377
+exit 0 seconds 251 cores 4
