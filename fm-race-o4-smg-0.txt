@@ -1,0 +1,2 @@
+frame 0 farm fm-race-o4-smg-0 792 s 74699
+exit 0 seconds 792 cores 4
