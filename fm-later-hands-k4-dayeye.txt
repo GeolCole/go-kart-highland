@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k4-dayeye 844 s 6581669
+exit 0 seconds 844 cores 4
