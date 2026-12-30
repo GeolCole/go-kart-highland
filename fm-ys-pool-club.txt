@@ -1,0 +1,2 @@
+frame 0 farm fm-ys-pool-club 162 s 225401
+exit 0 seconds 162 cores 4
