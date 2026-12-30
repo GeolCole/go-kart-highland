@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-film 227 s 1504077
+exit 0 seconds 227 cores 4
