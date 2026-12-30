@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-a104t-onkart-phone-844x390 52 s 819
+exit 0 seconds 52 cores 4
