@@ -1,0 +1,2 @@
+frame 0 farm fm-net103-g4-flag6:9341:4 957 s 4023
+exit 0 seconds 957 cores 4
