@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-d3d-phoneMed 68 s 770
+exit 0 seconds 68 cores 4
