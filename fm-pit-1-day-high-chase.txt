@@ -1,0 +1,2 @@
+frame 0 farm fm-pit-1-day-high-chase 294 s 5703238
+exit 0 seconds 294 cores 4
