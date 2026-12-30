@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-e-ed-edge_medium_eye_11_6 70 s 7140901
+exit 0 seconds 70 cores 4
