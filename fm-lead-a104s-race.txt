@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-a104s-race 73 s 1571
+exit 0 seconds 73 cores 4
