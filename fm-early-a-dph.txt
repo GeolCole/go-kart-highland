@@ -1,0 +1,2 @@
+frame 0 farm fm-early-a-dph 308 s 2803248
+exit 0 seconds 308 cores 4
