@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-sm6-phoneMed 102 s 2629876
+exit 0 seconds 102 cores 4
