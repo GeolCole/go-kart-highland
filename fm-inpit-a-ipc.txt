@@ -1,0 +1,2 @@
+frame 0 farm fm-inpit-a-ipc 824 s 9486749
+exit 0 seconds 824 cores 4
