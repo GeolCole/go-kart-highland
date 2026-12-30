@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-family-phone 78 s 2249883
+exit 0 seconds 78 cores 4
