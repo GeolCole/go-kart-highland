@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-c-dt2-phoneLow-phone 12 s 1140
+exit 0 seconds 12 cores 4
