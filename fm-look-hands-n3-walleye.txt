@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n3-walleye 219 s 4187199
+exit 0 seconds 219 cores 4
