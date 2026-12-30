@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-look-z3-spineye 180 s 3793454
+exit 0 seconds 180 cores 4
