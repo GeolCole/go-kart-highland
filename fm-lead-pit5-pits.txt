@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-pit5-pits 138 s 6306578
+exit 0 seconds 138 cores 4
