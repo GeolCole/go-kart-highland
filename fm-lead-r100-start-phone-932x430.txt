@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-start-phone-932x430 304 s 4319548
+exit 0 seconds 304 cores 4
