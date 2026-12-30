@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104l-long-stick 121 s 97144
+exit 0 seconds 121 cores 4
