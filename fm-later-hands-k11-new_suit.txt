@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k11-new_suit 119 s 2368955
+exit 0 seconds 119 cores 4
