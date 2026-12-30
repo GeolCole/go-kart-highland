@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-fu7-high 224 s 2365198
+exit 0 seconds 224 cores 4
