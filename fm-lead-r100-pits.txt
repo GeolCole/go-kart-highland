@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-pits 152 s 6316516
+exit 0 seconds 152 cores 4
