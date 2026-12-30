@@ -1,0 +1,2 @@
+frame 0 farm fm-pit-2-day-high-eye 346 s 2601417
+exit 0 seconds 346 cores 4
