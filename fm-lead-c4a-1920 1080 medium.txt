@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-c4a-1920 1080 medium 0 s 308
+exit 0 seconds 0 cores 4
