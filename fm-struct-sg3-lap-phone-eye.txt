@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg3-lap-phone-eye 105 s 2872910
+exit 0 seconds 105 cores 4
