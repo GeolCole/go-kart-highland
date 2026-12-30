@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-e-ph-edge_phoneMed_eye_10_4 41 s 5268375
+exit 0 seconds 41 cores 4
