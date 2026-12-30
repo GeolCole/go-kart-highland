@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z103b-onkart-two-1600x900 6 s 589
+exit 0 seconds 6 cores 4
