@@ -1,0 +1,2 @@
+frame 0 farm fm-net103-q6-each2-sleep:5007:1 384 s 3951
+exit 0 seconds 384 cores 4
