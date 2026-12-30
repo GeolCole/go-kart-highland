@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-bx7-pc 1678 s 787
+exit 0 seconds 1678 cores 4
