@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k1b-lapeye 185 s 4815077
+exit 0 seconds 185 cores 4
