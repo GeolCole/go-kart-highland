@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-net 243 s 1800
+exit 0 seconds 243 cores 4
