@@ -1,0 +1,2 @@
+frame 0 farm fm-parity-shots1-8 94 s 1742013
+exit 0 seconds 94 cores 4
