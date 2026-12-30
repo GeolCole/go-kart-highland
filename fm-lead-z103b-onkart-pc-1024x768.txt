@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z103b-onkart-pc-1024x768 62 s 795
+exit 0 seconds 62 cores 4
