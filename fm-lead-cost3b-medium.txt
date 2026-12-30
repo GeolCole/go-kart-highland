@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-cost3b-medium 22 s 814
+exit 0 seconds 22 cores 4
