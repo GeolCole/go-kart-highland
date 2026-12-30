@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r103-still-bare 28 s 1116
+exit 0 seconds 28 cores 4
