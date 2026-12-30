@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-m-sh-rod-high_chase_31.3_2_1 71 s 20601541
+exit 0 seconds 71 cores 4
