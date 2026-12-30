@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cvm8-medium 67 s 1639
+exit 0 seconds 67 cores 4
