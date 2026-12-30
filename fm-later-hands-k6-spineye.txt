@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k6-spineye 202 s 3808528
+exit 0 seconds 202 cores 4
