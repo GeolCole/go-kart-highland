@@ -1,0 +1,2 @@
+frame 0 farm fm-early-b-spineye 198 s 3964944
+exit 0 seconds 199 cores 4
