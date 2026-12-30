@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103d-odd-idle 100 s 181186
+exit 0 seconds 100 cores 4
