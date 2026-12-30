@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-sq5-high_eye 84 s 2823169
+exit 0 seconds 84 cores 4
