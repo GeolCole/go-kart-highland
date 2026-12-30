@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-ds9-phone-phone 12 s 1095
+exit 0 seconds 12 cores 4
