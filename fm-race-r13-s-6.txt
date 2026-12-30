@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r13-s-6 154 s 5301
+exit 0 seconds 154 cores 4
