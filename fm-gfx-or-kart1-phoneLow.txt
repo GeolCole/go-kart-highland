@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-kart1-phoneLow 142 s 793025
+exit 0 seconds 142 cores 4
