@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d-bx-phone 755 s 794
+exit 0 seconds 755 cores 4
