@@ -1,0 +1,2 @@
+frame 0 farm fm-net103-g5-flag:9201:6 580 s 4509
+exit 0 seconds 580 cores 4
