@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-a104p-phone 135 s 3805474
+exit 0 seconds 135 cores 4
