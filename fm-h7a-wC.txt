@@ -1,0 +1,2 @@
+frame 0 farm fm-h7a-wC 82 s 2169543
+exit 0 seconds 82 cores 4
