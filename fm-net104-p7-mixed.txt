@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-p7-mixed 189 s 1192
+exit 0 seconds 189 cores 4
