@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-o5-small 92 s 889018
+exit 0 seconds 92 cores 4
