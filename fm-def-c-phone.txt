@@ -1,0 +1,2 @@
+frame 0 farm fm-def-c-phone 135 s 3940684
+exit 0 seconds 135 cores 4
