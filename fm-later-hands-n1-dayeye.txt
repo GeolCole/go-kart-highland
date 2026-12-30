@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-n1-dayeye 882 s 6650475
+exit 0 seconds 882 cores 4
