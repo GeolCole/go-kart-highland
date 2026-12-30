@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-v103c-phone 15 s 790
+exit 0 seconds 15 cores 4
