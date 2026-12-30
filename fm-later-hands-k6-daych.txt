@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k6-daych 915 s 7271387
+exit 0 seconds 915 cores 4
