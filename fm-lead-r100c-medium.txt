@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100c-medium 21 s 742
+exit 0 seconds 21 cores 4
