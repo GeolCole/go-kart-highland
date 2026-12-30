@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-f-ps-high_eye 210 s 7043318
+exit 0 seconds 210 cores 4
