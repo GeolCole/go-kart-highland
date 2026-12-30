@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-onkart-two-1280x720 7 s 588
+exit 0 seconds 7 cores 4
