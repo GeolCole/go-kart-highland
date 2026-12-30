@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-why2-loss-9-dead4000-5 4 s 1434
+exit 0 seconds 4 cores 4
