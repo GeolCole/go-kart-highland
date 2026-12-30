@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ad104-finish-quick 528 s 4568567
+exit 0 seconds 528 cores 4
