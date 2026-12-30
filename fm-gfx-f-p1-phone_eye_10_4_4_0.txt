@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-f-p1-phone_eye_10_4_4_0 51 s 4597992
+exit 0 seconds 51 cores 4
