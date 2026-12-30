@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-u3-a 36 s 2480
+exit 0 seconds 36 cores 4
