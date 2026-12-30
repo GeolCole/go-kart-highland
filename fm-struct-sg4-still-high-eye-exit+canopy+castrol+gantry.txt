@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg4-still-high-eye-exit+canopy+castrol+gantry 284 s 1510923
+exit 0 seconds 284 cores 4
