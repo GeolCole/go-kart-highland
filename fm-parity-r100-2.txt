@@ -1,0 +1,2 @@
+frame 0 farm fm-parity-r100-2 222 s 1828986
+exit 0 seconds 222 cores 4
