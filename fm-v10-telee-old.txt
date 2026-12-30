@@ -1,0 +1,2 @@
+frame 0 farm fm-v10-telee-old 144 s 2976272
+exit 0 seconds 144 cores 4
