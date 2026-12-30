@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-n103-race 68 s 1574
+exit 0 seconds 68 cores 4
