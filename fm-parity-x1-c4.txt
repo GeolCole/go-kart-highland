@@ -1,0 +1,2 @@
+frame 0 farm fm-parity-x1-c4 74 s 1060018
+exit 0 seconds 74 cores 4
