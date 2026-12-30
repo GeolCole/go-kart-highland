@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-bo104-black 244 s 1357
+exit 0 seconds 244 cores 4
