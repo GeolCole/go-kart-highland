@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-l-sh-C_phone_chase 351 s 21348552
+exit 0 seconds 351 cores 4
