@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-i-n-edge_high_eye_17_4 84 s 4648162
+exit 0 seconds 84 cores 4
