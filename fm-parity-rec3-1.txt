@@ -1,0 +1,2 @@
+frame 0 farm fm-parity-rec3-1 153 s 1709595
+exit 0 seconds 153 cores 4
