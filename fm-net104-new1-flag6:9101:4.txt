@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-new1-flag6:9101:4 940 s 3743
+exit 0 seconds 940 cores 4
