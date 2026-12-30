@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w6-ui:pad 490 s 1514122
+exit 0 seconds 490 cores 4
