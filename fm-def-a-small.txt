@@ -1,0 +1,2 @@
+frame 0 farm fm-def-a-small 175 s 2465010
+exit 0 seconds 175 cores 4
