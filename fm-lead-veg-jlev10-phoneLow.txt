@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-jlev10-phoneLow 86 s 2838
+exit 0 seconds 86 cores 4
