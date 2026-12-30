@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-who1-phoneMed 602 s 486
+exit 0 seconds 602 cores 4
