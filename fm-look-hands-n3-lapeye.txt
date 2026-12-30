@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n3-lapeye 268 s 4892998
+exit 0 seconds 268 cores 4
