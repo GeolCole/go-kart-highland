@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-f1-each-gone:2003:1 200 s 2269
+exit 0 seconds 200 cores 4
