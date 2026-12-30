@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-p9-flag 837 s 2344
+exit 0 seconds 837 cores 4
