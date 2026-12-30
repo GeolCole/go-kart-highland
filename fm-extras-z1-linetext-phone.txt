@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-z1-linetext-phone 9 s 672
+exit 0 seconds 9 cores 4
