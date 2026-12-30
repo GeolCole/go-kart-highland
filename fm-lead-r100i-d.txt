@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100i-d 372 s 753475
+exit 0 seconds 372 cores 4
