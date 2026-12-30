@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-bw5-pc 1719 s 792
+exit 0 seconds 1720 cores 4
