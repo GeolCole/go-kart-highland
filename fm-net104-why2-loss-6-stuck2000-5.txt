@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-why2-loss-6-stuck2000-5 3 s 346
+exit 0 seconds 3 cores 4
