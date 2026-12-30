@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pa4-phone_low 53 s 3223723
+exit 0 seconds 53 cores 4
