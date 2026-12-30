@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-o3-onkart-pc-1600x900 63 s 756
+exit 0 seconds 63 cores 4
