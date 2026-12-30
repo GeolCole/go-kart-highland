@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-aj104-spin-eye 198 s 4028480
+exit 0 seconds 198 cores 4
