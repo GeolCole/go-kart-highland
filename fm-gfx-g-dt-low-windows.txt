@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g-dt-low-windows 16 s 858
+exit 0 seconds 16 cores 4
