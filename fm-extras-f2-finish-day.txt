@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-f2-finish-day 385 s 3575382
+exit 0 seconds 385 cores 4
