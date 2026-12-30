@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-q1-q-lapped:9901:6 570 s 1846
+exit 0 seconds 570 cores 4
