@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-fu18b-phoneMed 82 s 2907194
+exit 0 seconds 82 cores 4
