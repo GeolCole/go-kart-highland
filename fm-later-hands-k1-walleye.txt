@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k1-walleye 235 s 3873516
+exit 0 seconds 235 cores 4
