@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103x-phoneLow 366 s 501
+exit 0 seconds 366 cores 4
