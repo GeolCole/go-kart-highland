@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-h6-phone 166 s 7655645
+exit 0 seconds 166 cores 4
