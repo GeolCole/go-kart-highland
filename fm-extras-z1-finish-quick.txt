@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-z1-finish-quick 388 s 4547104
+exit 0 seconds 388 cores 4
