@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-old2-twelve:2142:1:1 600 s 1028
+exit 0 seconds 600 cores 4
