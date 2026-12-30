@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g5-bad6:2191:1 284 s 1792
+exit 0 seconds 284 cores 4
