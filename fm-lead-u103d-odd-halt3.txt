@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103d-odd-halt3 112 s 200101
+exit 0 seconds 112 cores 4
