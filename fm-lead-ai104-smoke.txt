@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ai104-smoke 206 s 3212022
+exit 0 seconds 206 cores 4
