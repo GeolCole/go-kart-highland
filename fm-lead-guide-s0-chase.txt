@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-s0-chase 82 s 1046179
+exit 0 seconds 82 cores 4
