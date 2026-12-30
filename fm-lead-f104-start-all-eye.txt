@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-f104-start-all-eye 569 s 1934
+exit 0 seconds 569 cores 4
