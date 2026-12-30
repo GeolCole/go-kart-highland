@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-g22b-p04_chase+golden+high@p09_chase+dusk+high 173 s 761785
+exit 0 seconds 173 cores 4
