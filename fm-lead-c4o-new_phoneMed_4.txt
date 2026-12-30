@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-c4o-new_phoneMed_4 561 s 1080
+exit 0 seconds 561 cores 4
