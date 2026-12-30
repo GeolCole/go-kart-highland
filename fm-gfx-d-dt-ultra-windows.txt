@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d-dt-ultra-windows 19 s 858
+exit 0 seconds 19 cores 4
