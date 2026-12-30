@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-sm6-medium 156 s 3127907
+exit 0 seconds 156 cores 4
