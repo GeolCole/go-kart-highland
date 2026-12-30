@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-odd-far 73 s 813752
+exit 0 seconds 73 cores 4
