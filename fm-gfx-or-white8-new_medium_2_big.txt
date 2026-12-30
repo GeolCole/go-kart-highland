@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white8-new_medium_2_big 258 s 347
+exit 0 seconds 258 cores 4
