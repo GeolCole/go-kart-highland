@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-wh1-phone_chase_.3 177 s 141158
+exit 0 seconds 177 cores 4
