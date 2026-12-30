@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-bx7-phone 776 s 795
+exit 0 seconds 776 cores 4
