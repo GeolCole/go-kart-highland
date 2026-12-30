@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-start-all-eye 495 s 2222
+exit 0 seconds 495 cores 4
