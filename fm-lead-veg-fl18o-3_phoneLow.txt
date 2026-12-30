@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-fl18o-3_phoneLow 5 s 806
+exit 0 seconds 5 cores 4
