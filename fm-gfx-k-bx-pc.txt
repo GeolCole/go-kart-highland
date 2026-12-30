@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-k-bx-pc 1637 s 769
+exit 0 seconds 1637 cores 4
