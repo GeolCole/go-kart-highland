@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-n5-robust:100:40:loss 565 s 13399
+exit 0 seconds 565 cores 4
