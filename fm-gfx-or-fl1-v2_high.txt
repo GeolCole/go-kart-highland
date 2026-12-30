@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-fl1-v2_high 158 s 3180502
+exit 0 seconds 158 cores 4
