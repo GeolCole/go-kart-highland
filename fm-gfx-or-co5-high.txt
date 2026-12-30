@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-co5-high 1277 s 406
+exit 0 seconds 1277 cores 4
