@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-k103-d3d-medium 97 s 777
+exit 0 seconds 97 cores 4
