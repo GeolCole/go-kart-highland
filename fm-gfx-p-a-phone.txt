@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-p-a-phone 49 s 2650591
+exit 0 seconds 49 cores 4
