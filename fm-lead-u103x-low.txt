@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103x-low 578 s 486
+exit 0 seconds 578 cores 4
