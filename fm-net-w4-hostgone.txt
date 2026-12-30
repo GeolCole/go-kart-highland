@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w4-hostgone 774 s 2203
+exit 0 seconds 774 cores 4
