@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg4-still-phone-eye-slow1+slow2+cow+exit+canopy 158 s 3088731
+exit 0 seconds 158 cores 4
