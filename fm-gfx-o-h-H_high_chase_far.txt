@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-o-h-H_high_chase_far 182 s 1821905
+exit 0 seconds 182 cores 4
