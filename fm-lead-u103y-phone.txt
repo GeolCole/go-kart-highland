@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103y-phone 761 s 903
+exit 0 seconds 761 cores 4
