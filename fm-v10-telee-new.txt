@@ -1,0 +1,2 @@
+frame 0 farm fm-v10-telee-new 148 s 2979504
+exit 0 seconds 148 cores 4
