@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-g22b-p06_eye+norwest+high@p01_eye+redsun+high 193 s 602344
+exit 0 seconds 193 cores 4
