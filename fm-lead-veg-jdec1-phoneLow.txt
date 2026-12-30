@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-jdec1-phoneLow 285 s 851
+exit 0 seconds 285 cores 4
