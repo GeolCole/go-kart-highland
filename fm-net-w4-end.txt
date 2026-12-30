@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w4-end 805 s 2403
+exit 0 seconds 805 cores 4
