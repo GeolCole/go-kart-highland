@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k6-new_suit 120 s 2369782
+exit 0 seconds 120 cores 4
