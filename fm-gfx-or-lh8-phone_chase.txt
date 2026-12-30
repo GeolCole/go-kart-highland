@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-lh8-phone_chase 31 s 455360
+exit 0 seconds 31 cores 4
