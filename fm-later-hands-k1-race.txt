@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k1-race 230 s 8042159
+exit 0 seconds 230 cores 4
