@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n11-gl_new 74 s 5791
+exit 0 seconds 74 cores 4
