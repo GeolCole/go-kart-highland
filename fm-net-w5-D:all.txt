@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w5-D:all 1397 s 2833
+exit 0 seconds 1397 cores 4
