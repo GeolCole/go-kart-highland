@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k6-walleye 208 s 3876054
+exit 0 seconds 208 cores 4
