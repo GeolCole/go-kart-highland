@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-fl7-v5_phoneMed 70 s 3640412
+exit 0 seconds 70 cores 4
