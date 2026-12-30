@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g6-each-leave:2005:1 144 s 2133
+exit 0 seconds 144 cores 4
