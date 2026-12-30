@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-start-phone-667x375 176 s 2641759
+exit 0 seconds 176 cores 4
