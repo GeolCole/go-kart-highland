@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-b_high_eye_few 295 s 5901292
+exit 0 seconds 296 cores 4
