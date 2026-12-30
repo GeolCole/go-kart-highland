@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-b0-lapeye 220 s 4890053
+exit 0 seconds 220 cores 4
