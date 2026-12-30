@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cs4-high 89 s 256864
+exit 0 seconds 89 cores 4
