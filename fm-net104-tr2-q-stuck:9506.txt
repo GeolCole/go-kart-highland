@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-tr2-q-stuck:9506 41 s 1044
+exit 0 seconds 41 cores 4
