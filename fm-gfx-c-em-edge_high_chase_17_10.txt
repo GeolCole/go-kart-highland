@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-c-em-edge_high_chase_17_10 102 s 12231147
+exit 0 seconds 102 cores 4
