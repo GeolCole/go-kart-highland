@@ -1,0 +1,3 @@
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/193920598711/scratchpad/frames/fm-net104-p1-mixed:work/rel0102/web/fm-net104-p1-mixed:work/rel0102/web.tzst.t'
+exit 1 seconds 7 cores 4
