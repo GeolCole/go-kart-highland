@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg1-still-high-eye-no_entry 50 s 2783
+exit 0 seconds 50 cores 4
