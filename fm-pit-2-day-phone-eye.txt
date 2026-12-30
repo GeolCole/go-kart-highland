@@ -1,0 +1,2 @@
+frame 0 farm fm-pit-2-day-phone-eye 161 s 2789595
+exit 0 seconds 161 cores 4
