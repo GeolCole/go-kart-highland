@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-k19-spineye 183 s 3801941
+exit 0 seconds 183 cores 4
