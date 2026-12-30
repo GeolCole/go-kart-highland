@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d-cp-high 1460 s 404
+exit 0 seconds 1460 cores 4
