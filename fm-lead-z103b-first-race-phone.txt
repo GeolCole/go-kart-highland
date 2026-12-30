@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z103b-first-race-phone 115 s 2055068
+exit 0 seconds 115 cores 4
