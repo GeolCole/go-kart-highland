@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-onkart-pc-2560x1080 47 s 758
+exit 0 seconds 47 cores 4
