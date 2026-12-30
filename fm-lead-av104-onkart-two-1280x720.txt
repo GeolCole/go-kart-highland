@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-onkart-two-1280x720 8 s 589
+exit 0 seconds 8 cores 4
