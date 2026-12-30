@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-x103v-phone 138 s 2312216
+exit 0 seconds 138 cores 4
