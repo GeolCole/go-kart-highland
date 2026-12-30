@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-fl8-row-high-eye-17 168 s 8189396
+exit 0 seconds 168 cores 4
