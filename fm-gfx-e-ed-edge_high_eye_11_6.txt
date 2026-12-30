@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-e-ed-edge_high_eye_11_6 93 s 7235602
+exit 0 seconds 93 cores 4
