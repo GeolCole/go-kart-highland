@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w2-each-bye:5008:1 199 s 1805
+exit 0 seconds 199 cores 4
