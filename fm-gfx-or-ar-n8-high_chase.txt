@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-ar-n8-high_chase 89 s 973436
+exit 0 seconds 89 cores 4
