@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-d3d-high 155 s 776
+exit 0 seconds 156 cores 4
