@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-ct3v-v_phone 439 s 29752409
+exit 0 seconds 439 cores 4
