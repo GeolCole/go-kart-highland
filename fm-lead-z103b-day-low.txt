@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z103b-day-low 502 s 4818827
+exit 0 seconds 502 cores 4
