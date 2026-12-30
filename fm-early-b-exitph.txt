@@ -1,0 +1,2 @@
+frame 0 farm fm-early-b-exitph 140 s 3642665
+exit 0 seconds 140 cores 4
