@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ad104-day-chase 506 s 5312956
+exit 0 seconds 506 cores 4
