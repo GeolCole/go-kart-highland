@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-o104-phoneMed 20 s 765
+exit 0 seconds 20 cores 4
