@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-c-ez-edge_high_eye_17_14_0+13 129 s 57954919
+exit 0 seconds 129 cores 4
