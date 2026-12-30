@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w5-D:wild 1061 s 2616
+exit 0 seconds 1061 cores 4
