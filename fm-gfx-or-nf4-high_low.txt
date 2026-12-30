@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-nf4-high_low 50 s 311
+exit 0 seconds 50 cores 4
