@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-look-ex3-0_eye_phone_time 118 s 2575968
+exit 0 seconds 118 cores 4
