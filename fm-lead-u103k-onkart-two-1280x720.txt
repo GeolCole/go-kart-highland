@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103k-onkart-two-1280x720 6 s 635
+exit 0 seconds 6 cores 4
