@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-lv4-phoneLow 149 s 3805
+exit 0 seconds 149 cores 4
