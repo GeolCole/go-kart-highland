@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-dt-medium-windows 15 s 866
+exit 0 seconds 15 cores 4
