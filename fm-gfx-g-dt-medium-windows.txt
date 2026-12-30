@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g-dt-medium-windows 19 s 854
+exit 0 seconds 19 cores 4
