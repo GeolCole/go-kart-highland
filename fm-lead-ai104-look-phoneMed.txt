@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ai104-look-phoneMed 80 s 945250
+exit 0 seconds 80 cores 4
