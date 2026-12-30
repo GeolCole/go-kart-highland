@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-ar-n8-phone_chase 33 s 554165
+exit 0 seconds 33 cores 4
