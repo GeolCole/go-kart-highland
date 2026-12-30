@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-onkart-two-1600x900 10 s 693
+exit 0 seconds 10 cores 4
