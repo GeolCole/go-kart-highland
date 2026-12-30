@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ac104-spin-eye-full 191 s 3839157
+exit 0 seconds 191 cores 4
