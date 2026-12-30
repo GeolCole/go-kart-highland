@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-z1-linetext-two 13 s 760
+exit 0 seconds 13 cores 4
