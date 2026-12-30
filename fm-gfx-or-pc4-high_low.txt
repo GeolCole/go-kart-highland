@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pc4-high_low 190 s 7697015
+exit 0 seconds 190 cores 4
