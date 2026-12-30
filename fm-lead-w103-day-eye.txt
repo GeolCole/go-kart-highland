@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-w103-day-eye 478 s 4517297
+exit 0 seconds 478 cores 4
