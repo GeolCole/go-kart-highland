@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103g-first-race-phone 102 s 2072476
+exit 0 seconds 102 cores 4
