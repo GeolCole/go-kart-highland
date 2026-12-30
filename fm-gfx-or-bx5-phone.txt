@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-bx5-phone 807 s 779
+exit 0 seconds 807 cores 4
