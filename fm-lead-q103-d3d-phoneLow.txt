@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-d3d-phoneLow 51 s 774
+exit 0 seconds 51 cores 4
