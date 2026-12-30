@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-day-dph 299 s 3034651
+exit 0 seconds 299 cores 4
