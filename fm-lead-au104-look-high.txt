@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-au104-look-high 148 s 998398
+exit 0 seconds 148 cores 4
