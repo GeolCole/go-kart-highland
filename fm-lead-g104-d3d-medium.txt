@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g104-d3d-medium 117 s 784
+exit 0 seconds 117 cores 4
