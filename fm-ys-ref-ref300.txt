@@ -1,0 +1,2 @@
+frame 0 farm fm-ys-ref-ref300 873 s 2471678
+exit 0 seconds 874 cores 4
