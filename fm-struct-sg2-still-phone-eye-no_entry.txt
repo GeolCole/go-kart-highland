@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg2-still-phone-eye-no_entry 132 s 2470314
+exit 0 seconds 132 cores 4
