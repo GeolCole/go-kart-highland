@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-e2-flag:9207:0-1:t300:301:500 125 s 1247
+exit 0 seconds 125 cores 4
