@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-fs9-v5_high 167 s 3108332
+exit 0 seconds 167 cores 4
