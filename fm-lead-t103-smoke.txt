@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-t103-smoke 251 s 3248130
+exit 0 seconds 251 cores 4
