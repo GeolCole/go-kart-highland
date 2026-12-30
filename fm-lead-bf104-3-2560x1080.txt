@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-bf104-3-2560x1080 60 s 578
+exit 0 seconds 60 cores 4
