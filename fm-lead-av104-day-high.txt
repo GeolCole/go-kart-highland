@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-day-high 643 s 5434536
+exit 0 seconds 643 cores 4
