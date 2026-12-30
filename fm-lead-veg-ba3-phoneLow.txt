@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-ba3-phoneLow 36 s 1839143
+exit 0 seconds 36 cores 4
