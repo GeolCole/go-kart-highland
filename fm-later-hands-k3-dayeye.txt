@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k3-dayeye 766 s 6712635
+exit 0 seconds 766 cores 4
