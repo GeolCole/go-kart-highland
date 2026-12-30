@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-d3d-low 67 s 778
+exit 0 seconds 67 cores 4
