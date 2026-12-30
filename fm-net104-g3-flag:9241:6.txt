@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g3-flag:9241:6 577 s 3403
+exit 0 seconds 577 cores 4
