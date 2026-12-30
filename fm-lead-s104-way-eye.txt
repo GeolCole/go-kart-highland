@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-way-eye 243 s 4090678
+exit 0 seconds 243 cores 4
