@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r20-k-race_b3-2 144 s 16054
+exit 0 seconds 144 cores 4
