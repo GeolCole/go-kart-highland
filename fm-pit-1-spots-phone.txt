@@ -1,0 +1,2 @@
+frame 0 farm fm-pit-1-spots-phone 261 s 15174008
+exit 0 seconds 261 cores 4
