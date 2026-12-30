@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-jlev7-medium 200 s 2040
+exit 0 seconds 200 cores 4
