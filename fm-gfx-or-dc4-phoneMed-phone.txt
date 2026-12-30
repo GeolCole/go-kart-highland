@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-dc4-phoneMed-phone 11 s 1074
+exit 0 seconds 12 cores 4
