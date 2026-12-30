@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-u6-a 38 s 2494
+exit 0 seconds 38 cores 4
