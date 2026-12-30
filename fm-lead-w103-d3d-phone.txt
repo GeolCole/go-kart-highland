@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-w103-d3d-phone 100 s 777
+exit 0 seconds 100 cores 4
