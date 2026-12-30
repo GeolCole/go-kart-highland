@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103x-phoneLow 350 s 482
+exit 0 seconds 351 cores 4
