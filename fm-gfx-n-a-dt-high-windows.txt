@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-dt-high-windows 17 s 853
+exit 0 seconds 17 cores 4
