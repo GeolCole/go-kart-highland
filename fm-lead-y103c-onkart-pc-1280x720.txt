@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-y103c-onkart-pc-1280x720 48 s 800
+exit 0 seconds 48 cores 4
