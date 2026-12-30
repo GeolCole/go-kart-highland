@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d-ed-spin_high_chase 80 s 3718418
+exit 0 seconds 80 cores 4
