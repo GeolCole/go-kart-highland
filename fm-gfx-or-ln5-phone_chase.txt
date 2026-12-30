@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-ln5-phone_chase 32 s 456936
+exit 0 seconds 32 cores 4
