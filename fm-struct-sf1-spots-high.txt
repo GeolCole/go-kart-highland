@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sf1-spots-high 667 s 14413342
+exit 0 seconds 667 cores 4
