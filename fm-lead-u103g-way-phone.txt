@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103g-way-phone 111 s 2676854
+exit 0 seconds 111 cores 4
