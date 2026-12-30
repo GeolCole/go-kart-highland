@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100c-phone 20 s 738
+exit 0 seconds 20 cores 4
