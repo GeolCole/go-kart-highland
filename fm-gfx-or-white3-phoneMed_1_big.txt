@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white3-phoneMed_1_big 442 s 191753
+exit 0 seconds 442 cores 4
