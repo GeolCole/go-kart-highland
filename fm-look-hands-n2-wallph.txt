@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n2-wallph 85 s 2384287
+exit 0 seconds 85 cores 4
