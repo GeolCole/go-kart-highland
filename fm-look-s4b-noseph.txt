@@ -1,0 +1,2 @@
+frame 0 farm fm-look-s4b-noseph 92 s 2536639
+exit 0 seconds 92 cores 4
