@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103g-still-eye 28 s 1111
+exit 0 seconds 28 cores 4
