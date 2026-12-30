@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-k103-day-low 522 s 4977766
+exit 0 seconds 522 cores 4
