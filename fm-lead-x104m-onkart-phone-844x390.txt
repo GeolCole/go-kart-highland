@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-x104m-onkart-phone-844x390 79 s 783
+exit 0 seconds 79 cores 4
