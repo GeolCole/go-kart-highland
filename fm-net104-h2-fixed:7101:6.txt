@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-h2-fixed:7101:6 1014 s 1024
+exit 0 seconds 1014 cores 4
