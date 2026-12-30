@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-fl9-v5_high 170 s 3121772
+exit 0 seconds 170 cores 4
