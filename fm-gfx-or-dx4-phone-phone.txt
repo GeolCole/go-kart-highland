@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-dx4-phone-phone 11 s 1092
+exit 0 seconds 12 cores 4
