@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-k17-spineye 200 s 3799957
+exit 0 seconds 200 cores 4
