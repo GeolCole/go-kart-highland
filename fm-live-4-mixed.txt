@@ -1,0 +1,2 @@
+frame 0 farm fm-live-4-mixed 400 s 1183
+exit 0 seconds 400 cores 4
