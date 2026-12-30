@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-k103-family-phone 71 s 2201487
+exit 0 seconds 71 cores 4
