@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-bf104-5-3440x1440 46 s 568
+exit 0 seconds 46 cores 4
