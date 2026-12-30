@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-b104c-day-eye 490 s 4524674
+exit 0 seconds 490 cores 4
