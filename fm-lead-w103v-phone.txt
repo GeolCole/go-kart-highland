@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-w103v-phone 148 s 2317388
+exit 0 seconds 148 cores 4
