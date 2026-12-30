@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103p-programs-phone 70 s 768
+exit 0 seconds 70 cores 4
