@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-g22b-p04_chase+heaps+phone@p01_eye+redsun+phone 113 s 830390
+exit 0 seconds 113 cores 4
