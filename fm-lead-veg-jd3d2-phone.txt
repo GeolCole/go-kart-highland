@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-jd3d2-phone 7 s 1302
+exit 0 seconds 7 cores 4
