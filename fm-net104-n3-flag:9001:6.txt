@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-n3-flag:9001:6 789 s 3986
+exit 0 seconds 789 cores 4
