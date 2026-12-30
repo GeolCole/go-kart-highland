@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100s-same 2 s 549
+exit 0 seconds 2 cores 4
