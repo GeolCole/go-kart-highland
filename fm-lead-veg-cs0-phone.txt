@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cs0-phone 49 s 536893
+exit 0 seconds 49 cores 4
