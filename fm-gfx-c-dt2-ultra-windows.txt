@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-c-dt2-ultra-windows 15 s 857
+exit 0 seconds 15 cores 4
