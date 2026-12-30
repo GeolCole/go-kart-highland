@@ -1,0 +1,2 @@
+frame 0 farm fm-def-base-onkart-phone-844x390 48 s 762
+exit 0 seconds 48 cores 4
