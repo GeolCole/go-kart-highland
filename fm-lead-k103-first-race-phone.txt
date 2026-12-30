@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-k103-first-race-phone 94 s 2049232
+exit 0 seconds 94 cores 4
