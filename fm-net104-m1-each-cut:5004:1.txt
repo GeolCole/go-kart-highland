@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-m1-each-cut:5004:1 198 s 2293
+exit 0 seconds 198 cores 4
