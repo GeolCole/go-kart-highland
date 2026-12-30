@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-p4-mixday 8 s 539
+exit 0 seconds 8 cores 4
