@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-h8-high 343 s 4827000
+exit 0 seconds 343 cores 4
