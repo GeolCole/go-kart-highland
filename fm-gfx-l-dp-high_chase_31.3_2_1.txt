@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-l-dp-high_chase_31.3_2_1 69 s 20595992
+exit 0 seconds 69 cores 4
