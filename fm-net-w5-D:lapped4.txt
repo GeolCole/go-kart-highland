@@ -1,0 +1,2 @@
+frame 0 farm fm-net-w5-D:lapped4 1030 s 1779
+exit 0 seconds 1030 cores 4
