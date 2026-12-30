@@ -1,0 +1,2 @@
+frame 0 farm fm-look-tyre1-c 153 s 12825055
+exit 0 seconds 153 cores 4
