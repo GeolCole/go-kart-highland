@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g2-wild:3161:3 288 s 2661
+exit 0 seconds 288 cores 4
