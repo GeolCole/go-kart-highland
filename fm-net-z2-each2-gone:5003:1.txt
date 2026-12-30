@@ -1,0 +1,2 @@
+frame 0 farm fm-net-z2-each2-gone:5003:1 365 s 2171
+exit 0 seconds 365 cores 4
