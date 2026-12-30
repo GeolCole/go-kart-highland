@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-au104-still-eye 25 s 1133
+exit 0 seconds 25 cores 4
