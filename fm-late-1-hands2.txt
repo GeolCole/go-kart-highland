@@ -1,0 +1,2 @@
+frame 0 farm fm-late-1-hands2 32 s 361
+exit 0 seconds 32 cores 4
