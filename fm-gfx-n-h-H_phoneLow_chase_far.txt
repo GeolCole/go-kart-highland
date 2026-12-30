@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-h-H_phoneLow_chase_far 50 s 1836804
+exit 0 seconds 50 cores 4
