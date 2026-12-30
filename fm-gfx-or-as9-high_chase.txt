@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-as9-high_chase 76 s 971603
+exit 0 seconds 76 cores 4
