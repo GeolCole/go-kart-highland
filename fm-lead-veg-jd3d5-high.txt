@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-jd3d5-high 7 s 799
+exit 0 seconds 7 cores 4
