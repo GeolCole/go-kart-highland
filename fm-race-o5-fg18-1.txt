@@ -1,0 +1,2 @@
+frame 0 farm fm-race-o5-fg18-1 970 s 75784
+exit 0 seconds 970 cores 4
