@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-q-a-high 94 s 7286277
+exit 0 seconds 94 cores 4
