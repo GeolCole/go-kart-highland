@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k11-dayph 250 s 2477051
+exit 0 seconds 250 cores 4
