@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-l-sh-b_high_low 620 s 17228420
+exit 0 seconds 620 cores 4
