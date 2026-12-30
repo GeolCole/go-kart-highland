@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d-sp-high_chase 96 s 3821398
+exit 0 seconds 96 cores 4
