@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ad104-day-phoneeye 215 s 2505819
+exit 0 seconds 215 cores 4
