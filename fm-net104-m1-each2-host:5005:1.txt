@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-m1-each2-host:5005:1 368 s 2388
+exit 0 seconds 368 cores 4
