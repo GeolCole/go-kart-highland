@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-ct3v-v_phoneMed 295 s 22736278
+exit 0 seconds 295 cores 4
