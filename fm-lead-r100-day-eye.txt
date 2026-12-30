@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-day-eye 552 s 4856617
+exit 0 seconds 552 cores 4
