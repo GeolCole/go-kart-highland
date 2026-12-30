@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n7-dayeye 880 s 7156080
+exit 0 seconds 880 cores 4
