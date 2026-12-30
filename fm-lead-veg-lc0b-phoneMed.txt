@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-lc0b-phoneMed 604 s 6724
+exit 0 seconds 604 cores 4
