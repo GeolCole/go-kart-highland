@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-still-bare 33 s 1107
+exit 0 seconds 33 cores 4
