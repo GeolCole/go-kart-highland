@@ -1,0 +1,2 @@
+frame 0 farm fm-early-b-lapeye 189 s 4824954
+exit 0 seconds 189 cores 4
