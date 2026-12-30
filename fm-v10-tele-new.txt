@@ -1,0 +1,2 @@
+frame 0 farm fm-v10-tele-new 40 s 435
+exit 0 seconds 40 cores 4
