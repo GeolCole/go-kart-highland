@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cv14-high 65 s 1263
+exit 0 seconds 65 cores 4
