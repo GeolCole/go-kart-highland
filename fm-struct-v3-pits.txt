@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-v3-pits 175 s 6271626
+exit 0 seconds 175 cores 4
