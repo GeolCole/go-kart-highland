@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103o-evening3 1492 s 2958
+exit 0 seconds 1492 cores 4
