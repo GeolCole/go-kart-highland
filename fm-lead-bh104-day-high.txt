@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-bh104-day-high 839 s 5450736
+exit 0 seconds 839 cores 4
