@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-y104-pits 168 s 6207716
+exit 0 seconds 168 cores 4
