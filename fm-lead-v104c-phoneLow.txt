@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-v104c-phoneLow 17 s 768
+exit 0 seconds 17 cores 4
