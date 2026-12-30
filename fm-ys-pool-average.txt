@@ -1,0 +1,2 @@
+frame 0 farm fm-ys-pool-average 154 s 229507
+exit 0 seconds 154 cores 4
