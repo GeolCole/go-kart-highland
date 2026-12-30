@@ -1,0 +1,2 @@
+frame 0 farm fm-race-n5-n-5 246 s 5322
+exit 0 seconds 246 cores 4
