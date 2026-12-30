@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-a104-day-eye 541 s 4615797
+exit 0 seconds 541 cores 4
