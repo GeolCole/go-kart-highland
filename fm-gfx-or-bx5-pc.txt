@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-bx5-pc 1770 s 796
+exit 0 seconds 1770 cores 4
