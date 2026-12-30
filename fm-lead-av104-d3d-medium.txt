@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-d3d-medium 124 s 802
+exit 0 seconds 124 cores 4
