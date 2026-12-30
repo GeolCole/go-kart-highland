@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-g22b-p06_eye+norwest+phoneMed@p04_chase+golden+phoneMed 87 s 601319
+exit 0 seconds 87 cores 4
