@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-v104c-medium 27 s 800
+exit 0 seconds 27 cores 4
