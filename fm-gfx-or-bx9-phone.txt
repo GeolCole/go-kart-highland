@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-bx9-phone 806 s 800
+exit 0 seconds 806 cores 4
