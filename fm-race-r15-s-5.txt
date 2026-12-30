@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r15-s-5 222 s 4500
+exit 0 seconds 222 cores 4
