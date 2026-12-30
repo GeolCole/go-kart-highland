@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103q-T300RS 52 s 21486925
+exit 0 seconds 52 cores 4
