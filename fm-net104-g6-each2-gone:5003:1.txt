@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g6-each2-gone:5003:1 375 s 2478
+exit 0 seconds 375 cores 4
