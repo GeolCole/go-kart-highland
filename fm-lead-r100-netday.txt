@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-netday 92 s 3284
+exit 0 seconds 92 cores 4
