@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-a104-day-bare 458 s 4424405
+exit 0 seconds 458 cores 4
