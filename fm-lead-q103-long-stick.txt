@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-long-stick 111 s 103081
+exit 0 seconds 111 cores 4
