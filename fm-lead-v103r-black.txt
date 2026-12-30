@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-v103r-black 335 s 1387
+exit 0 seconds 335 cores 4
