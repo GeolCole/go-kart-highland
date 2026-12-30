@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-x104k-onkart-tablet-1180x820 122 s 792
+exit 0 seconds 122 cores 4
