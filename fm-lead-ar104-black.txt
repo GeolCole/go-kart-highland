@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ar104-black 233 s 1368
+exit 0 seconds 233 cores 4
