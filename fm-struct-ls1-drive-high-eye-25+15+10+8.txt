@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-ls1-drive-high-eye-25+15+10+8 159 s 1366812
+exit 0 seconds 159 cores 4
