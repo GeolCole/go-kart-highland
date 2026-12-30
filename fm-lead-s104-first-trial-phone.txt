@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-first-trial-phone 39 s 651740
+exit 0 seconds 39 cores 4
