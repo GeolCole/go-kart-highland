@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-c4o-old_medium_3 562 s 1105
+exit 0 seconds 562 cores 4
