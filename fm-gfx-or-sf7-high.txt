@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-sf7-high 273 s 642528
+exit 0 seconds 273 cores 4
