@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103g-still-bare 24 s 1114
+exit 0 seconds 24 cores 4
