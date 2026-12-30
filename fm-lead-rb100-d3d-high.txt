@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-rb100-d3d-high 145 s 773
+exit 0 seconds 145 cores 4
