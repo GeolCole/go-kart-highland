@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g104-race 73 s 1550
+exit 0 seconds 73 cores 4
