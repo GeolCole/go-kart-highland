@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-fl3-v6_high 164 s 3148793
+exit 0 seconds 164 cores 4
