@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103k-onkart-pc-1024x768 54 s 758
+exit 0 seconds 54 cores 4
