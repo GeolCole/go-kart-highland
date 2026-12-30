@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-l103-netday 70 s 2624
+exit 0 seconds 70 cores 4
