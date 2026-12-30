@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-way-trial 81 s 1335005
+exit 0 seconds 81 cores 4
