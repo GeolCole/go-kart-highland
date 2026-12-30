@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-nf4-high_chase 45 s 321
+exit 0 seconds 45 cores 4
