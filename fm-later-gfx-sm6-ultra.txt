@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-sm6-ultra 307 s 3078639
+exit 0 seconds 307 cores 4
