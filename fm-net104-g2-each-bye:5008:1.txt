@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g2-each-bye:5008:1 238 s 2146
+exit 0 seconds 238 cores 4
