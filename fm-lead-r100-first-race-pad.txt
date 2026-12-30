@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-first-race-pad 236 s 4038375
+exit 0 seconds 236 cores 4
