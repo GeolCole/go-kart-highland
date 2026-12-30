@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-onkart-tablet-1180x820 61 s 792
+exit 0 seconds 61 cores 4
