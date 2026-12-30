@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-v103c-phoneMed 16 s 790
+exit 0 seconds 16 cores 4
