@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-aw104-new 8 s 653
+exit 0 seconds 8 cores 4
