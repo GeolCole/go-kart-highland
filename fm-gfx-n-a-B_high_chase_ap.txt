@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-B_high_chase_ap 639 s 14889041
+exit 0 seconds 639 cores 4
