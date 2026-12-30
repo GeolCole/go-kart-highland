@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-f-p2-medium_eye_14_4_5_n1 68 s 2456640
+exit 0 seconds 68 cores 4
