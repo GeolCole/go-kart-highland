@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k4-dayph 248 s 2468076
+exit 0 seconds 248 cores 4
