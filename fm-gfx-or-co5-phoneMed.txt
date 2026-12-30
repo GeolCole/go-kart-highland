@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-co5-phoneMed 378 s 402
+exit 0 seconds 378 cores 4
