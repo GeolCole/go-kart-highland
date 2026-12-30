@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white8-new_phoneMed_0_small 247 s 357
+exit 0 seconds 247 cores 4
