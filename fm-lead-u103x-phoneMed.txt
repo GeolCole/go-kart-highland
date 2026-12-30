@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103x-phoneMed 509 s 493
+exit 0 seconds 509 cores 4
