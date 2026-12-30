@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-b_high_chase_few 257 s 5868985
+exit 0 seconds 257 cores 4
