@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-h-ct-high 143 s 432
+exit 0 seconds 143 cores 4
