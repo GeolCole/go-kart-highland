@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z103-smoke 267 s 3217322
+exit 0 seconds 267 cores 4
