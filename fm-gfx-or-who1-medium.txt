@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-who1-medium 615 s 528
+exit 0 seconds 615 cores 4
