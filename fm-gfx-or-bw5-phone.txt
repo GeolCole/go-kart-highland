@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-bw5-phone 822 s 786
+exit 0 seconds 822 cores 4
