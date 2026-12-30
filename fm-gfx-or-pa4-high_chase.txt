@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pa4-high_chase 135 s 5476556
+exit 0 seconds 135 cores 4
