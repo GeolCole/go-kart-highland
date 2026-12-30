@@ -1,0 +1,2 @@
+frame 0 farm fm-net-z2-old:0:0 180 s 7625
+exit 0 seconds 180 cores 4
