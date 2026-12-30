@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-j-bx-phone 785 s 777
+exit 0 seconds 785 cores 4
