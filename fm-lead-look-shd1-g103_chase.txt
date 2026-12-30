@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-look-shd1-g103_chase 141 s 9128333
+exit 0 seconds 141 cores 4
