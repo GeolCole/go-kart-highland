@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cv7-phoneLow 48 s 1862
+exit 0 seconds 48 cores 4
