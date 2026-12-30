@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-e-pn-edge_phone_eye_17_4 45 s 5771794
+exit 0 seconds 45 cores 4
