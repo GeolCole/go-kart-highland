@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z103d-start-all-eye 352 s 1554
+exit 0 seconds 352 cores 4
