@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-white2-pc2 1502 s 87576
+exit 0 seconds 1502 cores 4
