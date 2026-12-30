@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-g104-d3d-phoneMed 57 s 790
+exit 0 seconds 57 cores 4
