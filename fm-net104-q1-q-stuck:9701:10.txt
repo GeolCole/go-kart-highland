@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-q1-q-stuck:9701:10 568 s 2209
+exit 0 seconds 568 cores 4
