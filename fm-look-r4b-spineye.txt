@@ -1,0 +1,2 @@
+frame 0 farm fm-look-r4b-spineye 186 s 4032821
+exit 0 seconds 186 cores 4
