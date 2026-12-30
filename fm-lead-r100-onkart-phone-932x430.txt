@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-onkart-phone-932x430 60 s 731
+exit 0 seconds 60 cores 4
