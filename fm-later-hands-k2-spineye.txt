@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k2-spineye 181 s 3810442
+exit 0 seconds 181 cores 4
