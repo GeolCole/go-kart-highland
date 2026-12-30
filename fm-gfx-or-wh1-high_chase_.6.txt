@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-wh1-high_chase_.6 499 s 405595
+exit 0 seconds 499 cores 4
