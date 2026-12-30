@@ -1,0 +1,2 @@
+frame 0 farm fm-early-b-treep 108 s 6318398
+exit 0 seconds 108 cores 4
