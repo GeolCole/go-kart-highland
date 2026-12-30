@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-bh104-onkart-two-1280x720 12 s 630
+exit 0 seconds 12 cores 4
