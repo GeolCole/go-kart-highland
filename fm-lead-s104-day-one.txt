@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-day-one 80 s 1568
+exit 0 seconds 80 cores 4
