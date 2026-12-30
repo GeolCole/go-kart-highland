@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-fly-fly-phone 60 s 3564245
+exit 0 seconds 60 cores 4
