@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-look-nan3-phone_plus_1 742 s 266
+exit 0 seconds 742 cores 4
