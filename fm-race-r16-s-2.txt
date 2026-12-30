@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r16-s-2 152 s 4706
+exit 0 seconds 152 cores 4
