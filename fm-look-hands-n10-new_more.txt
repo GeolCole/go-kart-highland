@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n10-new_more 188 s 3120914
+exit 0 seconds 188 cores 4
