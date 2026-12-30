@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cv2-phoneMed 43 s 1650
+exit 0 seconds 43 cores 4
