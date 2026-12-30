@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k6-near_new 117 s 2088680
+exit 0 seconds 117 cores 4
