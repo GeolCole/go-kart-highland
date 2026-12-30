@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k7-lapeye 192 s 4816719
+exit 0 seconds 192 cores 4
