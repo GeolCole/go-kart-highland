@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-x103-day-phone 248 s 2722636
+exit 0 seconds 248 cores 4
