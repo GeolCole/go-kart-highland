@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100c-phoneMed 18 s 751
+exit 0 seconds 18 cores 4
