@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-co7-high 1347 s 441
+exit 0 seconds 1347 cores 4
