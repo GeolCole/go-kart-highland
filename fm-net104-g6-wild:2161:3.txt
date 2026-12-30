@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g6-wild:2161:3 386 s 2213
+exit 0 seconds 386 cores 4
