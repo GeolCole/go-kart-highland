@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-day-high 801 s 5532700
+exit 0 seconds 801 cores 4
