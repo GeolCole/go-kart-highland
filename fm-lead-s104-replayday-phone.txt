@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-replayday-phone 70 s 2003672
+exit 0 seconds 70 cores 4
