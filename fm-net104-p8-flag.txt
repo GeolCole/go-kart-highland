@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-p8-flag 806 s 2273
+exit 0 seconds 807 cores 4
