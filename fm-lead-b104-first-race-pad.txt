@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-b104-first-race-pad 228 s 3999553
+exit 0 seconds 228 cores 4
