@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-ph8-phone_low 89 s 4389227
+exit 0 seconds 89 cores 4
