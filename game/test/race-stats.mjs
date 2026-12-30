@@ -3,7 +3,8 @@
 // --seed is the number of the block: block b holds the races b * 1000 + 1, + 2 ... so blocks never repeat a race.     Summary of many files: node test/race-sum.mjs folder [folder ...]
 // person = somebody at a real controller (auto.js: 200 ms delay, trembling thumb, imperfect timing), better or worse from race to race, half of them do not dare to put the foot right down (laps from 49 to 65 s). He looks at the road and lifts for a kart right in front of him, but does not steer
 //          round anybody; now and then he has his foot down before the lights are green and is held for one second, as in the game. When he stands he presses the help button.       wild = race-player.test.mjs
-import { Race, makeField } from '../src/race.js'; import { DT, OUTLINE, clamp } from '../src/phys.js'; import { Rng } from '../src/ai.js'; import { Human } from '../src/auto.js'; import { Input } from '../src/input.js';
+// normal = the same person with open eyes: brakes in time for somebody who stands, steers round him if there is room, and finds his way back to the road from a standstill
+import { Race, makeField } from '../src/race.js'; import { DT, OUTLINE, clamp, gripAngle } from '../src/phys.js'; import { Rng } from '../src/ai.js'; import { Human, unshape } from '../src/auto.js'; import { B, DS, M } from '../src/lines.js'; import { Input } from '../src/input.js';
 import { makePad } from './fakepad.js'; import { Wild, through } from './race-player.test.mjs'; import { writeFileSync } from 'node:fs';
 const L = 601.2874, LV = ['novice', 'average', 'club', 'expert', 'elite'];
 
@@ -11,15 +12,23 @@ export class Person {
   constructor(seed, o = {}) {      // o.react = foot down exactly so many seconds after green, never too early (test/race-start.mjs)
     const R = this.R = new Rng(seed * 131 + 17), q = this.q = R.u(), p = 1 - q; this.h = new Human({ seed: 1 + Math.floor(R.u() * 1e9), delay: .2 + .08 * p, tremor: .015 + .02 * p, timing: .5 + 1.1 * p, early: .8 + 3.2 * p, line: .06 + .2 * p });
     this.pad = makePad('xboxChrome'); const nav = { platform: 'Win32', getGamepads: () => [this.pad] }; this.inp = new Input({ getGamepads: nav.getGamepads, navigator: nav, settings: {} }); this.pad.set({ lt: 0, rt: 0 }); this.inp.poll(0, 1 / 60);
-    this.cap = Math.min(1, .74 + .5 * q); this.react = .2 + .12 * R.u() + (.05 + .3 * p) * R.u(); this.early = R.u() < .3; this.fix = o.react > 0; if (this.fix) { this.react = o.react; this.early = false; } this.late = 0; this.stuck = 0; this.helps = 0; this.wait = 1.2 + 2.5 * R.u(); this.seen = []; this.n = 0;
+    this.cap = Math.min(1, .74 + .5 * q); this.react = .2 + .12 * R.u() + (.05 + .3 * p) * R.u(); this.early = R.u() < .3; this.fix = o.react > 0; if (this.fix) { this.react = o.react; this.early = false; } this.late = 0; this.stuck = 0; this.helps = 0; this.wait = 1.2 + 2.5 * R.u(); this.seen = []; this.n = 0; this.eyes = !!o.eyes; this.line = 0;
   }
   // one picture: what he sees (a fifth of a second old), what he does with thumb and fingers
   tick(r) {
     const k = r.karts[0].kart, dt = 1 / 60, t = r.t - r.tGo; let d = 99, dv = 0; for (let j = 1; j < r.n; j++) { let x = r.S[j] - r.S[0]; x -= Math.round(x / L) * L; if (x > 1.2 && x < d && Math.abs(r.w.e[j] - r.w.e[0]) < 1.25 && r.karts[j].marshal <= 0) { d = x; dv = r.w.u[0] - r.w.u[j]; } }
     this.seen.push([d, dv]); if (this.seen.length > 13) this.seen.shift(); [d, dv] = this.seen[0];
     if (r.phase === 'grid') { this.pad.set({ lx: 0, lt: 0, rt: this.early && r.t > r.tGo - 1 ? 1 : 0 }); if (r.t + dt >= r.tGo) this.late = this.early ? 1 : 0; } else if (t < this.react && !this.early) this.pad.set({ lx: 0, rt: 0, lt: 0 });
-    else this.h.tick(k, dt, (o) => { if (this.fix && t < this.react + 1.2) { o.rt = 1; o.lt = 0; } o.rt = Math.min(o.rt, k.v < 3 ? 1 : this.cap); const g = d - 2.05; if (g < .55 * Math.max(0, dv) + .25) o.rt = 0; if (g < .32 * Math.max(0, dv) && dv > .8) o.lt = Math.max(o.lt, .5); this.pad.set(o); }, this.inp.s);
+    else this.h.tick(k, dt, (o) => { if (this.eyes) this.look(r, k, o, dt); if (this.fix && t < this.react + 1.2) { o.rt = 1; o.lt = 0; } o.rt = Math.min(o.rt, k.v < 3 ? 1 : this.cap); const g = d - 2.05, a = Math.max(0, dv), b = this.eyes ? a * a / 9 + .15 * a : .32 * a; if (g < b + (this.eyes ? .3 : .23) * a + .25) o.rt = 0; if (g < b && dv > .8) o.lt = Math.max(o.lt, .5); this.pad.set(o); }, this.inp.s);
     this.inp.poll(r.t, dt); this.stuck = r.phase !== 'grid' && t > 3 && k.v < .7 && r.karts[0].marshal <= 0 && !r.karts[0].done ? this.stuck + dt : 0; if (this.stuck > this.wait) { r.help(0); this.helps++; this.stuck = 0; }
+  }
+  // who stands or crawls in front of me, on which side is there room? At speed he only shifts his line (as much as auto.js lets him), at walking pace he aims at a point a few metres ahead
+  look(r, k, o, dt) {
+    const w = r.w, z = k.z, v = Math.max(0, z[3]), S = r.S[0], e = k.loc.e, node = (x) => ((Math.floor(x / DS) % M) + M) % M; let te = this.own ?? (this.own = this.h.wo), b = 4 + 1.6 * v;
+    for (let j = 1; j < r.n; j++) { let d = r.S[j] - S; d -= Math.round(d / L) * L; if (d < .9 || d > b || w.u[j] > 2.5 && r.karts[j].marshal <= 0) continue; const g = node(S + d), a = Math.abs(w.ep[j]), hw = .685 * Math.abs(Math.cos(a)) + .98 * Math.abs(Math.sin(a)) + .80, x = clamp(te, B.lo[g], B.hi[g]); if (Math.abs(x - w.e[j]) > hw) continue; const l = w.e[j] + hw, q = w.e[j] - hw, okL = l < B.hi[g] + .05, okR = q > B.lo[g] - .05; if (!okL && !okR) continue; b = d; te = okL && (!okR || Math.abs(l - e) < Math.abs(q - e)) ? l : q; }
+    this.line += clamp(te - this.line, -2.5 * dt, 2.5 * dt); this.h.wo = this.line; const m = clamp((6 - v) / 2, 0, 1); if (m <= 0) return;
+    let L0 = -9, H0 = 9; for (let j = 1; j < r.n; j++) { let d = r.S[j] - S; d -= Math.round(d / L) * L; if (d < -.7 || d > 2.1 || r.karts[j].marshal > 0) continue; const de = w.e[j] - e; if (de > .95 && de < 2.4) H0 = Math.min(H0, Math.max(w.e[j] - 1.5, e)); else if (de < -.95 && de > -2.4) L0 = Math.max(L0, Math.min(w.e[j] + 1.5, e)); }      // somebody beside him: he does not steer into him
+    const la = 2.2 + .35 * v, g0 = node(S), g = node(S + la), t = clamp(clamp(te, B.lo[g] + .1, B.hi[g] - .1), Math.min(L0, H0), Math.max(L0, H0)), ep = Math.atan2(Math.sin(z[2] - B.th[g0]), Math.cos(z[2] - B.th[g0])), a = Math.atan2(t - e + la * la / 2 * B.k[g0], la) - ep, s = clamp((1.8 - .1 * v) * a, -.4, .4), full = gripAngle(z[3]) * 1.18 * this.inp.s.sens, x = clamp(-unshape(clamp(s / full, -1, 1), this.inp.s), -1, 1); o.lx = (o.lx || 0) * (1 - m) + x * m;
   }
   drive(k) { const c = k.cmd; this.inp.command(k); if (this.r.phase === 'grid') { c.thr = 0; c.brk = 1; } else if (this.late > 0) { this.late -= DT; c.thr = 0; c.brk = 1; } }
 }
@@ -37,11 +46,11 @@ const rank = (A) => { const o = A.map((v, i) => [v, i]).sort((a, b) => a[0] - b[
 export const spear = (A, B) => { const a = rank(A), b = rank(B), n = a.length, m = (n - 1) / 2; let x = 0, y = 0, z = 0; for (let i = 0; i < n; i++) { x += (a[i] - m) * (b[i] - m); y += (a[i] - m) ** 2; z += (b[i] - m) ** 2; } return y && z ? x / Math.sqrt(y * z) : null; };
 
 export function race(seed, o = {}) {
-  const n = o.karts || 12, laps = o.laps || 3, level = o.level || 'mixed', hum = o.human && o.human !== 'none' ? o.human : '', me = hum === 'wild' ? new Wild(seed) : hum ? new Person(seed) : null, G = new Rng(seed * 97 + 3), people = me ? [{ kind: 'human', name: 'P', weight: 60 + Math.round(35 * G.u()), drive: (k) => me.drive(k) }] : [];
+  const n = o.karts || 12, laps = o.laps || 3, level = o.level || 'mixed', hum = o.human && o.human !== 'none' ? o.human : '', me = hum === 'wild' ? new Wild(seed) : hum ? new Person(seed, { eyes: hum === 'normal' }) : null, G = new Rng(seed * 97 + 3), people = me ? [{ kind: 'human', name: 'P', weight: 60 + Math.round(35 * G.u()), drive: (k) => me.drive(k) }] : [];
   const F = makeField({ people, count: n, level, seed }), ord = [...Array(n).keys()]; if (me) { ord.shift(); ord.splice(o.grid === 'last' ? n - 1 : Math.floor(G.u() * n), 0, 0); } const c0 = process.cpuUsage(), r = new Race({ karts: F, laps, seed, grid: ord }); if (me) me.r = r;
   const st = new Float64Array(n), offT = new Float64Array(n), offOn = new Uint8Array(n), last = new Float64Array(n).fill(-9), H = [0, 0, 0, 0], tmax = 80 * laps + 220, own = {}; let hitMax = 0, hitP = 0, t1 = 0, jam = 0, spin = 0, spinOwn = 0, spinP = 0, off = 0, offS = 0, wall = 0, wallMax = 0, pass = 0, passL = 0, lead = 0, worst = 0, st6 = 0, st12 = 0, stS = 0, jamS = 0, marM = 0, mar = 0, thr = -9, deep = 0, meet = 9, pens = 0, early = 0, p5 = null, thrAt = '', deepAt = ''; const go = [];
   while (r.phase !== 'over' && r.t < tmax) {
-    if (hum === 'person') me.tick(r); for (let i = 0; i < 16; i++) r.step(); const ti = r.t - r.tGo;
+    if (hum === 'person' || hum === 'normal') me.tick(r); for (let i = 0; i < 16; i++) r.step(); const ti = r.t - r.tGo;
     for (const e of r.ev) { if (e.k === 'hit') { H[0]++; if (e.v > 1) { H[1]++; if (ti < 12) t1++; } if (e.v > 2.5) H[2]++; if (e.v > 4) H[3]++; if (e.v > hitMax) hitMax = e.v; if (me && (e.i === 0 || e.j === 0)) hitP++; if (e.v > .8) last[e.i] = last[e.j] = r.t; }
       else if (e.k === 'spin') { if (me && e.i === 0) spinP++; else { spin++; if (r.t - last[e.i] > 1.5) { spinOwn++; const l = F[e.i].level; own[l] = (own[l] || 0) + 1; } } } else if (e.k === 'marshal') { if (!me || e.i) mar++; } else if (e.k === 'pass') { if (ti < 15) pass++; else { passL++; if (e.place === 1) lead++; } } else if (e.k === 'penalty') pens++; else if (e.k === 'early') early++; } r.ev.length = 0;
     if (!r.w.go) continue; if (me && p5 === null && ti > 6) p5 = r.karts[0].place; let slow = 0, nst = 0, nm = 0;

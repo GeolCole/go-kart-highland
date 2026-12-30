@@ -13,6 +13,8 @@ float srng(float v,float a,float b,float c,float d){ float t=clamp((v-a)/(b-a),0
 float lum(vec3 c){ return dot(c,vec3(.2126,.7152,.0722)); }
 vec3 unoct(vec2 e){ vec3 v=vec3(e.xy,1.-abs(e.x)-abs(e.y)); if(v.z<0.) v.xy=(1.-abs(v.yx))*vec2(v.x>=0.?1.:-1.,v.y>=0.?1.:-1.); return normalize(v); }
 vec3 up3(vec3 d){ return vec3(d.x,d.z,-d.y); }   // data axes -> three axes
+// 0 to m. A broken number (0/0) becomes 0 and an endless one m: every comparison with a broken number is false, while min and max give the number on one chip and pass the fault on on another
+vec3 whole(vec3 c,float m){ c=vec3(c.r>=0.?c.r:0.,c.g>=0.?c.g:0.,c.b>=0.?c.b:0.); return vec3(c.r<m?c.r:m,c.g<m?c.g:m,c.b<m?c.b:m); }
 `;
 export const VHEAD=HEAD+`
 uniform mat4 viewMatrix,projectionMatrix,modelMatrix; uniform vec3 cameraPosition; uniform float uTime; uniform vec4 uFarZ;
@@ -45,7 +47,7 @@ float sunKart0(vec3 P,vec3 Ng,float bias,float self){
   if(uKSh.x<.5) return 1.; vec4 c=mKSh*vec4(P+Ng*bias,1.); vec2 e=abs(c.xy-.5); if(max(e.x,e.y)>.495||c.z>1.) return 1.;
   if(self<.5){ vec2 g=textureLod(tKSG,c.xy,0.).rg; if(g.g*3.>P.y+.06) return g.r; }      // a wall in front of everything that throws the shadow: the same soft picture as on the ground
   float z=c.z-.0004-uKSh.w,b=0.,n=0.,o=0.,r=.0016,sr=.045*uKSh.y; int m=int(uSmp.y); for(int i=0;i<m;i++){ float d=textureLod(tKSh,c.xy+vogel(i,float(m),.7)*sr,0.).r; if(d<z){ b+=d; n+=1.; } }
-  if(n>.5) r=clamp((c.z-b/n)*uKSh.z*.0105+.0012,.0016,.05); if(self>.5) r=max(r,.0024); r*=uKSh.y; m=int(uSmp.z); for(int i=0;i<m;i++) o+=SHC(tKSD,vec3(c.xy+vogel(i,float(m),1.9)*r,z)); return o/float(m); }
+  if(n>.5) r=clamp((c.z-b/n)*uKSh.z*.0105+.0012,.0016,.05); r=max(r,.0024*self); r*=uKSh.y; m=int(uSmp.z); for(int i=0;i<m;i++) o+=SHC(tKSD,vec3(c.xy+vogel(i,float(m),1.9)*r,z)); return o/float(m); }
 #endif
 // all other karts: one map around the camera
 uniform sampler2DShadow tFSh; uniform mat4 mFSh; uniform vec4 uFSh;
@@ -84,7 +86,7 @@ vec3 shade(Surf s,vec3 amb){
 // oC holds the finished colour, oM the square root of what the karts' shadows leave of the light here (its shadow travels with the kart, not with the ground, so it must not be motion-blurred like the ground) + still world 1 / kart 0
 // EPS: where hardly any light arrives (under a stone, inside a tyre) the share of the kart's shadow must come out as "none", not as 0/0: that gave coloured specks
 #define EPS vec3(6e-4)
-vec4 outc(vec3 c,float mask){ oM=vec4(1.,1.,1.,mask); c=min(max(c,vec3(0.)),vec3(60.)); return vec4(c/(1.+max(c.r,max(c.g,c.b))),mask); }
+vec4 outc(vec3 c,float mask){ oM=vec4(1.,1.,1.,mask); c=whole(c,60.); return vec4(c/(1.+max(c.r,max(c.g,c.b))),mask); }
 vec4 outS(vec3 u,vec3 sh){ vec4 o=outc(sh,1.); oM.rgb=sqrt(clamp((sh+EPS)/(u+EPS),0.,1.)); return o; }
 // under the kart's shadow the still shadows count as they are smeared over the exposure: otherwise a dark spot of the ground, lit up by the blur, shines through as a bright fleck
 #ifndef STILLTAP

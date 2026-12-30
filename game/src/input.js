@@ -152,12 +152,13 @@ export class Input {
   }
   holds(a) { return !!(this.held[a] || this.held['k' + a]); }
   get family() { return this.kind === 'touch' || this.kind === 'key' ? this.kind : this.s.names === 'xbox' ? 'xbox' : this.s.names === 'ps' ? 'ps' : family(this.kind); }
+  pit = null;       // the same for the pits (pit.js, Lead)
   help = null;      // driving help (assist.js): changes the command after the driver has given it, null = nobody has asked for it
   // where the hands take over from the gamepad or after a pause, the kart's wheel comes to them within 0.3 s and does not jump
   // a steering wheel goes straight to the front wheels, 4 : 1 as in the kart: no curve, no limit on the hands, no steady steering, a third of the usual delay (.03 s are the arms that a real driver has himself). x is only what the driving help wants to know: how much of the grip he asks for
   command(k) {
     const c = k.cmd, W = this.hand !== null; c.thr = this.thr; c.brk = this.brk; k.steerLag = W ? .010 : .03; k.steerRate = W ? 8 : 4;
-    if (W) { const t = clamp(-this.hand / 57.2958 / WHEEL, -.5, .5); this.off = this.joined ? Math.abs(this.off) < 1e-6 ? 0 : this.off * JOIN : c.steer - t; c.steer = clamp(t + this.off, -.5, .5); this.law.reset(c.steer); this.x = clamp(c.steer / (gripAngle(k.z[3], k.grip) * FULL), -1, 1); } else c.steer = this.law.step(k, this.x, this.s, this.isKey); this.joined = W; if (this.help) this.help(k, this);
+    if (W) { const t = clamp(-this.hand / 57.2958 / WHEEL, -.5, .5); this.off = this.joined ? Math.abs(this.off) < 1e-6 ? 0 : this.off * JOIN : c.steer - t; c.steer = clamp(t + this.off, -.5, .5); this.law.reset(c.steer); this.x = clamp(c.steer / (gripAngle(k.z[3], k.grip) * FULL), -1, 1); } else c.steer = this.law.step(k, this.x, this.s, this.isKey); this.joined = W; if (!(this.pit && this.pit(k)) && this.help && !k.pz) this.help(k, this);
   }                 // called before every physics step
 }
 

@@ -102,6 +102,8 @@ const H_ = [[.992, 0], [.975, .23], [.915, .42], [.80, .575], [.655, .675], [.10
 const BX = [], BY = []; for (const [x, y] of H_) { BX.push(x); BY.push(y); if (y) { BX.push(x); BY.push(-y); } }
 const NB = BX.length, bx = Float64Array.from(BX), by = Float64Array.from(BY), REACH = 1.16;
 export const OUTLINE = { x: bx, y: by, n: NB };
+// at a standstill the belt in front of the tyres gives way: without this a kart that has come to rest against the wall stays there with full throttle (the pressed tyres hold it stronger than the clutch pulls)
+export const belt = (v) => (v = v < 0 ? -v : v) > 2 ? 1 : .03 + .485 * v;
 export const MU_WALL = .45, WWALL = 21, LWALL = 1.1;                      // belt friction; stiffness of the tyres (rad/s); 1 / fastest speed at which they push back (s/m)
 
 // Which wall points can a kart touch when it is at centre-line point c? Mostly the 14 before and after the nearest one; where the wall makes a pocket (right-hand side at 611 m of the centre line) up to 60
@@ -119,6 +121,7 @@ const NX = 14;
 
 export class Kart {
   constructor(opt = {}) {
+    this.yd = opt.yard || null; this.pz = 0; this.cap = 1;      // the pits (yard.js): pz = 1 in the pits, cap = share of the throttle that the limiter lets through
     this.par = Object.assign({}, P4, opt.p4 || null); this.live = Object.assign({ bF: 0, bR: 0 }, this.par); this.wet_ = 0; this.pool = new Float64Array(4); this.wX = 0; this.wM = 0; this.z = new Float64Array(9); this.q = new Float64Array(9); this.x = new Float64Array(NX); this.xs = new Float64Array(NX); this.xq = new Float64Array(NX); this.k1 = new Float64Array(9); this.k2 = new Float64Array(9); this.k3 = new Float64Array(9); this.k4 = new Float64Array(9); /* k2..k4: not used here, physics.js has them */ this.e1 = new Float64Array(NX); this.e2 = new Float64Array(NX); this.e3 = new Float64Array(NX); this.e4 = new Float64Array(NX); this.ze = new Float64Array(5).fill(NaN); this.d1 = new Float64Array(NX); this.d2 = new Float64Array(NX); this.qs = { y: new Float64Array(3), f: new Float64Array(3), g: new Float64Array(3), J: new Float64Array(9), ok: 0, lock: 0, near: false, u: 0, v: 0, r: 0, s: 0, b: 0, t: 0, w: 0, m: 0 };
     this.o = new Float64Array(16);                         // af, ar, Fx, Yf, Yr, Nf, Nr, lock, axBody, ayBody, D, capR
     this.N = new Float64Array(4); this.FX = new Float64Array(4); this.FY = new Float64Array(4); this.mu4 = new Float64Array(4).fill(1); this.lb = new Float64Array(4).fill(1); this.S4 = new Float64Array(4); this.cS = Float64Array.of(1, 1); this.sS = new Float64Array(2); this.yw = Float64Array.of(this.par.tf / 2, -this.par.tf / 2, this.par.tr / 2, -this.par.tr / 2);
@@ -147,7 +150,7 @@ export class Kart {
   }
   place(x, y, hd, v = 0) { const z = this.z; z.fill(0); z[0] = x; z[1] = y; z[2] = hd; z[3] = v; this.after(); }
   after() {
-    const z = this.z; this.loc.reset(z[0], z[1]); this.prev.set(z); this.hit = 0; this.scrape = 0; this.contact = 0; this.roll = this.pitch = this.rollV = this.pitchV = 0; this.axf = 0; this.ayf = z[3] * z[5];
+    const z = this.z; this.loc.reset(z[0], z[1]); this.prev.set(z); this.hit = 0; this.scrape = 0; this.contact = 0; this.roll = this.pitch = this.rollV = this.pitchV = 0; this.axf = 0; this.ayf = z[3] * z[5]; if (this.yd) this.yd.put(this);
     this.surface(1); this.lb.fill(1); this.cmd.steer = z[6]; this.cmd.thr = z[7]; this.cmd.brk = z[8]; this.settle(); this.spinPrev.set(this.spin);
   }
   // tyres, axle, engine and loads as they are in a steady state with the present motion and pedals
@@ -265,7 +268,7 @@ export class Kart {
     if ((this.steps & 3) === 0) this.surface(); if (this.par.rough) this.ground();
     // --- hands and feet: first-order lag with a fastest rate; the mean over the step goes into the equations
     const d0 = z[6], t0 = z[7], b0 = z[8]; z[6] += clamp((dc - d0) * (dt / this.steerLag), -this.steerRate * dt, this.steerRate * dt); z[7] = clamp(t0 + clamp((tc - t0) * (dt / .04), -dt / .12, dt / .30), 0, 1); z[8] = clamp(b0 + clamp((bc - b0) * (dt / .04), -dt / .22, dt / .18), 0, 1);
-    this.lockTo(.5 * (d0 + z[6])); this.at = this.feed(.5 * (t0 + z[7])); const ab = .5 * (b0 + z[8]); this.fb = ab > .002 ? this.brake(ab) : 0; const w0 = x[3]; this.sg = w0 > 0 ? 1 : w0 < 0 ? -1 : 0;
+    this.lockTo(.5 * (d0 + z[6])); this.at = this.feed(.5 * (t0 + z[7]) * this.cap); const ab = .5 * (b0 + z[8]); this.fb = ab > .002 ? this.brake(ab) : 0; const w0 = x[3]; this.sg = w0 > 0 ? 1 : w0 < 0 ? -1 : 0;
     // --- clutch: do the shoes hold?
     if (this.shut) { const need = this.engine(x[4], this.at) - this.par.mE * e1[4]; if ((need < 0 ? -need : need) > this.grab(x[4])) { this.shut = 0; this.sc = need > 0 ? 1 : -1; } } else if (x[4] !== x[3]) this.sc = x[4] > x[3] ? 1 : -1;
     x[0] = z[3]; x[1] = z[4]; x[2] = z[5]; const u0 = x[0], v0 = x[1], r0 = x[2];
@@ -279,14 +282,14 @@ export class Kart {
     // --- path
     const ra = .5 * (r0 + x[2]), hm = z[2] + .5 * dt * ra, c = Math.cos(hm), s = Math.sin(hm), ua = .5 * (u0 + x[0]), va = .5 * (v0 + x[1]); z[0] += dt * (ua * c - va * s); z[1] += dt * (ua * s + va * c); z[2] += dt * ra; z[3] = x[0]; z[4] = x[1]; z[5] = x[2];
     const ax = e1[0] - r0 * v0, ay = e1[1] + r0 * u0; this.report(z, x, e4); const o = this.o; o[8] = ax; o[9] = ay; k1[0] = u0 * c - v0 * s; k1[1] = u0 * s + v0 * c; k1[2] = r0; k1[3] = e1[0]; k1[4] = e1[1]; k1[5] = e1[2]; k1[6] = (z[6] - d0) / dt; k1[7] = (z[7] - t0) / dt; k1[8] = (z[8] - b0) / dt;
-    this.loc.update(z[0], z[1]); this.contact = 0; if (this.walls) this.collide(); this.keep();
+    if (this.pz) this.yd.walk(this); else { this.loc.update(z[0], z[1]); if (this.yd) this.yd.door(this); } this.contact = 0; if (this.walls) this.collide(); this.keep();
     this.after1(ax, ay, o[7]); this.t += dt; this.steps++;
   }
   keep() { const z = this.z, e = this.ze; e[0] = z[0]; e[1] = z[1]; e[2] = z[6]; e[3] = z[7]; e[4] = z[8]; }
 
   // ---------------------------------------------------------------- the ground under each wheel
   surface(now = 0) {
-    const R = this.road; if (R && !(R.dry && !(R.pool > 0))) return this.under(R, now); if (this.off) this.dryOut();
+    const R = this.road; if (R && !(R.dry && !(R.pool > 0))) return this.under(R, now); if (this.off) this.dryOut(); if (this.pz) return this.yd.ground(this, now);
     const p = this.par, L = this.loc, z = this.z, i = L.i, hx = Math.cos(z[2]), hy = Math.sin(z[2]), c = hx * thx[i] + hy * thy[i], s = hy * thx[i] - hx * thy[i], mu = this.mu4, g = this.grip, open = L.over > -1.6, W = this.wet_, P = this.pool, wet = W > 0; let l = 0, lf = 0, lr = 0, mf = 0, mr = 0, X = 0, M = 0;
     for (let w = 0; w < 4; w++) {
       const off = XW[w] * s + this.yw[w] * c, e = L.e + off; let k = this.gripAt(e), q = 0; if (open) { const n = L.n + off, A = surfaceAt(L.c, n + .07), B = surfaceAt(L.c, n - .07); q = ((A === 2) + (B === 2)) / 2; const h = ((A === 1) + (B === 1)) / 2, r = ((A === 3) + (B === 3)) / 2; k = (h * p.asph * (1 + (WET.asph - 1) * W) + r * (1 + (WET.paint - 1) * W) + (1 - h - q - r)) * k + q * p.lawnMu * (1 + (WET.lawn - 1) * W); }
@@ -326,8 +329,8 @@ export class Kart {
   // grip of the concrete at a distance from the racing line (m), 1 = clean and dry on the line; tyre and depth of water are separate. For planners: k.mu4.fill(k.gripAt(e)) before k.deriv
   gripAt(e) { const p = this.par, d = e < 0 ? -e : e, W = this.wet_, k = 1 - p.dust * (1 - W) * sst(d, p.d0, p.d1); if (W === 0) return k; const r = sst(d, WET.l0, WET.l1); return k * (1 + W * (WET.rough * r - WET.line * (1 - r))); }
   ground() {
-    const L = this.loc, z = this.z, j = L.c, hx = Math.cos(z[2]), hy = Math.sin(z[2]), c = hx * ctx[j] + hy * cty[j], s = hy * ctx[j] - hx * cty[j], lb = this.lb, k = this.par.rough * (1 + 1.5 * this.lawn);
-    for (let w = 0; w < 4; w++) { const X = XW[w], Y = this.yw[w]; let q = (L.cs + X * c - Y * s + SKEW * (L.n + X * s + Y * c)) * RQ; if (q < 0) q += RN; else if (q >= RN) q -= RN; const i = q | 0, f = q - i, R = i >= 0 && i < RN ? ROUGH[i] + (ROUGH[i + 1] - ROUGH[i]) * f : 0; lb[w] = 1 + k * R; }
+    const L = this.loc, z = this.z, j = L.c, pz = this.pz, hx = Math.cos(z[2]), hy = Math.sin(z[2]), tx = pz ? 0 : ctx[j], ty = pz ? 1 : cty[j], c = hx * tx + hy * ty, s = hy * tx - hx * ty, cs = pz ? z[1] + 100 : L.cs, n = pz ? -z[0] : L.n, lb = this.lb, k = this.par.rough * (1 + 1.5 * this.lawn);
+    for (let w = 0; w < 4; w++) { const X = XW[w], Y = this.yw[w]; let q = (cs + X * c - Y * s + SKEW * (n + X * s + Y * c)) * RQ; if (q < 0) q += RN; else if (q >= RN) q -= RN; const i = q | 0, f = q - i, R = i >= 0 && i < RN ? ROUGH[i] + (ROUGH[i + 1] - ROUGH[i]) * f : 0; lb[w] = 1 + k * R; }
   }
 
   // everything that follows from the motion: engine speed, wheels, body
@@ -350,7 +353,7 @@ export class Kart {
   // Tyre walls: rows of tyres behind a smooth conveyor belt. They give way (3 cm in a brush, 10 cm at 15 km/h, about 25 cm head-on at top speed), swallow
   // nearly all of the energy and push the kart back at walking pace: force = stiffness x depth x (1 + closing speed x LWALL), plus belt friction.
   collide() {
-    const c = this.loc.c, D = this.dent; this.fnow = 0; this.nT = this.nC; this.nC = 0; this.side(WL, c, 0); this.side(WR, c, NB);
+    const c = this.loc.c, D = this.dent; this.fnow = 0; this.nT = this.nC; this.nC = 0; this.dDeep_ = 0; if (this.pz) this.yd.hit(this); else { this.side(WL, c, 0); this.side(WR, c, NB); if (this.yd) this.yd.hit(this, true); }
     // the dent for the picture: follows the kart while it pushes, swings back afterwards
     if (this.fnow > 0) { D.v = (this.dDeep - D.d) / DT; if (D.v > 6) D.v = 6; else if (D.v < -3) D.v = -3; D.d = this.dDeep; D.x = this.dX; D.y = this.dY; D.nx = this.dNx; D.ny = this.dNy; } else if (D.d !== 0 || D.v !== 0) { D.v += (-420 * D.d - 14 * D.v) * DT; D.d += D.v * DT; if (Math.abs(D.d) < 2e-4 && Math.abs(D.v) < 4e-3) D.d = D.v = 0; }
   }
@@ -370,7 +373,7 @@ export class Kart {
       const vx = z[3] * hx - z[4] * hy - z[5] * ry, vy = z[3] * hy + z[4] * hx + z[5] * rx, vn = vx * nx + vy * ny, rn = rx * ny - ry * nx, me = 1 / (1 / m + rn * rn / Iz);
       if (!T[off + i]) { T[off + i] = 1; if (!soft && vn < 0) { if (-vn > this.hitN) { this.hitN = -vn; this.hitX = bx[i]; this.hitY = by[i]; } if (vn < -.8 && this.t - this.tHit > .3) { this.nHits++; this.tHit = this.t; } } }
       const w = soft ? 6 : this.wW, jn = me * share * w * w * pen * (1 - (soft ? .8 : this.lW) * vn) * DT; if (jn <= 0) { this.nC++; continue; }
-      const tx = -ny, ty = nx, rt = rx * ty - ry * tx, vt = vx * tx + vy * ty; let jt = -vt / (1 / m + rt * rt / Iz) * .5; const lim = (soft ? .6 : this.muW * (1 + (WET.belt - 1) * (this.wet_ + this.damp))) * jn; jt = jt < -lim ? -lim : jt > lim ? lim : jt;
+      const tx = -ny, ty = nx, rt = rx * ty - ry * tx, vt = vx * tx + vy * ty; let jt = -vt / (1 / m + rt * rt / Iz) * .5; const lim = (soft ? .6 : this.muW * (1 + (WET.belt - 1) * (this.wet_ + this.damp)) * belt(vt)) * jn; jt = jt < -lim ? -lim : jt > lim ? lim : jt;
       const Jx = jn * nx + jt * tx, Jy = jn * ny + jt * ty, dvx = Jx / m, dvy = Jy / m, du = dvx * hx + dvy * hy, dv = -dvx * hy + dvy * hx, dw = (rn * jn + this.fy * rt * jt) / Iz; z[3] += du; z[4] += dv; z[5] += dw; this.jx += du; this.jy += dv; this.jw += dw;
       this.nC++; this.contact = 1; this.contactSide = W.side; const f = jn / m / DT; if (!soft) { this.fnow += f; this.scrape = Math.max(this.scrape, clamp(Math.abs(vt) / 6, 0, 1) * clamp(f / 2.5, .15, 1)); }
       if (pen > deep) { deep = pen; stop = soft; ppx = nx; ppy = ny; if (!soft) { this.dDeep = pen; this.dX = px + nx * pen; this.dY = py + ny * pen; this.dNx = nx; this.dNy = ny; } }

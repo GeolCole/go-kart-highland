@@ -1,0 +1,40 @@
+// The boxes of the starting grid as light on the ground (race day, RACEDAY.md). The own one is a bright field with its number, a low curtain of light around it and a sign above it that can be read from far away; the others are only thin lines.
+// Two draw calls, and none while nobody looks for his box. First version, GUIDE owns the look.
+import { HEAD, VHEAD, LIGHT } from './gfx/glsl.js';
+import { B, M, DS } from './lines.js';
+import { slot, NOSE } from './raceday.js';
+export const NB = 12, WIDE = .80, LONG = 2.25, TALL = .42;             // places; half the width, the length of a box and the height of the curtain (m). x = 0 is its front line, where the nose has to be
+// where box j is: middle of the front line and direction of the track there
+export function boxAt(j) { const s = slot(j), S = s.S + NOSE, g = Math.round(S / DS), i = ((g % M) + M) % M, f = S - g * DS, e = s.e; return { x: B.x[i] + B.tx[i] * f - B.ty[i] * e, y: B.y[i] + B.ty[i] * f + B.tx[i] * e, h: B.th[i] + B.k[i] * f }; }
+export const TONES = [[.012, .16, 1.15], [.006, .56, .085], [1.30, .018, .016], [1.45, .34, .004]];      // light: 0 blue: this one is yours, 1 green: in the box, 2 red: over the line, 3 amber: beside it
+const f2 = (x) => x.toFixed(2);
+export function makeBoxes(W) {
+  const { THREE, mat } = W, all = new THREE.Group(), blend = { side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6 };
+  const u = { uBx: { value: new THREE.Vector4(1, 1, 1, 0) }, uBo: { value: new THREE.Vector4(0, 0, 1, 0) }, uBf: { value: new THREE.Vector2(1, 0) }, tBx: { value: null } }; all.name = 'boxes'; all.visible = false;
+  const LN = `float ln(float d,float h,float w){ return clamp((h-abs(d))/w+.5,0.,1.)*min(1.,2.*h/w); }`;
+  // the places of the others
+  const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, -1, 1, -1, 0, 1, 1, 1]), 2)); g.setIndex([0, 1, 2, 2, 1, 3]); const A = new THREE.InstancedBufferAttribute(new Float32Array(NB * 4), 4), O = new THREE.InstancedBufferAttribute(new Float32Array(NB), 1); O.setUsage(THREE.DynamicDrawUsage); g.setAttribute('iA', A); g.setAttribute('iO', O); g.instanceCount = NB; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4); let placed = false;
+  const dim = new THREE.Mesh(g, mat({ ...blend, u, vs: VHEAD + `in vec2 position; in vec4 iA; in float iO; out vec2 vQ; void main(){ if(iO>.5){ gl_Position=vec4(2.,2.,2.,1.); return; } vec2 l=vec2(mix(-${f2(LONG + .1)},.16,position.x),position.y*${f2(WIDE + .08)}); vQ=l; gl_Position=proj(up3(vec3(iA.xy+vec2(iA.z*l.x-iA.w*l.y,iA.w*l.x+iA.z*l.y),.006))); }`,
+    fs: HEAD + LIGHT + LN + `uniform vec4 uBx; in vec2 vQ; void main(){ float x=vQ.x,y=abs(vQ.y),wx=max(fwidth(x),1e-4),wy=max(fwidth(y),1e-4),i=clamp((${f2(WIDE)}-y)/wy+.5,0.,1.); float a=max(ln(x,.035,wx)*i,ln(y-${f2(WIDE - .03)},.02,wy)*clamp(-x/wx+.5,0.,1.)*smoothstep(-${f2(LONG)},-.2,x))*.5*uBx.a; if(a<.004) discard; vec3 c=vec3(1.5); oC=vec4(c/(1.+c.x)*a,a); oM=vec4(0.); }` })); dim.frustumCulled = false; dim.renderOrder = 31; dim.name = 'grid'; all.add(dim);
+  // the own one: field on the ground, three curtains, the sign
+  const P = [], U = [], I = [], quad = (t, q) => { const b = P.length / 3; for (const [x, y, z, a, c] of q) { P.push(x, y, z); U.push(a, c, t); } I.push(b, b + 1, b + 2, b + 2, b + 1, b + 3); }, w = WIDE + .1, x0 = -LONG - .1, x1 = .16;
+  quad(0, [[x0, -w, .007, x0, -w], [x1, -w, .007, x1, -w], [x0, w, .007, x0, w], [x1, w, .007, x1, w]]); for (const s of [-1, 1]) quad(1, [[-LONG, s * WIDE, 0, -LONG, 0], [0, s * WIDE, 0, 0, 0], [-LONG, s * WIDE, TALL, -LONG, 1], [0, s * WIDE, TALL, 0, 1]]); quad(1, [[0, -WIDE, 0, 0, 0], [0, WIDE, 0, 0, 0], [0, -WIDE, TALL, 0, 1], [0, WIDE, TALL, 0, 1]]); quad(2, [[0, 0, 0, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1], [0, 0, 0, 1, 1]]);
+  const go = new THREE.BufferGeometry(); go.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); go.setAttribute('uv3', new THREE.BufferAttribute(new Float32Array(U), 3)); go.setIndex(I); go.boundingSphere = g.boundingSphere;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const tx = u.tBx.value = new THREE.CanvasTexture(cv); tx.generateMipmaps = true; tx.minFilter = THREE.LinearMipmapLinearFilter; tx.anisotropy = 8;
+  const own = new THREE.Mesh(go, mat({ ...blend, u, vs: VHEAD + `in vec3 position,uv3; uniform vec4 uBo; out vec3 vU; void main(){ vec3 l=position; vec3 c=up3(vec3(uBo.xy+vec2(uBo.z*l.x-uBo.w*l.y,uBo.w*l.x+uBo.z*l.y),l.z)); if(uv3.z>1.5){ c.y=1.45; float d=distance(c,cameraPosition),s=max(1.,d/20.); c+=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0])*(uv3.x-.5)*1.02*s; c.y+=uv3.y*.765*s; } vU=uv3; gl_Position=proj(c); }`,
+    fs: HEAD + LIGHT + LN + `uniform vec4 uBx; uniform vec2 uBf; uniform sampler2D tBx; in vec3 vU; void main(){ vec3 c=uBx.rgb; float a=0.; vec2 q=vU.xy,w=max(fwidth(q),vec2(1e-4));
+      if(vU.z<.5){ float x=q.x,y=abs(q.y),wy=max(fwidth(y),1e-4),i=clamp((${f2(WIDE)}-y)/wy+.5,0.,1.)*clamp((x+${f2(LONG)})/w.x+.5,0.,1.),in_=i*clamp(-x/w.x+.5,0.,1.),bk=smoothstep(-${f2(LONG)},0.,x); float fr=ln(x-.0,.07,w.x)*i,sd=ln(y-${f2(WIDE - .035)},.035,wy)*in_,rr=ln(x+${f2(LONG - .035)},.035,w.x)*in_;
+        vec2 t=vec2(.5-q.y/1.12,(x+2.02)/1.78); float nr=t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.?texture(tBx,vec2(t.x*.5,t.y)).r:0.; float e=max(fr,max(sd,rr*.7)); a=max(in_*mix(.52,.80,bk),e*.96); c=mix(c,mix(c,vec3(1.7),.62)*1.25,e); c=mix(c,vec3(1.75),nr); a=max(a,nr*.95); }
+      else if(vU.z<1.5){ float k=1.-q.y; a=.72*k*k*uBf.x; c*=1.5; }
+      else { vec4 t=texture(tBx,vec2(.5+q.x*.5,.625+q.y*.375)); c=mix(c,vec3(1.75),t.r); a=t.g*.94*uBf.y; }
+      a*=uBx.a; if(a<.004) discard; c=c/(1.+max(c.r,max(c.g,c.b))); oC=vec4(c*a,a); oM=vec4(0.); }` })); own.frustumCulled = false; own.renderOrder = 32; own.name = 'own'; all.add(own);
+  let num = '', mine = -1, cnt = 0; const draw = (t) => {      // left half: the number on the ground, long drawn. Right half, upper part: the sign, plate in green, figures in red
+    const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, 256, 256); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#f00'; c.font = '800 200px InterX,Inter,sans-serif'; const wd = c.measureText(t).width; c.setTransform(Math.min(1, 112 / wd), 0, 0, 1.42, 64, 232); c.fillText(t, 0, 0); c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = '#0f0'; c.beginPath(); c.roundRect ? c.roundRect(134, 4, 116, 72, 14) : c.rect(134, 4, 116, 72); c.fill(); c.beginPath(); c.moveTo(180, 75); c.lineTo(204, 75); c.lineTo(192, 92); c.closePath(); c.fill(); c.globalCompositeOperation = 'lighter'; c.fillStyle = '#f00'; c.font = '800 58px InterX,Inter,sans-serif'; c.fillText('P' + t, 192, 61); c.globalCompositeOperation = 'source-over'; tx.needsUpdate = true; };
+  // q = { place: 1..12, n: karts in the race, a: 0..1 how bright, tone: see TONES, far: 0..1 the sign above it } or null = no light
+  return { mesh: all, set(q) {
+    if (!q || q.a < .004) { all.visible = false; return; } if (!placed) { placed = true; for (let j = 0; j < NB; j++) { const p = boxAt(j); A.setXYZW(j, p.x, p.y, Math.cos(p.h), Math.sin(p.h)); } A.needsUpdate = true; }
+    const t = String(q.place), n = Math.min(NB, q.n || NB); if (t !== num) { num = t; draw(t); } if (mine !== q.place - 1 || cnt !== n) { mine = q.place - 1; cnt = n; g.instanceCount = n; for (let j = 0; j < NB; j++) O.setX(j, j === mine ? 1 : 0); O.needsUpdate = true; const p = boxAt(mine); u.uBo.value.set(p.x, p.y, Math.cos(p.h), Math.sin(p.h)); }
+    const c = TONES[q.tone || 0]; u.uBx.value.set(c[0], c[1], c[2], q.a); u.uBf.value.set(q.wall === undefined ? 1 : q.wall, q.far || 0); all.visible = true;
+  } };
+}

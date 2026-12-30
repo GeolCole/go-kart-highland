@@ -84,13 +84,13 @@ export const ASK = {
   A: ['Pick a button for Start', 'Press it now. While you drive, the same button puts you back on the track.'], MENU: ['Pick a button for Pause', 'Press it now. In the menus it goes back.'], Y: ['Pick a button for Camera', 'Press it now.'],
   UP: ['Press up on the D-pad', 'It moves you through the menus. No D-pad? Press the button you want for up.'], DOWN: ['And now down', ''], LEFT: ['And now left', ''], RIGHT: ['And now right', ''],
   dead: 'Nothing happens? Put the switch on the wheel to PC, or if it has no PC, try the other position. The software of its maker has to be installed.',
-  check: ['Your wheel is ready', 'Turn it and press the pedals: the picture follows you.'],
+  check: ['Your wheel is ready', 'Turn it and press the pedals: the picture follows you.'], round: 'Turn it and press the pedals: the picture follows you.<br>Does it turn the other way? Do it again.',      // round: only for makers we do not know. An axis that counts the other way round and somebody who turns left first look the same as a usual wheel
 };
 const CROSS = ['UP', 'DOWN', 'LEFT', 'RIGHT'], KEYS = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'VIEW', 'MENU', 'LS', 'RS', ...CROSS];
 export class Setup {
   constructor(get) { this.get = get; this.reset(); }
-  reset() { this.dev = new Map(); this.t = this.p = this.good = this.v = 0; this.dt = 0; this.need = ['turn', 'middle', 'RT', 'LT', 'A', 'MENU', 'Y', 'UP']; this.done = []; this.k = 'find'; this.up = this.w = this.press = this.set = this.wheel = null; this.key = ''; this.std = false; this.twice = 0; this.left = null; this.said = false; this.ctl = {}; this.used = new Set(); }
-  get ask() { const q = ASK[this.up ? 'up' : this.k === 'turn' ? this.left ? 'left' : this.twice ? 'more' : 'turn' : this.k]; return this.dead ? [q[0], ASK.dead] : q; }
+  reset() { this.dev = new Map(); this.t = this.p = this.good = this.v = 0; this.dt = 0; this.need = ['turn', 'middle', 'RT', 'LT', 'A', 'MENU', 'Y', 'UP']; this.done = []; this.k = 'find'; this.up = this.w = this.press = this.set = this.wheel = null; this.key = ''; this.std = false; this.twice = 0; this.left = null; this.said = false; this.way = 0; this.ctl = {}; this.used = new Set(); }
+  get ask() { const q = ASK[this.up ? 'up' : this.k === 'turn' ? this.left ? 'left' : this.twice ? 'more' : 'turn' : this.k]; return this.dead ? [q[0], ASK.dead] : this.k === 'check' && this.w && !this.w.sure ? [q[0], ASK.round] : q; }
   // nothing arrives: set to a console, or without the software of the maker, the browser sees no wheel at all or one that does not move
   get dead() { if (this.k === 'find') return this.t > 7; if (this.k !== 'turn' || this.left || this.twice || this.t < 9) return false; for (const d of this.dev.values()) { const m = isWheel(d.id) ? .01 : MOVED; for (const a of d.a) if (!a.hat && (a.even || a.far > m)) return false; } return true; }
   // some programs show the same wheel a second time, as an Xbox device: that one is not offered a set-up of its own
@@ -112,7 +112,7 @@ export class Setup {
     const L = this.now = this.list(), k0 = this.k + !!this.up; this.dt = dt = Math.min(dt, .1); this.t += dt; this.good = Math.max(0, this.good - dt); const seen = new Set();
     for (const g of L) {
       seen.add(g.index); let D = this.dev.get(g.index); if (!D || D.id !== g.id) { D = { id: g.id, i: g.index, a: [], b: [], b0: Array.from(g.buttons, val), g }; this.dev.set(g.index, D); } D.g = g; D.b = Array.from(g.buttons, val);
-      for (let j = 0; j < g.axes.length; j++) { const x = g.axes[j], A = D.a[j] || (D.a[j] = new Axis(x)); A.see(x, dt, this.k === 'turn' ? Math.max(.004, .06 * Math.abs(x - A.f)) : this.k === 'middle' ? Math.max(.003, .05 * this.w.go) : this.k === 'RT' || this.k === 'LT' ? this.t > 2.5 ? .14 : .05 : .02); }
+      for (let j = 0; j < g.axes.length; j++) { const x = g.axes[j], A = D.a[j] || (D.a[j] = new Axis(x)); A.see(x, dt, this.k === 'turn' ? Math.max(.004, .06 * Math.abs(x - A.f), 1.3 * A.step) : this.k === 'middle' ? Math.max(.003, .05 * this.w.go, 1.3 * A.step) : this.k === 'RT' || this.k === 'LT' ? this.t > 2.5 ? .14 : .05 : .02); }
     }
     for (const i of this.dev.keys()) if (!seen.has(i)) this.dev.delete(i); if (this.w && !this.dev.has(this.w.i)) { this.reset(); return true; }      // the wheel was unplugged: from the beginning
     if (this.k === 'find') { if (L.length) this.next(); } else if (this.k === 'check') this.live(); else if (this.good > 0) { /* a moment to see that it has worked */ } else if (this.k === 'turn') this.quarter(); else if (this.k === 'middle') this.middle(); else if (this.k === 'RT' || this.k === 'LT') this.foot(); else this.button();
@@ -120,15 +120,15 @@ export class Setup {
   }
   // which axis turns? The one that has moved most and passes through the values in between (a cross jumps, a pedal lies at one end)
   quarter() {
-    const L = this.left; if (L && !L.back) { const d = this.dev.get(L.i), a = d && d.a[L.j]; if (!a) this.left = null; else if ((a.x - L.f) * Math.sign(L.at - L.f) < .35 * Math.abs(L.at - L.f)) L.back = true; else { this.p = 0; a.t = a.sum = a.n = 0; return; } }      // asked again: first away from the old place
+    const L = this.left; if (L && !L.back) { const d = this.dev.get(L.i), a = d && d.a[L.j]; if (!a) this.left = null; else if ((L.at - a.x) * Math.sign(L.at - L.f) > .35 * Math.abs(L.at - L.f)) L.back = true; else { this.p = 0; a.t = a.sum = a.n = 0; return; } }      // asked again: first away from the old place
     // an unknown wheel that stood turned is straightened first: where it then stops, close to 0, is where it rests. Believed once
-    const even = (a) => !a.even && !a.hat && a.far > MOVED && Math.abs(a.f) < .9 && Math.abs(a.x) < Math.min(.05, .3 * Math.abs(a.f)); if (!L) for (const d of this.dev.values()) if (!RIGHT(d.g)) for (const a of d.a) if (even(a) && a.t > .25) { a.even = true; a.f = a.x; a.far = 0; a.still = 1; }
+    const even = (a) => !a.even && !a.hat && a.far > MOVED && Math.abs(a.f) < .9 && Math.abs(a.x) < Math.min(.16, .4 * Math.abs(a.f)); if (!L) for (const d of this.dev.values()) if (!RIGHT(d.g)) for (const a of d.a) if (even(a) && a.t > .25) { a.even = true; a.f = a.x; a.far = 0; a.still = 1; }
     let A = null, D = null, j = -1, m = MOVED; for (const d of this.dev.values()) { const own = RIGHT(d.g); d.a.forEach((a, i) => { const st = own && !i, q = !st ? Math.abs(a.x - a.f) : a.far > .01 ? Math.abs(a.x) : 0; if (!a.hat && (st || Math.abs(a.f) < .9 && a.mid > 2) && q > m) { m = q; A = a; D = d; j = i; } }); }      // a known wheel counts from 0, wherever it stood when the page opened
-    if (!A) { this.p = 0; return; } const f = A.f, sure = RIGHT(D.g); if (sure ? Math.abs(A.x) < LEAST(D.g) : L && (A.x - L.at) * Math.sign(L.f - L.at) > .35 * Math.abs(L.at - L.f) && (A.x - L.f) * Math.sign(L.f - L.at) < .5 * Math.abs(L.at - L.f)) { this.p = 0; return; }      // stands in the middle
+    if (!A) { this.p = 0; return; } const f = A.f, sure = RIGHT(D.g); if (sure ? Math.abs(A.x) < LEAST(D.g) : L && (A.x - L.at) * Math.sign(L.f - L.at) > .35 * Math.abs(L.at - L.f) && (A.x - L.f) * Math.sign(L.f - L.at) < (A.t > 2 ? .2 : .5) * Math.abs(L.at - L.f) || !sure && L && Math.abs(A.x) < .3 * Math.abs(L.at)) { this.p = 0; return; }      // stands in the middle, or close to 0 as nearly every wheel does there. If the wheel stood turned at the beginning, right of the middle is only a little beyond that place: held for 2 s it counts
     if (!sure && !L && even(A)) { this.p = 0; return; }
     this.p = clamp(A.t / HOLD, 0, 1); if (A.t < HOLD) return; const from = sure && !j && Math.abs(f) > .3 * LEAST(D.g) ? 0 : f, wrong = sure ? A.mean < 0 : A.mean < f;
-    if (wrong && !sure && !this.said) { this.said = true; this.left = { i: D.i, j, f, at: A.mean, back: false }; this.need.unshift('turn'); this.k = 'find'; this.next(); A.f = f; return; }      // to the left, or an axis that counts the other way round: asked once more, the same answer again is believed
-    this.w = { i: D.i, ax: j, from, slept: A.slept || A.still < .25, at: A.mean, go: Math.abs(A.mean - from), sure }; this.left = null; this.next();
+    if (wrong && !sure && (!this.said || this.way && Math.sign(A.mean - f) !== this.way)) { this.said = true; this.way = 0; this.left = { i: D.i, j, f, at: A.mean, back: false }; this.need.unshift('turn'); this.k = 'find'; this.next(); A.f = f; return; }      // to the left, or an axis that counts the other way round: asked once more, the same answer again is believed
+    this.way = Math.sign(A.mean - f); this.w = { i: D.i, ax: j, from, slept: A.slept || A.still < .25, at: A.mean, go: Math.abs(A.mean - from), sure }; this.left = null; this.next();
   }
   get A() { const D = this.w && this.dev.get(this.w.i); return D ? D.a[this.w.ax] : null; }
   middle() {

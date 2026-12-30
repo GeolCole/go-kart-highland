@@ -25,7 +25,7 @@ vec3 was(vec2 u,float z,ivec2 t,out float mv){ vec4 mk=texelFetch(tM,t,0); vec3 
   vec4 p=pVP*vec4(Q,1.); return vec3(p.xy/p.w*.5+.5,p.w); }
 void main(){ vec2 x=vU*uIn-.5-uJ,b=floor(x+.5),f=b-x,S=uOut/uIn; float cf=S.x>1.01?clamp(exp(-1.5*dot(f*S,f*S))*1.2,.08,1.):1.;      // cf: how near the new sample lies to this pixel (only matters when the picture is drawn smaller)
   ivec2 ib=ivec2(b),mx=ivec2(uIn)-1; vec3 m1=vec3(0.),m2=vec3(0.),cur=vec3(0.),cu2=vec3(0.),lo=vec3(9.),hi=vec3(-9.); float ws=0.,w2=0.,zn=2.,zc=1.,z4[4]; ivec2 in_=ib; float bt=2.7*uSet.w;
-  for(int k=-1;k<=1;k++) for(int i=-1;i<=1;i++){ ivec2 t=clamp(ib+ivec2(i,k),ivec2(0),mx); vec3 c=toY(min(texelFetch(tC,t,0).rgb,vec3(.9999))); vec2 d=(f+vec2(i,k))*S; float w=exp(-bt*dot(d,d)); cur+=c*w; ws+=w; w=exp(-.6*bt*dot(d,d)/(S.x*S.x)); cu2+=c*w; w2+=w; m1+=c; m2+=c*c; lo=min(lo,c); hi=max(hi,c);
+  for(int k=-1;k<=1;k++) for(int i=-1;i<=1;i++){ ivec2 t=clamp(ib+ivec2(i,k),ivec2(0),mx); vec3 c=toY(whole(texelFetch(tC,t,0).rgb,.9999)); vec2 d=(f+vec2(i,k))*S; float w=exp(-bt*dot(d,d)); cur+=c*w; ws+=w; w=exp(-.6*bt*dot(d,d)/(S.x*S.x)); cu2+=c*w; w2+=w; m1+=c; m2+=c*c; lo=min(lo,c); hi=max(hi,c);
     ${nine?'':'if((i&k&1)==1) continue; '}float z=texelFetch(tD,t,0).r; if(i==0&&k==0) zc=z; else if(i==0) z4[k<0?2:3]=z; else if(k==0) z4[i<0?0:1]=z; if(z<zn){ zn=z; in_=t; } }
   cur/=ws; cu2/=w2; m1/=9.; m2=sqrt(max(m2/9.-m1*m1,vec3(0.)));
   // where was it? every pixel by its own distance, worked out exactly for its middle. Next to a nearer thing (pole, blade, kart) there are two candidates: the one whose old colour fits the new samples wins
@@ -48,5 +48,5 @@ void main(){ vec2 x=vU*uIn-.5-uJ,b=floor(x+.5),f=b-x,S=uOut/uIn; float cf=S.x>1.
  
   n=ok?min(n+1.,15.):0.; if(oc>.5) n=min(n,2.); float go=sg*(1.-mv); if(go>.5||(gs>.5&&sg<.5&&sp>1.)) n=0.; pen*=smoothstep(1.,4.,sp);      // came out of a shadow, or into one: the old colour is worth nothing
   float a=max(1./(n+1.),mix(.16,uSet.z,still)); a=mix(a,max(a,.5),wi); a=max(a,.24*fa); if(n>1.5) a*=cf; a=max(a,max(max(see,pen),smoothstep(36.,60.,sp))); if(!ok) a=1.;
-  float dq=floor(clamp((log2(max(ln,.07))+4.)*8.6,0.,125.)+1.); oC=vec4(toC(mix(H,mix(cur,cu2,S.x>1.01?max(smoothstep(.22,.6,a),fa):smoothstep(.3,.8,a)),a)),      // where only the new picture counts, its own pixels are blended softly instead of standing there as blocks
-    (dq*16.+n)*(mv>.5||texelFetch(tM,in_,0).a<.86?-1.:1.)); }`;
+  float dq=floor(clamp((log2(max(ln,.07))+4.)*8.6,0.,125.)+1.); oC=vec4(max(vec3(0.),toC(mix(H,mix(cur,cu2,S.x>1.01?max(smoothstep(.22,.6,a),fa):smoothstep(.3,.8,a)),a))),      // never below zero: the last step takes the root of it. Where only the new picture counts, its own pixels are blended softly instead of standing there as blocks
+    (dq*16.+n)*(mv>.5||texelFetch(tM,in_,0).a<.86?-1.:1.)); if((floatBitsToUint(oC.x+oC.y+oC.z)&0x7f800000u)==0x7f800000u) oC=vec4(0.); }`;      // a broken number would stay in the memory for ever and spread: one dark pixel for one picture instead

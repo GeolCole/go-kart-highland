@@ -1,0 +1,10 @@
+// A kart that somebody else drives, in the mouth of the way out of the pits: its driver says it is just coming out, here it is still shown up to 40 cm behind that. The edge of the track must not throw it forward (until 29 Dec: 48 and 67 cm in one step)
+import { NetRace } from '../src/net.js'; import * as Q from '../src/netfmt.js'; import { Yard } from '../src/yard.js'; import { PART as P } from '../src/raceday.js'; import { makeField } from '../src/race.js';
+let bad = 0; for (const p of [P.out, P.warm]) for (const back of [0, .2, .4]) {
+  let T = 0; const r = new NetRace({ karts: makeField({ people: [], count: 2, level: 'mixed', seed: 3 }), day: { yard: new Yard(), leads: false, seats: [{ lane: 1, place: 1 }, { lane: 3, place: 1 }] }, mode: 'quali', laps: 1, seed: 3, me: 0, id: 7, limit: 120, time: () => T, cpu: () => 0 }), D = r.day, k = r.karts[1].kart, N = r.N[1], h = -1.11, X = [-33.99, 69.02], step = () => { r.step(); T = r.nstep / 960; };
+  const tell = (n, x, y) => { const v = new DataView(new ArrayBuffer(Q.HEAD + Q.REC)); Q.head(v, 1, 7, n); Q.put(v, Q.HEAD, 1, Float64Array.of(x, y, h, 1, 0, 0, 0, .3, 0), -27, { steer: 0, thr: .3, brk: 0 }, 0, 0); r.got(v); };
+  for (let i = 0; i < 960; i++) step(); D.set(1, { p: P.out, tp: 1 }); k.place(X[0] - back * Math.cos(h), X[1] - back * Math.sin(h), h, 0); N.has = true; N.last = N.in = r.nstep - 400; k.yd.put(k); step(); if (p === P.warm) D.set(1, { p, tp: 2 });
+  tell(r.nstep - 100, p === P.warm ? X[0] + .1 : X[0], p === P.warm ? X[1] - 1.4 : X[1]); r.quota = 9; r.due(); let far = 0, x = k.z[0], y = k.z[1]; const y0 = y; for (let i = 0; i < 480; i++) { step(); far = Math.max(far, Math.hypot(k.z[0] - x, k.z[1] - y)); x = k.z[0]; y = k.z[1]; }
+  const ok = far < .02 && y0 - y > .2; if (!ok) bad++; console.log(`${ok ? '  ok  ' : ' FAIL '} told "${p === P.out ? 'on the way out' : 'on the track'}", shown ${back} m behind: it goes on ${(y0 - y).toFixed(2)} m, never more than ${(100 * far).toFixed(1)} cm in a step`);
+}
+console.log(bad ? `${bad} FAILED` : 'all good'); process.exit(bad ? 1 : 0);

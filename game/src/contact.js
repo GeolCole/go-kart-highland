@@ -35,21 +35,26 @@ const wheelAt = (x) => { const f = 1 - Math.abs(x - .61) / .20, r = 1 - Math.abs
 
 const MAXC = 2 * NP, cAx = new Float64Array(MAXC), cAy = new Float64Array(MAXC), cBx = new Float64Array(MAXC), cBy = new Float64Array(MAXC), cnx = new Float64Array(MAXC), cny = new Float64Array(MAXC), cd = new Float64Array(MAXC), cmu = new Float64Array(MAXC);
 
+// is any point of one outline inside the other one (with a finger's breadth)?
+function touching(a, b, dx, dy) { const ca = Math.cos(a[2]), sa = Math.sin(a[2]), cb = Math.cos(b[2]), sb = Math.sin(b[2]), cr = ca * cb + sa * sb, sr = sa * cb - ca * sb, ox = -(dx * cb + dy * sb), oy = dx * sb - dy * cb, qx = dx * ca + dy * sa, qy = -dx * sa + dy * ca; if (dx * dx + dy * dy < 1) return true; for (let k = 0; k < NP; k++) if (sdf(ox + PX[k] * cr - PY[k] * sr, oy + PX[k] * sr + PY[k] * cr) < .02 || sdf(qx + PX[k] * cr + PY[k] * sr, qy - PX[k] * sr + PY[k] * cr) < .02) return true; return false; }
+
 export class Contacts {
-  // karts: array of physics Karts. own[i] = 0: this kart is moved by somebody else (remote), it pushes but is not pushed here
+  // karts: array of physics Karts. own[i] = 0: this kart is moved by somebody else (remote), it pushes but is not pushed here. off[i] = 1: not there (network); gh[i] = 1: ghost (race day: stands in its box); lay[i]: only karts with the same number touch (race day: who still races and who has finished).
+  // wait[pair] = 1: they were in each other when they became solid again; they feel nothing until they have been apart once
   constructor(karts, o = {}) { this.p = { ...CONTACT, ...o }; this.set(karts); }
   set(karts) {
-    const n = karts.length, m = n * (n - 1) / 2; this.k = karts; this.n = n; this.own = new Uint8Array(n).fill(1); this.off = new Uint8Array(n); this.next = new Float64Array(m); this.on = new Uint8Array(m); this.last = new Float64Array(m).fill(-9); this.t0 = new Float64Array(m); this.vIn = new Float64Array(m); this.jSum = new Float64Array(m); this.sep = new Uint8Array(m); this.step_ = 0;
+    const n = karts.length, m = n * (n - 1) / 2; this.k = karts; this.n = n; this.own = new Uint8Array(n).fill(1); this.off = new Uint8Array(n); this.gh = new Uint8Array(n); this.lay = new Uint8Array(n); this.wait = new Uint8Array(m); this.next = new Float64Array(m); this.on = new Uint8Array(m); this.last = new Float64Array(m).fill(-9); this.t0 = new Float64Array(m); this.vIn = new Float64Array(m); this.jSum = new Float64Array(m); this.sep = new Uint8Array(m); this.step_ = 0;
     this.px = new Float64Array(m); this.py = new Float64Array(m); this.A = new Int8Array(m); this.B = new Int8Array(m); let q = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { this.A[q] = i; this.B[q] = j; q++; } this.m = m; this.ev = []; this.touch = new Uint8Array(n); this.fn = new Float64Array(n); this.count = 0; this.dmax = 0;
   }
+  loose(i = -1) { for (let q = 0; q < this.m; q++) if (i < 0 || this.A[q] === i || this.B[q] === i) this.wait[q] = 1; this.wake(); }      // kart i (or everybody) has been put somewhere, perhaps on top of somebody
   wake() { this.next.fill(0); }                              // after a kart has been put somewhere else
   // once per physics step, after every kart has done its own step
   step(dt = DT) {
     const K = this.k, S = ++this.step_; this.touch.fill(0); this.fn.fill(0);
     for (let q = 0; q < this.m; q++) {
-      if (this.next[q] > S) continue; const i = this.A[q], j = this.B[q]; if (this.off[i] || this.off[j]) { this.next[q] = S + 48; this.on[q] = 0; continue; }
-      const a = K[i].z, b = K[j].z, dx = b[0] - a[0], dy = b[1] - a[1], d2 = dx * dx + dy * dy, R2 = 2 * this.p.reach; if (d2 > R2 * R2) { const gap = Math.sqrt(d2) - R2, va = Math.hypot(a[3], a[4]) + Math.hypot(b[3], b[4]); this.next[q] = S + Math.max(1, Math.floor(gap / ((va + 4) * dt))); if (this.on[q]) this.end(q, K[i].t); continue; }
-      this.pair(q, i, j, K[i], K[j], dx, dy, dt);
+      if (this.next[q] > S) continue; const i = this.A[q], j = this.B[q]; if (this.off[i] || this.off[j] || this.gh[i] || this.gh[j] || this.lay[i] !== this.lay[j]) { this.next[q] = S + 48; this.on[q] = 0; this.wait[q] = 1; continue; }
+      const a = K[i].z, b = K[j].z, dx = b[0] - a[0], dy = b[1] - a[1], d2 = dx * dx + dy * dy, R2 = 2 * this.p.reach; if (d2 > R2 * R2) { const gap = Math.sqrt(d2) - R2, va = Math.hypot(a[3], a[4]) + Math.hypot(b[3], b[4]); this.next[q] = S + Math.max(1, Math.floor(gap / ((va + 4) * dt))); if (this.on[q]) this.end(q, K[i].t); this.wait[q] = 0; continue; }
+      if (this.wait[q]) { if (touching(a, b, dx, dy)) continue; this.wait[q] = 0; } this.pair(q, i, j, K[i], K[j], dx, dy, dt);
     }
   }
   end(q, t) { this.on[q] = 0; this.last[q] = t; }

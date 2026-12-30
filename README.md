@@ -19,7 +19,8 @@ Play it at https://kartaway.colebrown-nz.workers.dev/ in a browser on a computer
 
 - Time trial with a ghost kart, medals and a shared leaderboard; laps with driving help have a list of their own.
 - Races against up to eleven computer drivers from novice to champion, online races for up to twelve people, a family challenge that passes one controller around, and two players on one screen.
-- The racing line on the track starts at your own kart and leads back to the fast line. It shows lifting or braking only when you are really too fast for the next corner.
+- A race day as at the track: a marshal waves you out of the pits, one lap to warm up, one lap that counts, then you drive to your own grid box, race, and drive back into the pits for the podium. Or a quick race that starts on the grid.
+- The racing line lies fixed on the track. Only its colours follow your speed: full throttle, foot off, or brake when you are really too fast for the next corner. It can show the whole line, only the braking, or nothing.
 - Four camera views: first person with or without the steering wheel in the picture, and a high or a low follow camera.
 - Steering wheels Thrustmaster T248, T300 and TX and Logitech G29, G920 and G923 are set up in the settings (tested with simulated devices only, no force feedback).
 - Your own driver: build, size, helmet, clothes, gloves and 24 colours, plus the colour and number of the kart.

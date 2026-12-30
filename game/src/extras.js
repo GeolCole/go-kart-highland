@@ -33,14 +33,19 @@ export class Extras {
       const M = this.medals = new Medals(test ? { store: { getItem: () => null, setItem() {} } } : {}), el = document.createElement('div'), css = document.createElement('style'); css.textContent = '.phone .mdh{display:none}.phone .mdh+div{margin-top:calc(var(--k)*20px)}'; document.head.append(css); el.style.cssText = 'display:flex;gap:.45em;align-items:center;font-weight:700;opacity:0;transition:opacity .3s;white-space:nowrap'; g.hud.edge.append(el); let t = 0;
       const adopt = () => M.adopt(g.board.rows()); adopt(); g.board.on('change', safe('medals', adopt)); g.pitRight.push(safe('medals', () => g.board.player() ? box(M, g.board.player()) : '', ''));
       g.events.push(safe('medals', (e) => { if (e.k === 'lap' && g.game.kind !== 'corner') { const r = M.lap(g.board.player(), e.lap.t * 1000, { bad: e.lap.bad, help: e.lap.help || e.lap.walls || 0 }); if (r.won) { el.innerHTML = line(r.medal); t = 4.2; } } return false; }, false));
-      g.ticks.push(safe('medals', (dt) => { if (t > 0) t -= dt; const o = t > 0 && !g.hidden ? '1' : '0'; if (el.style.opacity !== o) el.style.opacity = o; }));
+      // the laps of a race and its qualifying lap are laps like any other: a clean one can win a medal. The word comes when the large place number is gone
+      let q0 = null, n0 = 0, l0 = -9, aid = false, wait = 0; g.ticks.push(safe('medals', () => {
+        const R = g.racing, q = R && R.on && R.race && R.race.mode !== 'practice' ? R.mine : null; if (q !== q0) { q0 = q; n0 = q ? q.laps.length : 0; l0 = -9; aid = false; } if (!q) return;
+        if (q.laps.length > n0) { n0 = q.laps.length; if (Number.isFinite(q.best) && q.best === q.laps[n0 - 1]) { const r = M.lap(g.board.player(), q.best * 1000, { help: aid ? 1 : 0 }); if (r.won) { el.innerHTML = line(r.medal); wait = R.race.mode === 'quali' ? 3 : q.done ? 5 : .2; } } } if (q.lap !== l0) { l0 = q.lap; aid = false; } if (q.kart.help || q.kart.soft) aid = true;
+      }));
+      g.ticks.push(safe('medals', (dt) => { if (wait > 0 && (wait -= dt) <= 0) t = 4.2; if (t > 0) t -= dt; const o = t > 0 && !g.hidden ? '1' : '0'; if (el.style.opacity !== o) el.style.opacity = o; }));
     });
     part('party', () => { // family challenge
       const P = this.party = new Party({ g, garage: this.garage, store: this.store }); g.addMode('party', P.mode()); const Q = P.pages(); for (const k in Q) g.addPage(k, Q[k]); g.ticks.push(safe('party', (dt) => P.tick(dt))); g.events.push(safe('party', (e) => P.event(e), false)); g.pausers.push(safe('party', (w) => P.pause(w), false));
     });
     part('replay', () => { // the last minute, stored laps and crashes on television cameras
       const R = this.replay = new Replay({ g, garage: this.garage, store: this.store }), open = () => g.ui.open('replay'); g.addPage('replay', R.page()); g.pitItems.push({ t: 'Replays', d: 'Watch your laps like on TV.', on: open, after: 'Leaderboard' }); g.ticks.push(safe('replay', (dt, st) => R.tick(dt, st))); g.pausers.unshift(safe('replay', () => { if (R.on && R.q) R.pause = true; return R.on; }, false));
-      const last = { t: 'Watch the last minute', d: 'From the TV cameras. The game waits.', on: () => R.last() }; if (g.pauseItems) g.pauseItems.push({ ...last, after: 'To the pits' }); if (g.resultItems) g.resultItems.push({ ...last, d: 'All karts, from the TV cameras.', after: 'Race again' });
+      const last = { t: 'Watch the last minute', d: 'From the TV cameras. The game waits.', on: () => R.last() }; if (g.pauseItems) g.pauseItems.push({ ...last, after: 'To the pits' }); if (g.resultItems) g.resultItems.push({ ...last, d: 'All karts, from the TV cameras.', after: 'Race again' }, { t: 'Watch the start', d: 'All karts, from the lights on.', after: last.t, when: () => R.hasStart, on: () => R.watchStart() });
     });
     // "Delete my times" also empties the medals and the laps with help (main.js calls g.wipes, if it is there)
     if (g.wipes) g.wipes.push(() => { if (this.medals) this.medals.wipe(); if (this.help) this.help.wipe(); });

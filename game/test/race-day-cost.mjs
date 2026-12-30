@@ -1,0 +1,6 @@
+// What does the race day cost? Milliseconds of the engine for one picture of 1/60 s: node test/race-day-cost.mjs [seeds] [karts]
+// plain = race straight from the grid (no `day`), before = pits to box, after = lights to parked
+import { Race, makeField } from '../src/race.js'; const N = +process.argv[2] || 3, n = +process.argv[3] || 12, R = { plain: [], before: [], after: [] };
+const run = (r, end, k) => { let ms = 0, p = 0, w = 0, m = 0; while (!end(r) && r.t < 600) { const a = performance.now(); for (let s = 0; s < 16; s++) r.step(); const d = performance.now() - a; r.ev.length = 0; for (const q of r.karts) q.kart.frame(); if (p++ > 300) { ms += d; m++; if (d > w) w = d; } } R[k].push(ms / m); return r; };
+for (let s = 1; s <= N; s++) { const F = () => makeField({ people: [], count: n, level: 'mixed', seed: 40 + s }); run(new Race({ karts: F(), mode: 'race', seed: 40 + s, laps: 3 }), r => r.phase === 'over', 'plain'); const a = run(new Race({ karts: F(), mode: 'quali', day: {}, seed: 40 + s, laps: 1 }), r => r.phase === 'over', 'before'); run(new Race({ karts: F(), mode: 'race', day: {}, from: a, seed: 40 + s, laps: 3 }), r => r.day.allHome, 'after'); }
+for (const k in R) console.log(k.padEnd(7), R[k].map(x => x.toFixed(3)).join(' '), ' mean', (R[k].reduce((a, b) => a + b, 0) / R[k].length).toFixed(3));

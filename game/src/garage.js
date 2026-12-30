@@ -7,9 +7,9 @@ const clamp = (x, a, b) => x < a ? a : x > b ? b : x, mod = (x, n) => ((x % n) +
 export const TABS = ['Driver', 'Helmet', 'Clothes', 'Kart'];
 const VIS = { dark: 'Dark', mirror: 'Mirror', clear: 'Clear' }, OUT = { suit: 'Race suit', hoodie: 'Hoodie', tee: 'T-shirt' };
 const FIELDS = [['build', 'height', 'skin'], ['helmet', 'hc1', 'hc2', 'visor'], ['outfit', 'oc1', 'oc2', 'hands', 'gc', 'shoe'], ['kc1', 'kc2', 'number']];
-// what the camera looks at: angle from straight ahead (minus = from the right-hand side, the left is full of parked karts), height angle, distance, target in kart axes, lens, how far the kart stands to the right. w = so far it turns to both sides by itself (rad), T = there and back (s)
-export const SHOTS = [{ a: -.80, e: .15, d: 3.05, t: [-.02, 0, .62], f: 33, pan: .165, w: .62, T: 26 }, { a: -.62, e: .07, d: 1.95, t: [-.08, 0, .97], f: 25, pan: .125, w: .66, T: 24 }, { a: -.76, e: .22, d: 2.75, t: [.10, 0, .56], f: 31, pan: .155, w: .62, T: 26 }, { a: -1.05, e: .235, d: 3.65, t: [.10, 0, .43], f: 33, pan: .165, w: .95, T: 34 }];
-const AMIN = -2.35, AMAX = .15;
+// what the camera looks at: angle from straight ahead (minus = from the right-hand side, over the tyres; on the left there is the sun, and beyond 45 degrees the roof's first post), height angle, distance, target in kart axes, lens, how far the kart stands to the right. w = so far it turns to both sides by itself (rad), T = there and back (s)
+export const SHOTS = [{ a: .08, e: .15, d: 3.05, t: [-.02, 0, .62], f: 33, pan: .165, w: .52, T: 26 }, { a: .06, e: .07, d: 1.95, t: [-.08, 0, .97], f: 25, pan: .125, w: .62, T: 24 }, { a: .06, e: .22, d: 2.75, t: [.10, 0, .56], f: 31, pan: .155, w: .54, T: 26 }, { a: -.36, e: .235, d: 3.65, t: [.10, 0, .43], f: 33, pan: .165, w: .95, T: 34 }];
+const AMIN = -2.35, AMAX = .66;
 // the four drivers, side by side. Skin, kart colours and number are not part of them. The first one is the driver everybody starts with
 const look = ({ kc1, kc2, number, skin, ...q }) => q;
 export const DRIVERS = [
@@ -74,7 +74,7 @@ export class Garage {
 
   // ---------------------------------------------------------------- the page (plug points of ui.js / main.js, see NOTES.md)
   page() { return { title: 'Kart and look', head: () => this.head(), items: () => this.items(), html: () => '<div class="gpal"></div>', foot: () => this.foot(), scrim: 'pit', cls: 'garage', open: () => this.open(), close: () => this.close() }; }
-  open() { this.on = true; this.key = ''; this.fresh = 1; this.az = this.el = this.ph = this.go = this.hand = 0; style(); this.ears(); this.show(); }
+  open() { this.g.hooks.home && this.g.hooks.home(); this.on = true; this.key = ''; this.fresh = 1; this.az = this.el = this.ph = this.go = this.hand = 0; style(); this.ears(); this.show(); }
   close() { this.on = false; this.show(); if (this.g.cams.over === this.over) this.g.cams.over = null; if (this.dirty) { this.dirty = false; this.g.hooks.save(); } }
   // with fingers or the mouse the first colour is selected at once: page, tab, dot are three taps
   turn(n) { this.tab = mod(this.tab + n, TABS.length); this.az = this.el = this.ph = this.go = this.hand = 0; const u = this.g.ui, L = this.lines(), f = u.fam === 'touch' || u.mouse ? L.findIndex(q => q.pal) : 0; u.sel = f > 0 && this.tab ? f : 0; if (u.i) u.i[u.page] = u.sel; u.draw(); this.key = ''; this.g.hooks.beep('menu'); }
@@ -99,7 +99,7 @@ export class Garage {
   }
   side() { const S = SHOTS[this.tab]; return S.a - S.w * Math.sin(this.ph); }
   move(a, e) { const S = SHOTS[this.tab], s = this.side(); this.az = clamp(s + this.az + a, AMIN, AMAX) - s; this.el = clamp(this.el + e, .03 - S.e, .95 - S.e); this.hand = 3.5; this.go = 0; }
-  // the kart turns slowly by itself, to and fro, because on its left the parked karts stand close. Whoever turns it by hand has it for some seconds, then it goes on from the usual side
+  // the kart turns slowly by itself, to and fro, because on its left the roof with the other lanes stands close. Whoever turns it by hand has it for some seconds, then it goes on from the usual side
   camera(dt) {
     const g = this.g, st = g.game.st, S = SHOTS[this.tab], c = this.c, i = g.input, w = this.fresh ? 1 : 1 - Math.exp(-dt / .22); this.fresh = 0; if (i.lookX || i.lookY) this.move(-(i.lookX || 0) * dt * 1.5, -(i.lookY || 0) * dt * .8);
     if (this.hand > 0) this.hand -= dt; else { this.go = Math.min(1, this.go + dt / 1.6); this.ph += dt * 2 * Math.PI / S.T * this.go * (CALM() ? 0 : 1); const b = Math.exp(-dt * this.go / 1.6); this.az *= b; this.el *= b; }

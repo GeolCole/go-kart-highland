@@ -20,17 +20,18 @@ export class LapRec {
 }
 const cross = (f, a, b, lim, dir) => { for (let s = a; s < b; s += .25) { const p = f(s), q = f(s + .25); if (dir < 0 ? p >= lim && q < lim : p < lim && q >= lim) return s + .25 * Math.min(1, Math.abs(lim - p) / Math.max(1e-6, Math.abs(q - p))); } return null; };
 
-export function review(R, T) {
+// snap: a throttle that knows only on and off. Turn 1 is then a part with the foot down like turns 3 and 4
+export function review(R, T, snap = false) {
   const out = { total: T, plan: LAP, sec: [], top: [], hits: 0, slides: 0 }; if (R.n < 100) return out; const thr = (s) => R.at(F.thr, s), v = (s) => R.at(F.v, s); let carryIn = 0;
   for (const S of SEC) {
     const a = S.a, b = Math.min(S.b, L - .01), raw = (S.b >= L ? T : R.timeAt(b)) - (a <= 0 ? 0 : R.timeAt(a)) - ((S.b >= L ? LAP : planT(b)) - (a <= 0 ? 0 : planT(a))), dv = v(b) - planAt(plan.v, b), carry = dv < 0 ? Math.min(1.5, S.carry * (.55 * -dv + .45 * dv * dv)) : Math.max(-.2, -.55 * S.carry * dv), loss = raw + carry - carryIn; carryIn = carry; const q = { id: S.id, name: S.name, loss, raw, why: '', causes: [] };
-    analyse(R, S, q, a, b, thr); out.sec.push(q); if (q.hit > 1) out.hits++; if (q.slideR > .25) out.slides++;
+    analyse(R, S, q, a, b, thr, snap); out.sec.push(q); if (q.hit > 1) out.hits++; if (q.slideR > .25) out.slides++;
   }
   out.top = out.sec.filter(q => q.loss > .035).sort((x, y) => y.loss - x.loss).slice(0, 3); out.sum = out.sec.reduce((x, q) => x + q.loss, 0);
   const late = out.sec.filter(q => q.late > .18); if (late.length > 2) out.tip = `Press the throttle at the apex. You were ${(late.reduce((x, q) => x + q.late, 0) / late.length).toFixed(1)} s late in ${late.length} corners. Waiting costs up to 0.8 s a lap.`; return out;
 }
-function analyse(R, S, q, a, b, thr) {
-  const C = q.causes, i0 = R.idx(a), i1 = R.idx(b); let hit = 0, hitS = 0, sf = 0, sr = 0, wide = 0, brkMax = 0, brkI = 0, vmin = 99, vs = 0, miss = 0, rub = 0, slow = 0; const ref = S.mark >= 0 ? ACT[S.mark] : null; let pm = 99; for (let s = a; s < b; s += .5) pm = Math.min(pm, planAt(plan.v, s));
+function analyse(R, S, q, a, b, thr, snap) {
+  const C = q.causes, i0 = R.idx(a), i1 = R.idx(b); let hit = 0, hitS = 0, sf = 0, sr = 0, wide = 0, brkMax = 0, brkI = 0, vmin = 99, vs = 0, miss = 0, rub = 0, slow = 0; const ref = S.mark >= 0 && !(snap && ACT[S.mark].kind === 'half') ? ACT[S.mark] : null; let pm = 99; for (let s = a; s < b; s += .5) pm = Math.min(pm, planAt(plan.v, s));
   for (let i = i0; i < i1; i++) { const dt = R.get(i + 1, 0) - R.get(i, 0), w = R.get(i, F.v), h = R.get(i, F.hit), s = R.get(i, 1); if (h > hit) { hit = h; hitS = s; } if (R.get(i, F.con)) rub += dt; if (R.get(i, F.sf) > 1.18 && w > 6) sf += dt; if (R.get(i, F.sr) > 1.12 && w > 6) sr += dt; const br = R.get(i, F.brk); if (br > brkMax) brkMax = br; brkI += br * dt; miss += (1 - R.get(i, F.thr)) * dt; if (w < vmin) { vmin = w; vs = s; } if (w < 1.5) slow += dt; const e = R.get(i, F.e); if (Math.abs(e) > Math.abs(wide)) wide = e; }
   Object.assign(q, { hit, slideF: sf, slideR: sr, vmin: vmin * 3.6, planVmin: pm * 3.6, brkMax, brkI, miss, wide }); void vs; const add = (cost, text) => C.push({ cost, text });
   if (slow > .4) add(3, 'came to a stop');
@@ -54,12 +55,12 @@ function analyse(R, S, q, a, b, thr) {
 }
 function carryless(q) { return q.raw > q.loss + .03; }
 // one section on its own: s0 = where the recording started, end = last metre to compare
-export function section(R, i, s0 = 0, end = 1e9) {
+export function section(R, i, s0 = 0, end = 1e9, snap = false) {
   const S = SEC[i], a = Math.max(S.a, s0), b = Math.min(S.b, end, L - .01), raw = R.timeAt(b) - R.timeAt(a) - (planT(b) - planT(a)), dv = R.at(F.v, b) - planAt(plan.v, b), carry = dv < 0 ? Math.min(1.5, S.carry * (.55 * -dv + .45 * dv * dv)) : Math.max(-.2, -.55 * S.carry * dv);
-  const q = { id: S.id, name: S.name, loss: raw + carry, raw, t: R.timeAt(b), dv: dv * 3.6, why: '', causes: [] }; analyse(R, S, q, a, b, (s) => R.at(F.thr, s)); return q;
+  const q = { id: S.id, name: S.name, loss: raw + carry, raw, t: R.timeAt(b), dv: dv * 3.6, why: '', causes: [] }; analyse(R, S, q, a, b, (s) => R.at(F.thr, s), snap); return q;
 }
 // one thing to know, for the loading page and the pits; the numbers come from the plan and from the physics (work/phys4)
-export const TIPS = ['Press the throttle at the apex, the innermost point of the bend. Waiting costs 0.7 to 0.8 s a lap.', 'Turn 1 needs only a short lift: a third of a second, or two thirds at half throttle.', 'Two brake taps in the whole lap, before turn 6 and before turn 8. 20% is enough.', 'Turns 3, 4 and 9 to 15: full throttle all the way.', 'A sliding kart is slow. Turn the wheel less and wait.'];
+export const TIPS = [/* the first one is for a new player: on the first loading page and in the pits until he has a lap time (ui.js) */ 'Follow the line on the track. Blue: full throttle. Amber: let go of the throttle. Red: brake.', 'Press the throttle at the apex, the innermost point of the bend. Waiting costs 0.7 to 0.8 s a lap.', 'Turn 1 needs only half a lift: half throttle for two thirds of a second. With keys or an on and off button, stay on the throttle.', 'Two brake taps in the whole lap, before turn 6 and before turn 8. 20% is enough.', 'Turns 3, 4 and 9 to 15: full throttle all the way.', 'A sliding kart is slow. Turn the wheel less and wait.'];
 export const line = (q) => `${q.name}: ${q.why}, ${q.loss.toFixed(2)} s`;
 export function verdict(T, best, plan0 = LAP) { return T <= plan0 + .15 ? 'As good as the perfect lap.' : T <= 49.65 ? 'Faster than an experienced driver’s best.' : T <= 50.5 ? 'A good lap.' : T <= 52 ? 'A decent lap.' : T < 60 ? 'Keep going, it gets faster.' : 'Every lap helps.'; }
 export { centre, N };

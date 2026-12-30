@@ -9,7 +9,7 @@ export const SKIN_DYE = ['#c0a09f', '#aa8781', '#886d69', '#695757', '#51444b', 
 export const SKIN = ['#e9c8b6', '#d9b09a', '#bf937b', '#98705a', '#735244', '#4b352d'], HEIGHTS = Array.from({ length: 17 }, (_, i) => +(1.15 + .05 * i).toFixed(2));
 export const HELMETS = ['Plain', 'Stripe', 'Two stripes', 'Halves', 'Flame', 'Star', 'Chequered', 'Bands'], VISORS = ['dark', 'mirror', 'clear'], OUTFITS = ['suit', 'hoodie', 'tee'], HANDS = ['gloves', 'bare'];
 // Bare hands are put away until better ones are built: nobody can choose them, and whoever has them in a stored or received look drives with gloves, in the glove colour of that look. The look itself keeps "bare" (stored, sent and received as before), so with BARE = true they are back by themselves
-export const BARE = false, gloves = (a) => !BARE || a.hands !== 'bare';
+export const BARE = true, gloves = (a) => !BARE || a.hands !== 'bare';
 // In the text code the sizes of grown-ups come first (0 = 1.55 m to 8 = 1.95 m), children follow downwards (9 = 1.50 m to 16 = 1.15 m): so all codes of before mean the same, and a game older than 0.10 shows a child as 1.80 m
 const SIZE = HEIGHTS.slice(8).concat(HEIGHTS.slice(0, 8).reverse()), sizeOf = (h) => { const i = Math.round((h - 1.15) / .05); return !(h > 1) ? -1 : i >= 8 ? Math.min(i - 8, 8) : i >= 0 ? 16 - i : 16; };
 // field, number of choices
