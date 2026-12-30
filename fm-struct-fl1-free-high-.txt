@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-fl1-free-high- 153 s 2062512
+exit 0 seconds 153 cores 4
