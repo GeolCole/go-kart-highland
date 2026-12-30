@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-v3-twoday-lr 169 s 6862962
+exit 0 seconds 169 cores 4
