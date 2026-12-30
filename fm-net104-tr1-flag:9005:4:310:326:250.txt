@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-tr1-flag:9005:4:310:326:250 96 s 3859
+exit 0 seconds 96 cores 4
