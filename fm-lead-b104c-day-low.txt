@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-b104c-day-low 580 s 4773427
+exit 0 seconds 580 cores 4
