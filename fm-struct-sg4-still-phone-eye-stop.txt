@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg4-still-phone-eye-stop 127 s 2446368
+exit 0 seconds 127 cores 4
