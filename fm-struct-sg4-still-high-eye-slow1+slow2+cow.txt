@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg4-still-high-eye-slow1+slow2+cow 221 s 1116878
+exit 0 seconds 221 cores 4
