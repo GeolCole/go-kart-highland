@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-p104-d3d-phoneLow 42 s 782
+exit 0 seconds 42 cores 4
