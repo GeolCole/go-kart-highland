@@ -1,0 +1,2 @@
+frame 0 farm fm-net-z3-quick 173 s 1054
+exit 0 seconds 174 cores 4
