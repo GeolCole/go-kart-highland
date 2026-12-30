@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r1-k-race_b3-0 144 s 15855
+exit 0 seconds 144 cores 4
