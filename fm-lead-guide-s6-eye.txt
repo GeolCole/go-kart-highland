@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-s6-eye 128 s 1715936
+exit 0 seconds 128 cores 4
