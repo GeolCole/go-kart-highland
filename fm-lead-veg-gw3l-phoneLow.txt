@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-gw3l-phoneLow 41 s 1998500
+exit 0 seconds 41 cores 4
