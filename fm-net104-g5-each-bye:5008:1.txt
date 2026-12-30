@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g5-each-bye:5008:1 247 s 2434
+exit 0 seconds 247 cores 4
