@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-dx5-phone-phone 16 s 1089
+exit 0 seconds 16 cores 4
