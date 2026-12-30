@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg4-drive-phone-eye 173 s 4175968
+exit 0 seconds 173 cores 4
