@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z104-look-phoneMed 67 s 915743
+exit 0 seconds 67 cores 4
