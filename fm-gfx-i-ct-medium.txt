@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-i-ct-medium 131 s 483
+exit 0 seconds 131 cores 4
