@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-k104-medium 18 s 774
+exit 0 seconds 18 cores 4
