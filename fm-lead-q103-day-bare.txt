@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103-day-bare 607 s 4424886
+exit 0 seconds 607 cores 4
