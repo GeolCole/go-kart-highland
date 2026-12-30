@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n2-dayph 284 s 2562623
+exit 0 seconds 284 cores 4
