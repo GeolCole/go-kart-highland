@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g4-flag6:9341:4 697 s 3703
+exit 0 seconds 697 cores 4
