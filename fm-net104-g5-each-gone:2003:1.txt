@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g5-each-gone:2003:1 283 s 2708
+exit 0 seconds 283 cores 4
