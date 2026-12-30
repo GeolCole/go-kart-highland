@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z104-look-phoneLow 62 s 888532
+exit 0 seconds 62 cores 4
