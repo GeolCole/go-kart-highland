@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-le5-high_chase 79 s 1380576
+exit 0 seconds 79 cores 4
