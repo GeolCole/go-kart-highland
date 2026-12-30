@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-d3d-phone 88 s 769
+exit 0 seconds 88 cores 4
