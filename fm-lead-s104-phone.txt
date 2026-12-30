@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-phone 134 s 3782398
+exit 0 seconds 134 cores 4
