@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g-k4-phone_eye_10_4_4_0 44 s 4580514
+exit 0 seconds 44 cores 4
