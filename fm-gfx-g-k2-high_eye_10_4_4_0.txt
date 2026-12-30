@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-g-k2-high_eye_10_4_4_0 85 s 3951342
+exit 0 seconds 85 cores 4
