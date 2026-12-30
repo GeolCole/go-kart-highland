@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-rb100-d3d-phoneMed 69 s 766
+exit 0 seconds 69 cores 4
