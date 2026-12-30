@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-j-dt-high-windows 20 s 849
+exit 0 seconds 20 cores 4
