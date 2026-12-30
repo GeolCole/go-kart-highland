@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-first-trial-phone 49 s 667074
+exit 0 seconds 49 cores 4
