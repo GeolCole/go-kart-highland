@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pt9-high_low 203 s 7168981
+exit 0 seconds 203 cores 4
