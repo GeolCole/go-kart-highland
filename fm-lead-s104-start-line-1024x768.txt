@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s104-start-line-1024x768 417 s 10546291
+exit 0 seconds 417 cores 4
