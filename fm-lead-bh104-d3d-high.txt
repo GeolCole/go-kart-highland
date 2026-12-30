@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-bh104-d3d-high 182 s 775
+exit 0 seconds 182 cores 4
