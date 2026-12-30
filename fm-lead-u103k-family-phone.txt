@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-u103k-family-phone 76 s 2184982
+exit 0 seconds 76 cores 4
