@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-n103-d3d-high 136 s 785
+exit 0 seconds 136 cores 4
