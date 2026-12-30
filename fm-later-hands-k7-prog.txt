@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k7-prog 234 s 479
+exit 0 seconds 234 cores 4
