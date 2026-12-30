@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g5-each-cut:5004:1 236 s 2335
+exit 0 seconds 236 cores 4
