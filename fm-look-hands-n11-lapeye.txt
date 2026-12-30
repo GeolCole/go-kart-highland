@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n11-lapeye 232 s 4890819
+exit 0 seconds 232 cores 4
