@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-m1-bad6:2191:1 413 s 1577
+exit 0 seconds 413 cores 4
