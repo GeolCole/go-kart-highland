@@ -1,0 +1,3 @@
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/193920598711/scratchpad/frames/fm-test-guard-a/b/fm-test-guard-a/b.tzst.t'
+exit 1 seconds 0 cores 4
