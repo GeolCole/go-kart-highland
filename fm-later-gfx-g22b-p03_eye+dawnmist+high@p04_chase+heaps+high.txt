@@ -1,0 +1,2 @@
+frame 0 farm fm-later-gfx-g22b-p03_eye+dawnmist+high@p04_chase+heaps+high 180 s 702642
+exit 0 seconds 180 cores 4
