@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-cvsun_m-high 73 s 1553
+exit 0 seconds 73 cores 4
