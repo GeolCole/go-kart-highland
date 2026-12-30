@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-h-dt-phoneMed-phone 16 s 1076
+exit 0 seconds 16 cores 4
