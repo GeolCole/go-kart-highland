@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ap104-node3 173 s 10495
+exit 0 seconds 173 cores 4
