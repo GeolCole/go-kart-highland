@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-v7-show-trial 70 s 7894236
+exit 0 seconds 70 cores 4
