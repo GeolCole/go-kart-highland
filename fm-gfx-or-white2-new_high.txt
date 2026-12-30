@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-white2-new_high 1301 s 1633028
+exit 0 seconds 1301 cores 4
