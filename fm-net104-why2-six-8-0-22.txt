@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-why2-six-8-0-22 18 s 759
+exit 0 seconds 18 cores 4
