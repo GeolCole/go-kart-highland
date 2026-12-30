@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-s0-eye 68 s 840506
+exit 0 seconds 68 cores 4
