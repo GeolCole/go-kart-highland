@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-guide-w6-first-trial-phone 37 s 650874
+exit 0 seconds 37 cores 4
