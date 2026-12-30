@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-q1-flag6:9301:4 808 s 4114
+exit 0 seconds 808 cores 4
