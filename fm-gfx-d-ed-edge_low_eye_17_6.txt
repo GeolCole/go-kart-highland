@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-d-ed-edge_low_eye_17_6 49 s 6891140
+exit 0 seconds 49 cores 4
