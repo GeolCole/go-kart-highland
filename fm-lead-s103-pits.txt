@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-s103-pits 170 s 6273760
+exit 0 seconds 170 cores 4
