@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg1-still-high-eye-exit+canopy+gantry 35 s 2819
+exit 0 seconds 35 cores 4
