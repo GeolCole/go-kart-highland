@@ -1,0 +1,2 @@
+frame 0 farm fm-look-r4b-treep 110 s 6502046
+exit 0 seconds 110 cores 4
