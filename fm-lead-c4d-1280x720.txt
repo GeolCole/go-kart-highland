@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-c4d-1280x720 40 s 132254
+exit 0 seconds 40 cores 4
