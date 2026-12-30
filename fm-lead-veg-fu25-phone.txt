@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-veg-fu25-phone 86 s 11424190
+exit 0 seconds 86 cores 4
