@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-day-bare 462 s 4750392
+exit 0 seconds 462 cores 4
