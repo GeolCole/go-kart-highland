@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-first-race-phone 108 s 2116471
+exit 0 seconds 108 cores 4
