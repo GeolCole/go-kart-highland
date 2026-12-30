@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pc5-phone_low 74 s 4637311
+exit 0 seconds 74 cores 4
