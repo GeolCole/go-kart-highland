@@ -1,0 +1,2 @@
+frame 0 farm fm-race-o3-way-1 867 s 82723
+exit 0 seconds 867 cores 4
