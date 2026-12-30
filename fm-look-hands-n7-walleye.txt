@@ -1,0 +1,2 @@
+frame 0 farm fm-look-hands-n7-walleye 264 s 4186620
+exit 0 seconds 264 cores 4
