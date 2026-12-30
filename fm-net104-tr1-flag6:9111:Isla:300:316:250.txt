@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-tr1-flag6:9111:Isla:300:316:250 173 s 4587
+exit 0 seconds 173 cores 4
