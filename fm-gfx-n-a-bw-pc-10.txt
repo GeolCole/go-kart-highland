@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-n-a-bw-pc-10 599 s 582
+exit 0 seconds 599 cores 4
