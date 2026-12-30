@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-day-one 71 s 1572
+exit 0 seconds 71 cores 4
