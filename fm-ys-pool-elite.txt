@@ -1,0 +1,2 @@
+frame 0 farm fm-ys-pool-elite 148 s 222496
+exit 0 seconds 149 cores 4
