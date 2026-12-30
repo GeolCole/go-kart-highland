@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pe5-high_chase 267 s 7566213
+exit 0 seconds 267 cores 4
