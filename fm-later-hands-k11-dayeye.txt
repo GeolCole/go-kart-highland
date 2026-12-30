@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k11-dayeye 812 s 6592418
+exit 0 seconds 812 cores 4
