@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-au104-d3d-high 133 s 778
+exit 0 seconds 133 cores 4
