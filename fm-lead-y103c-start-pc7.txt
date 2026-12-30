@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-y103c-start-pc7 576 s 8265382
+exit 0 seconds 576 cores 4
