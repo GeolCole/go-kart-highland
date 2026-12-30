@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ao104-high 214 s 3313309
+exit 0 seconds 215 cores 4
