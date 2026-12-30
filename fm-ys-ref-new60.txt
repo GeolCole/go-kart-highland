@@ -1,0 +1,2 @@
+frame 0 farm fm-ys-ref-new60 173 s 2471110
+exit 0 seconds 173 cores 4
