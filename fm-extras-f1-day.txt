@@ -1,0 +1,2 @@
+frame 0 farm fm-extras-f1-day 337 s 3523940
+exit 0 seconds 337 cores 4
