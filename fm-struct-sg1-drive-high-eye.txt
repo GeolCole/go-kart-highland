@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-sg1-drive-high-eye 50 s 1214
+exit 0 seconds 50 cores 4
