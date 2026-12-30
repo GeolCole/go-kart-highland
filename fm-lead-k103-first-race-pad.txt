@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-k103-first-race-pad 198 s 3854088
+exit 0 seconds 198 cores 4
