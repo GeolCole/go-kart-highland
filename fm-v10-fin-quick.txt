@@ -1,0 +1,2 @@
+frame 0 farm fm-v10-fin-quick 380 s 4353530
+exit 0 seconds 380 cores 4
