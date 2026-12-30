@@ -1,0 +1,2 @@
+frame 0 farm fm-struct-v4-show-trial 81 s 4003809
+exit 0 seconds 81 cores 4
