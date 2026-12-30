@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-y103c-start-all 1006 s 3393
+exit 0 seconds 1006 cores 4
