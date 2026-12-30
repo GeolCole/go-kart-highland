@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-bg104-netday 97 s 3284
+exit 0 seconds 97 cores 4
