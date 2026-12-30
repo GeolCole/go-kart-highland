@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pe5-high_low 198 s 7165284
+exit 0 seconds 198 cores 4
