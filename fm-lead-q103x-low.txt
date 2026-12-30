@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-q103x-low 618 s 473
+exit 0 seconds 618 cores 4
