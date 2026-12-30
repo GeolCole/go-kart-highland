@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-dx7-high-windows 19 s 862
+exit 0 seconds 19 cores 4
