@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-u8-b 170 s 6092
+exit 0 seconds 170 cores 4
