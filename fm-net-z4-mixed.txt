@@ -1,0 +1,2 @@
+frame 0 farm fm-net-z4-mixed 421 s 318156
+exit 0 seconds 422 cores 4
