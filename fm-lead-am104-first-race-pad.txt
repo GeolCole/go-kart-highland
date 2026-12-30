@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-am104-first-race-pad 222 s 3991375
+exit 0 seconds 222 cores 4
