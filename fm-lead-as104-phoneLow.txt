@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-as104-phoneLow 78 s 3788652
+exit 0 seconds 78 cores 4
