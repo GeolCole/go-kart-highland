@@ -1,0 +1,2 @@
+frame 0 farm fm-race-r17-y-0 71 s 12470
+exit 0 seconds 71 cores 4
