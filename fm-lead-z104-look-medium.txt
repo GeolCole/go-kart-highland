@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z104-look-medium 128 s 972143
+exit 0 seconds 128 cores 4
