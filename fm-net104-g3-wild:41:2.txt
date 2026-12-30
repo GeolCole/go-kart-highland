@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g3-wild:41:2 297 s 2025
+exit 0 seconds 297 cores 4
