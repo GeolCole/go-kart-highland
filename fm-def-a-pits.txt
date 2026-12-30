@@ -1,0 +1,2 @@
+frame 0 farm fm-def-a-pits 165 s 6255887
+exit 0 seconds 165 cores 4
