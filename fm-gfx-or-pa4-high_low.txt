@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pa4-high_low 133 s 5254136
+exit 0 seconds 133 cores 4
