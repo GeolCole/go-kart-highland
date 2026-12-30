@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-av104-day-phone 253 s 2927824
+exit 0 seconds 253 cores 4
