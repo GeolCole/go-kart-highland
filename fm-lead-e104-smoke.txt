@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-e104-smoke 255 s 3252560
+exit 0 seconds 255 cores 4
