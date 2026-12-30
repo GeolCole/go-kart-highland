@@ -1,0 +1,2 @@
+frame 0 farm fm-v10-telec-new 44 s 390
+exit 0 seconds 44 cores 4
