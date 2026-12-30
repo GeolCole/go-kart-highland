@@ -1,0 +1,2 @@
+frame 0 farm fm-pit-1-spots-high 406 s 15718539
+exit 0 seconds 406 cores 4
