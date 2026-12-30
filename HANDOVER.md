@@ -6,7 +6,7 @@ For somebody, a person or an AI, who has never seen this project and wants to ru
 
 **What it is made of.** 87 JavaScript modules (2.4 MB), no framework, two npm packages: three.js for the picture, esbuild for the build. The physics of the kart is self-made and runs at 960 steps a second. All sound is calculated while you play. A small server on Cloudflare keeps the leaderboard and the online rooms.
 
-This text describes version 0.10.4 (`web/public/version.json`). The list of weak points is a draft; the final one comes with version 1.0.
+This text describes version 1.0 (`web/public/version.json`).
 
 ## 1. The first minute
 
@@ -47,6 +47,7 @@ You need Node (tried with 22) and, for the web version, Python 3 with Pillow 11.
 cd game
 node build/restore.mjs          # once per clone, and again when web/public/ has changed
 npm install
+mkdir -p dist                   # the build does not make this folder itself; restore.mjs does
 node build/build.mjs --all
 ```
 
@@ -68,18 +69,18 @@ node test/clock.test.mjs           # lap timer, 8 s
 node test/board.test.mjs           # leaderboard client, 3 s
 ```
 
-The exit code is 0 when all is well. Lines marked OPEN are known differences (section 11), not failures; the first test has two.
+The exit code is 0 when all is well. Lines marked OPEN are known differences (section 11), not failures; the first test has two. Three of the 63 `*.test.mjs` fail in every version and say nothing about the game: `physics` belongs to the older model, `weather-ground` and `weather-dry` to the unfinished weather.
 
 | Files in `game/test/` | What they are | They need |
 |---|---|---|
-| 63 × `*.test.mjs` | rules, physics, races, network, input; the first lines of each say what it checks. Most take less than a minute, `finish` one and a half; `physics4` without a letter, `net-robust`, `net-fake`, `race-player` and `direct3d` several | Node only |
+| 63 × `*.test.mjs` | rules, physics, races, network, input; the first lines of each say what it checks. Most take less than a minute, `finish` one and a half; `physics4` without a letter, `net-fake`, `race-player` and `direct3d` several, `net-robust`, `net-rough` and `net-race-day` up to ten, on a busy computer more | Node only |
 | other `*.mjs` | measuring tools: `race-run.mjs` prints one race, `race-stats.mjs` counts over many races, `race-day.mjs` over whole race days; `race-yellow.mjs` and `race-after.mjs` repeat one scene: somebody stands on the track, somebody still races after the flag | Node only |
 | `*.cjs` | the real page in a real browser with a simulated controller. Begin with `node test/smoke.cjs "$PWD/dist/Kart_Away.html" /tmp/shot_`: once through the whole page, with pictures, in two minutes or more | Playwright, not in `package.json`: `npm install --no-save playwright`, `npx playwright install chromium` |
 
 ### Release
 
 1. Build with the new version number, run the tests, look at the page on a real Windows computer and a real phone.
-2. Replace the files of `web/public/` by those of `dist/web/`; delete the old ones first, their names differ. Three files do not come from the build: `version.json` (write the new number into it) and a speed test. That is `speed.html`, a copy of `index.html` with a simulated controller, and `speed.js`: renew the copy by hand or drop both.
+2. Replace the files of `web/public/` by those of `dist/web/`; delete the old ones first, their names differ. Three files do not come from the build: `version.json` (write the new number into it; without this file `restore.mjs` stops) and a speed test. That is `speed.html`, a copy of `index.html` with a simulated controller, and `speed.js`: renew the copy by hand or drop both.
 3. If `src/netfmt.js` or `src/raceday.js` changed, copy them to `web/src/`: page and server must use the same rules. If the messages changed, raise `PROTO` in `netfmt.js`.
 4. Push. Cloudflare publishes every push to the connected branch. There is no staging step.
 
@@ -135,7 +136,7 @@ One picture, step by step:
 
 - **Start values** stand in `cfg` at the top of `main.js` (view, picture, camera), `SHOW0` in `hud.js` (displays), `DEFAULTS` in `input.js` (controllers, keys), `FINGERS` in `touch.js` (phones) and `RACE0` in `racing.js` (race). From the seat the head looks straight ahead and keeps still (`lookIn` and `head` are 0); phones steer with two arrows on the left.
 - **A new start value does not reach people who have played before.** Their browser keeps the old one (`localStorage`, key `highlands-kart-1`) with a number, `cfg.ver`, now 6. Raise it and add a step in `main.js` that replaces the old value only where nobody has touched it. Pattern: step 6; for phones `carry()` in `touch.js`. `test/settings.cjs` tries old and damaged settings.
-- **Where the displays stand** is decided only in `resize()` of `hud.js`: one block at the top left, the same in every view, nothing at the bottom, where hands and karts are. With two players `split.js` places them.
+- **Where the displays stand** is decided only in `resize()` of `hud.js`: one block at the top left, the same in every view, nothing at the bottom, where hands and karts are. The small line at the top moves aside for the board on the arch (`meets()`). With two players `split.js` places them.
 - The graphics chip in use is named under *Settings, Picture* (`cardName()` in `tune.js`, not on phones): a laptop with two chips can give the browser the slow one.
 
 ## 4. Map of the files
@@ -178,7 +179,7 @@ In `game/src/` if no folder is given. "Uses" names only what matters.
 | `avatar.js`, `kartlook.js`, `garage.js`, `faces.js` | look of driver and kart as a short text code; page to choose it |
 | `extras.js`, `tune.js`, `awake.js` | optional parts; automatic picture quality, name of the graphics chip; keeps phones awake |
 | `greybox.js`, `line.js` | plain grey world for tests and when the real one fails |
-| `world.js` | builds and draws the real world, levels in `QUALITY`, shadows |
+| `world.js` | builds and draws the real world, levels in `QUALITY`, shadows. When a long lens looks far away (replay), `fdist()` moves the shadow map of the other karts there |
 | `gfx/pack.js`, `gfx/glsl.js` | reader for the asset packs; shader code shared by all |
 | `gfx/near.js`, `gfx/gnd.js`, `gridbox.js`; `gfx/far.js`, `gfx/struct.js` | track, tyre walls, belts, lawn, painted start boxes; sky, mountains, distant trees, everything built |
 | `gfx/plants.js`, `gfx/cards.js`, `gfx/cuts.js` | plants: placing, flat twigs (computers), solid outlines (phones) |
@@ -334,13 +335,13 @@ They sit in the same kart as the player: a wheel angle and two pedals, no extra 
 
 | Class | Skill | Laps alone on the track in s: best, fastest tenth, median, slowest tenth, worst |
 |---|---|---|
-| novice | 0.02–0.20 | 51.2, 53.7, 59.2, 62.2, 70.7 |
-| average | 0.30–0.46 | 51.2, 52.2, 53.9, 55.5, 58.0 |
-| club | 0.56–0.68 | 48.9, 49.5, 51.2, 53.4, 58.0 |
-| expert | 0.80–0.86 | 48.9, 49.0, 49.5, 50.1, 50.4 |
-| elite | 0.95–1.0 | 48.8, 48.8, 49.0, 49.6, 50.4 |
+| novice | 0.02–0.20 | 54.9, 57.0, 59.7, 63.3, 80.7 |
+| average | 0.30–0.46 | 50.9, 52.4, 54.0, 55.9, 66.9 |
+| club | 0.56–0.68 | 49.6, 50.3, 51.2, 52.4, 66.4 |
+| expert | 0.80–0.86 | 49.1, 49.3, 49.6, 50.2, 51.1 |
+| elite | 0.95–1.0 | 48.9, 49.1, 49.2, 49.4, 49.8 |
 
-(60 laps per class.) With "close racing", drivers more than 4 s ahead of the person lift earlier, those more than 4 s behind try harder: less than 0.5 s a lap, can be switched off.
+(300 drivers and 600 flying laps per class: laps 2 and 3 of a standing start, 219 kg with kart.) With "close racing", drivers more than 4 s ahead of the person lift earlier, those more than 4 s behind try harder: less than 0.5 s a lap, can be switched off.
 
 Three rules keep the field moving (`ai.js`):
 
@@ -348,7 +349,7 @@ Three rules keep the field moving (`ai.js`):
 - **Yellow flag for a person** who stands, crawls or has just set off again (below 5.2 m/s or 45 % of the usual speed there, until above 6.5 m/s or 60 %). The others slow down gently (2.2 m/s²), leave room and do not overtake into the gap (`yellow()`).
 - **After their own finish** they keep the pace of a person who still races and let him past (`letBy()`).
 
-With the same seeds, jams at the start went from 5 (0.10.3) to 0 in 72 race days with a slow person, and from 17 to 5 in 96 quick races with a quick one. Into the pits the drivers queue one by one (`tail()` in `day.js`).
+Tried with simulated people: no jam after the start in 72 race days with a slow person (before these rules 5), 5 in 96 quick races with a quick one (before 17). Into the pits the drivers queue one by one (`tail()` in `day.js`).
 
 ### Race day
 
@@ -366,6 +367,8 @@ Grid places: `slot()`, one every 1.8 m, in turn left and right. A quick race has
 
 **The finish.** A marshal waves the chequered flag, from 55 m before the leader's finish until 2.5 s after the last one, and the board on the arch fills with the finishing order. `finish.js` reads both from the race alone, so every page shows the same and nothing is sent. On phones the board keeps its painted picture.
 
+**Karts that nobody can hit.** On a race day somebody who has finished and somebody who still races drive through each other, and a ghost through everybody (`solid()` in `raceday.js`). Such a kart looks like every other one and turns to glass only when it comes near: it begins at 14 m, from 7 m down it is all glass. `glass()` in `racing.js` writes the share, 0 to 1, into `gh` of its state. Up to the start it is always glass.
+
 ### Online races
 
 - **Who computes what.** Each page computes its own kart and sends it 15 times a second (31 bytes). One page also computes the computer drivers. The server simulates nothing: it passes states on, decides about the room, waves, start, order and result, and drops impossible states.
@@ -373,7 +376,7 @@ Grid places: `slot()`, one every 1.8 m, in turn left and right. A quick race has
 - **Touches.** Each side computes the push on its own screen. Then they compare, and only the missing part is added, so a push counts once on both screens.
 - **Clock.** The best of several quick answers of the server. Corrections are bent in slowly (6 ms a second).
 - **Lost connection.** After 2 s without news a kart is a ghost that nobody can hit. A place is kept for 15 s. If the page with the computer drivers is lost, another one takes over.
-- **The end of a race.** Only the room closes a race, and every page shows its table (`seal()` in `net.js`). A driver hears his place when everybody who was near him at the line has been heard of, at most 18 s later. Laps counted while the line was dead are taken back (`undo()`), laps the room did not accept are said again. Computer drivers still on their way when the last person has finished get a time from their pace (`rest()` in `netfmt.js`). Tried with lines that die or stick right at the finish: in 110 of 112 race days all pages showed the right table (0.10.3: 71), two ran into the time limit of the test.
+- **The end of a race.** Only the room closes a race, and every page shows its table (`seal()` in `net.js`). A driver hears his place when everybody who was near him at the line has been heard of, at most 18 s later. Laps counted while the line was dead are taken back (`undo()`), laps the room did not accept are said again. Computer drivers still on their way when the last person has finished get a time from their pace (`rest()` in `netfmt.js`). Tried with lines that die or stick right at the finish: in 110 of 112 race days all pages showed the right table (before: 71), two ran into the time limit of the test.
 - **Rooms** have a code of four letters, no accounts. For tests, `LocalRoom` and `fake(n)` in `net.js` run a room with bad lines inside one Node process.
 
 ## 9. Pictures and sound
@@ -410,7 +413,7 @@ Nothing is a recording. `kart.worklet.js` runs on the audio thread and computes 
 5. **A white page, only on Windows.** Browsers there translate shaders to Direct3D, which refuses `textureLod` on a shadow map in a vertex shader. Rule: use the macros in `gfx/glsl.js`, let a test search every shader (`direct3d.test.mjs`), try real Windows early.
 6. **One-off work makes the hitches**, not the load of every picture: a sign painted at the finish, the first use of a shader, code that runs for the first time. Rule: do it behind the loading page (`firstDraws` in `world.js`), while people wait (`rehearse()` in `net.js`), or in slices of a few milliseconds.
 7. **Two surprises of phones.** A canvas is empty after a change of size: black flashes. Low power mode looks like a slow game. Rule: change the size only directly before drawing (`main.js`); first find out how many pictures the device allows (`tune.js`).
-8. **One race proves nothing.** All lap times were wrong for a while because two parts of `race.js` used the same field; no single race looked odd, the statistics did. The network test was green with its one seed; with 20 seeds version 0.10.3 passed 4 of them. Rule: seeds for every kind of chance, many races, sums that must add up (`race-stats.mjs`; `W0=7 node test/net-robust.test.mjs`).
+8. **One race proves nothing.** All lap times were wrong for a while because two parts of `race.js` used the same field; no single race looked odd, the statistics did. The network test was green with its one seed; with 20 seeds the same version passed 4 of them. Rule: seeds for every kind of chance, many races, sums that must add up (`race-stats.mjs`; `W0=7 node test/net-robust.test.mjs`).
 9. **Tests with invented situations missed faults between two parts**, each of them right. Rule: also play the whole game with simulated people, from the first page to the end of a race day (`race-day.mjs`, the `*.cjs` files).
 10. **A message into a dead line is lost without an error.** Rule: never build a state from single messages alone; compare complete lists after a new connection (`agree()` in `net.js`).
 11. **Two computers must not answer the same question.** Every page closed the race by itself, from what it had heard; with bad lines the tables differed. Rule: one place decides and says so: the room about laps, places and the end of a race, the page that drives a kart about whether it is solid (`veil` in `netfmt.js`). Rules that both sides need are exact copies of files without side effects (`raceday.js`, `netfmt.js`).
@@ -419,7 +422,9 @@ Nothing is a recording. `kart.worklet.js` runs on the audio thread and computes 
 14. **A mask that decides about shadows needs a soft edge.** One told whether a shadow moves or lies still. Its edge was hard, so neighbouring points of one shadow got different answers, and the smoothing drew a bright jagged line between them. Rule: let such a mask fade, here over 40 cm (`manS()` in `gfx/glsl.js`).
 15. **The fastest calculated lap is not the best plan.** Rule: calculate several styles with few, clear actions, let an independent simulator drive each some hundred times with human timing errors, then choose (`src/lap/styles.py`).
 
-## 11. Weak points (draft)
+## 11. Weak points
+
+All tests ran without a graphics card and with simulated controllers, wheels, phones and lines. Sound was checked by its numbers, not by ear.
 
 **Physics**
 - Speed, engine and sound come from one on-board video on a dry track. The grip was chosen so that it fits the side force in this video and two known lap times. Dust, asphalt, lawn, tyre walls, contacts, centre of gravity and inertia are estimates. Nobody has reported a lap driven to this plan on the real track.
@@ -429,20 +434,28 @@ Nothing is a recording. `kart.worklet.js` runs on the audio thread and computes 
 - After a slide the kart gains speed a little too fast: 1.3 km/h on average at the end of the six slides in the video. Against the older model it is 0.75 km/h slower at the exit of turn 8, and with full throttle at 30 km/h it corners up to 0.10 g harder.
 - The inside rear wheel gets light but never leaves the ground; real karts lift it. A kart that rolls along a tyre wall at a small angle stays pressed against it.
 
-**Races**
-- Of the 96 quick races with a quick person 5 still had a jam after the start. In 2 a driver stood for up to 20 s: a marshal had set him down right beside the tyres, and with full lock a kart reaches only 0.35 m/s in 3 s.
-- Online with twelve people, somebody whose line needs more than 200 ms can see two distant karts inside each other for about a second. Some networks let no online race through; the game then gives up after about 10 s and says so.
-- No login: names can be used twice, and lap times are only checked for being possible.
+**Driving and races**
+- There is no force feedback; browsers offer none for wheels. The arrows, the standard on phones, cost about 3 s a lap against the stick (a simulated person, best lap in half an hour: 53.9 and 50.5 s).
+- Of 96 simulated quick races with a quick person 5 had a jam after the start. In 2 a driver stood for up to 20 s: a marshal had set him down right beside the tyres, and with full lock a kart reaches only 0.35 m/s in 3 s. For the same reason a kart can creep for about 4 s after a pile-up.
+- Two players on one screen: karts that have finished look solid, although one drives through them.
+
+**Online**
+- Somebody loads the page again on the way home after a full race: in about 1 of 9 tries two karts stand in each other in the lanes until the next race.
+- Twelve people and a line slower than 200 ms: two distant karts can stand in each other for up to 1.4 s on that screen.
+- In the lobby the list can move under the finger when somebody comes or goes.
+- Some networks let no online race through; the game gives up after about 10 s and says so. No login: names can be used twice, and lap times are only checked for being possible.
 
 **Picture**
+- From very near: the fingers of a fist, faces and clothes of the marshals, small gaps at elbow and armpit of the sleeves, hard edges on the trees beside the road.
+- Far plants are set for this evening sun (`FSUN`, `FL` in `gfx/cards.js`); with a higher sun they come out too bright. Two of the five forms of gum tree get visibly lighter or darker when they change to the far picture. On phones, golden bushes are greener far away than near; on the lowest level some distant trees look coarse, and junipers that pass close by show large pointed branches.
 - A kart right in front of the camera fades, its shadow stays. The shadow of the pole at the way into the pits has an edge like a comb when you drive past fast. The bend at metre 115 shines white in the low sun.
-- Far plants are set for this evening sun (`FSUN`, `FL` in `gfx/cards.js`); with a higher sun they come out too bright. Two of the five forms of gum tree get visibly lighter or darker when they change to the far picture. On phones, golden bushes are greener far away than near, and on the lowest level junipers that pass close by show large pointed branches.
-- Faces and clothes of the marshals are simple. The sleeves of the drivers show small gaps at elbow and armpit in some positions of the wheel, seen from outside.
+- The film of the podium shows the suits of an older version. On phones the small line at the top can touch the painted board on the arch.
 
 **Code and devices**
 - One track only (section 6). Very long lines and short names. Comments are good, but some are out of date or name scripts that are not in this repository.
-- **Only one real steering wheel has been tried:** a Thrustmaster, by a player, and it worked well. All other makers were only simulated. There is no force feedback. With a wheel of an unknown maker the axis may come out mirrored; the set-up page lets you repeat it.
-- **Real controllers, phones and graphics cards are known from single reports of players only.** Controllers drive well by these reports; dead zones, vibration and the feel of the stick were set with a simulated one. All tests drew their pictures without a graphics card. One laptop with two graphics chips shows 40 to 80 pictures a second on Ultra, but only after Windows was told to use the fast one for the browser; with the other one it was 5.
+- **Only one real steering wheel has been tried:** a Thrustmaster, by a player, and it worked well. With a wheel of an unknown maker the axis may come out mirrored; the set-up page lets you repeat it.
+- **Real controllers, phones and graphics cards are known from single reports of players only.** Controllers drive well by these reports; dead zones, vibration and the feel of the stick were set with a simulated one.
+- Windows gives the browser the weaker of two graphics chips until it is told otherwise. One laptop showed 40 to 80 pictures a second on Ultra with the strong one, 5 with the other.
 
 ## 12. Sources, licences, credits
 

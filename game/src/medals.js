@@ -29,10 +29,11 @@ export function disc(m, on = true, size = '1em') {
 }
 // next to a name: the best medal of this driver, or nothing
 export const badge = (M, name) => { const m = M.of(name); return m ? `<span class="md1" title="${m.name}" style="margin-left:.45em">${disc(m)}</span>` : ''; };
+const lapT = (ms) => { const c = Math.round(ms / 10), s = (c % 6000 / 100).toFixed(2); return c < 6000 ? s : `${Math.floor(c / 6000)}:${s.padStart(5, '0')}`; };
 // right-hand side of the pit screen: all four with their times, won ones filled, and what is missing for the next one
 export function box(M, name) {
   const b = M.best(name), have = MEDALS.indexOf(medalOf(b)), i0 = have < 0 ? 9 : have, n = nextOf(b), row = MEDALS.slice().reverse().map((m) => { const on = MEDALS.indexOf(m) >= i0; return `<span style="display:flex;flex-direction:column;align-items:center;gap:calc(var(--k)*7px);flex:1">${disc(m, on, 'calc(var(--k)*46px)')}<b style="font:800 calc(var(--k)*27px)/1 InterT,InterX,sans-serif">${secs(m)}</b><span style="font-size:calc(var(--k)*22px);font-weight:500;color:rgba(255,255,255,.82);white-space:nowrap">${m.name}</span></span>`; }).join('');
-  return `<h3 class="mdh">Medals</h3><div class="mdr" style="display:flex;padding-top:calc(var(--k)*6px)">${row}</div><div class="${b === null ? 'mdh' : 'mdn'}" style="margin-top:calc(var(--k)*14px);font-size:calc(var(--k)*25px);font-weight:500;color:rgba(255,255,255,.86)">${b === null ? 'For one clean lap, also in a race.' : !n ? 'All medals won.' : `${missing(b).toFixed(2)} s to ${n.id === 'plan' ? 'the perfect lap' : n.name.toLowerCase()}`}</div>`;
+  return `<h3 class="mdh">Medals</h3><div class="mdr" style="display:flex;padding-top:calc(var(--k)*6px)">${row}</div><div class="${b === null ? 'mdh' : 'mdn'}" style="margin-top:calc(var(--k)*14px);font-size:calc(var(--k)*25px);font-weight:500;color:rgba(255,255,255,.86)">${b === null ? 'For one clean lap, also in a race.' : `Your record ${lapT(b)}: ${!n ? 'all medals won' : `${missing(b).toFixed(2)} s to ${n.name.toLowerCase()}`}`}</div>`;
 }
 // after the lap: one quiet line below the lap time. ms = that lap
 export const line = (m, ms) => `${disc(m, true, '1.25em')}<span>${m.id === 'plan' ? `${Math.round(ms) < m.ms ? 'Faster than' : 'As fast as'} the perfect lap` : m.name + ' medal'}</span>`;

@@ -6,7 +6,7 @@ import { fmt, sgn } from './hud.js';
 import { DT, stands } from './phys.js';
 import { DayRun } from './dayrun.js';
 import { Joy } from './joy.js';
-import { solid } from './raceday.js';
+import { solid, PART } from './raceday.js';
 export const LEVELS = { mixed: ['Mixed', 'From first-timers to champions, like on a holiday afternoon.'], novice: ['Easy', 'They brake too early and spin now and then.'], club: ['Club', 'People who come every week.'], elite: ['Champions', 'Hardly a mistake. Every tenth counts.'] };
 export const GRID = { last: ['Last', 'Everybody is in front of you.'], middle: ['Middle', 'Half of them in front, half behind.'], quali: ['Qualifying lap', 'All drive one lap at the same time. The times decide the grid.'] };
 // full = the whole day of a race without a cut, from the lanes of the pits back into them (raceday.js, dayrun.js). quick = straight to the grid
@@ -17,6 +17,10 @@ export const raceSet = (q) => { const o = { ...RACE0, ...q }, n = (x, a, b, d) =
 export const nth = (n) => n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th');
 const WAITGREEN = 'Go on green';
 const CAM = [34, 4.1, 1.1], INTRO = 4.2, clamp = (x, a, b) => x < a ? a : x > b ? b : x, sm = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, esc = (t) => String(t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+
+// How much of another kart is glass on a race day, 0 to 1. Up to the start every kart that nobody can touch is all glass (the boxes of the grid). From the green light on such a kart (whoever has finished for whoever still races, and the other way round; whoever stands in the way on the way home) looks like every other one
+// until one comes near the other: a first shimmer at 14 m, all of it at 7 m, and back in the same way. Near along the track: not over the tyres to the next straight, and nobody in the pits is near anybody on the track. a, b = their rows in the table of the day (raceday.js), s, q = their states, k, o = their karts
+export const glass = (a, b, s, q, k, o) => { if (solid(a, b)) return 0; if (a.p < PART.race || b.p < PART.race) return 1; if ((k.pz === 1) !== (o.pz === 1)) return 0; let d = Math.abs(s.s - q.s); d = Math.max(Math.hypot(s.x - q.x, s.y - q.y), .8 * Math.min(d, L - d)); return d >= 16 ? 0 : d <= 7 ? 1 : Math.max(.001, (14 - d) / 7); };
 
 export class Racing {
   // A: game, input, cfg, cams, world, hud, ui, board, beep, look(), fade(fn), view(name), setLights(n|-1), rnd()
@@ -74,7 +78,7 @@ export class Racing {
     return this.out(r.state(me));
   }
   out(s) { // the player's state with everything sound and picture want to know about the others
-    const r = this.race, W = this.A.world.karts, O = this.others; O.length = 0; this.dots.length = 0; let j = 0; const D = []; if (s.dent) D.push(s.dent); for (let i = 0; i < r.n; i++) if (i !== this.me) { const q = r.state(i); q.id = i; q.part = this.day && r.K && r.K[i] ? r.K[i].p : undefined; q.gh = r.day && !solid(r.day.K[this.me], r.day.K[i]) ? 1 : 0; if (this.net) q.z = q.gone || q.hide ? -40 : 0; q.slip = Math.max(q.slipF, q.slipR); q.w4 = r.karts[i].kart.w4; if (W) W.set(j, q); j++; O.push(q); if (!q.gone) this.dots.push({ x: q.x, y: q.y, c: r.karts[i].colour, fin: r.mode === 'race' && r.karts[i].done && !r.karts[this.me].done /* flags as long as he is still racing himself; on the way home all are dots again */ }); if (q.dent && D.length < 4) D.push(q.dent); }
+    const r = this.race, W = this.A.world.karts, O = this.others; O.length = 0; this.dots.length = 0; let j = 0; const D = []; if (s.dent) D.push(s.dent); for (let i = 0; i < r.n; i++) if (i !== this.me) { const q = r.state(i); q.id = i; q.part = this.day && r.K && r.K[i] ? r.K[i].p : undefined; q.gh = r.day ? glass(r.day.K[this.me], r.day.K[i], s, q, r.karts[this.me].kart, r.karts[i].kart) : 0; if (this.net) q.z = q.gone || q.hide ? -40 : 0; q.slip = Math.max(q.slipF, q.slipR); q.w4 = r.karts[i].kart.w4; if (W) W.set(j, q); j++; O.push(q); if (!q.gone) this.dots.push({ x: q.x, y: q.y, c: r.karts[i].colour, fin: r.mode === 'race' && r.karts[i].done && !r.karts[this.me].done /* flags as long as he is still racing himself; on the way home all are dots again */ }); if (q.dent && D.length < 4) D.push(q.dent); }
     const held = this.day ? this.D.held() : false; if (r.phase === 'grid' || this.late > 0 || held) { this.rev += ((this.phase === 'race' || held ? this.A.input.thr : 0) - this.rev) * .25; s.thr = this.rev; if (!held) s.brk = 1; s.rpm = 1450 + 1100 * this.rev; } s.others = O; s.w4 = this.mine.kart.w4; s.bog = this.mine.kart.bog; s.dents = D; s.me = this.me; s.bumps = this.bumps; s.mode = 'drive'; s.gate = 0; s.pit = 0; s.paused = false; s.id = this.me; if (this.day) this.D.out(s); return s;
   }
   pull() { // what happened since the last picture

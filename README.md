@@ -18,7 +18,7 @@ Target lap: **48.6 s** in the dry. Six lifts, two of them with a 0.4 s tap of ab
 
 ## The game
 
-Play it at https://kartaway.colebrown-nz.workers.dev/ in a browser on a computer, tablet or phone (iPhone and iPad need iOS 16.4 or newer), with an Xbox or PlayStation controller, a steering wheel, a keyboard, your thumbs or by tilting the phone.
+Version 1.0. Play it at https://kartaway.colebrown-nz.workers.dev/ in a browser on a computer, tablet or phone (iPhone and iPad need iOS 16.4 or newer), with an Xbox or PlayStation controller, a steering wheel, a keyboard, your thumbs or by tilting the phone.
 
 - Time trial with a ghost kart, medals and a shared leaderboard; laps with driving help have a list of their own.
 - Races against up to eleven computer drivers from novice to champion, online races for up to twelve people, a family challenge that passes one controller around, and two players on one screen.
@@ -28,6 +28,7 @@ Play it at https://kartaway.colebrown-nz.workers.dev/ in a browser on a computer
 - Steering wheels such as Thrustmaster T248, T300 and TX or Logitech G29, G920 and G923 can be set up in the settings. One real Thrustmaster has been tried by a player, all others only as simulated devices. There is no force feedback.
 - Your own driver: build, size, helmet, clothes, gloves and 24 colours, plus the colour and number of the kart.
 - Every display, the racing line and the driving help can be switched off. The standard setting is the plain simulation.
+- What is not good yet: [the list of weak points](HANDOVER.md#11-weak-points).
 
 Where it is:
 
