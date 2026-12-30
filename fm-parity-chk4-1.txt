@@ -1,0 +1,2 @@
+frame 0 farm fm-parity-chk4-1 177 s 1833323
+exit 0 seconds 177 cores 4
