@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-pf7-phone_chase 79 s 4899215
+exit 0 seconds 79 cores 4
