@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z103b-overlap 18 s 766
+exit 0 seconds 18 cores 4
