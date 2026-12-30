@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-r100-d3d-low 74 s 773
+exit 0 seconds 74 cores 4
