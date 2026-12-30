@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-z104-d3d-high 147 s 781
+exit 0 seconds 147 cores 4
