@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-n104-d3d-low 63 s 794
+exit 0 seconds 63 cores 4
