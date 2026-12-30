@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-t9-flag6:9308:6:76000:79000:100 178 s 1910
+exit 0 seconds 178 cores 4
