@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-floor-dhe 869 s 6753211
+exit 0 seconds 869 cores 4
