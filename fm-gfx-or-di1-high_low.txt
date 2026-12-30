@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-di1-high_low 85 s 533
+exit 0 seconds 85 cores 4
