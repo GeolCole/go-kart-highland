@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-j103-smoke 232 s 3203926
+exit 0 seconds 233 cores 4
