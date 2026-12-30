@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-n103-first-trial-phone 47 s 650405
+exit 0 seconds 47 cores 4
