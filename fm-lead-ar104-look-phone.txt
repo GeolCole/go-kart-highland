@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-ar104-look-phone 75 s 981741
+exit 0 seconds 75 cores 4
