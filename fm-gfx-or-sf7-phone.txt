@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-or-sf7-phone 140 s 487680
+exit 0 seconds 140 cores 4
