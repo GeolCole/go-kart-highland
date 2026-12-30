@@ -1,0 +1,2 @@
+frame 0 farm fm-net104-g6-flag:9201:6 967 s 3375
+exit 0 seconds 967 cores 4
