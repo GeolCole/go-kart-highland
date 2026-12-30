@@ -1,0 +1,2 @@
+frame 0 farm fm-lead-y103-start-phone-667x375 193 s 2637139
+exit 0 seconds 193 cores 4
