@@ -1,0 +1,2 @@
+frame 0 farm fm-gfx-q-e-phone 96 s 8389667
+exit 0 seconds 96 cores 4
