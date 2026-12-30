@@ -1,0 +1,2 @@
+frame 0 farm fm-later-hands-k4-new_suit 147 s 2368703
+exit 0 seconds 147 cores 4
